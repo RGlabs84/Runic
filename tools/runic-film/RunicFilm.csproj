@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- RunicFilm: the unattended in-game FILM driver for the Runic hype video (README.md in this folder). Never ships.
+       Forked from tools/runic-autotest/RunicAutoTest.csproj (same references), but it compiles against the FROZEN Runic.dll in frozen/.
+       Runic.csproj excludes tools/**, so this project never leaks into the mod build.
+       Build (always through the RAM gate):
+         ~/valheim-testbed/heavy.sh 4G runic-film-build bash -c "dotnet build tools/runic-film/RunicFilm.csproj -c Release"
+       Output: tools/runic-film/bin/RunicFilm.dll -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>RunicFilm</AssemblyName>
+    <RootNamespace>RunicFilm</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>false</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <OutputPath>bin/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <!-- CS0618: Runic marks the legacy cooldown API [Obsolete]; CS0649: Unity-style fields; CS0436: Runic.dll carries the
+         publicizer's own IgnoresAccessChecksToAttribute too. -->
+    <NoWarn>$(NoWarn);CS0618;CS0649;CS8632;CS0436</NoWarn>
+
+    <!-- Same libs as Runic.csproj: the LOCAL mirror first (~/WubarrkCODING/libs-Tools), never the sshfs share. -->
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)/../../../libs-Tools/assembly_valheim.dll')">$(MSBuildProjectDirectory)/../../../libs-Tools</LibsTools>
+    <LibsTools Condition="'$(LibsTools)' == ''">$(HOME)/WubarrkCODING/libs-Tools</LibsTools>
+    <!-- The FROZEN build we film with (copied from bin/ and md5-checked; re-freeze it after the class armor lands). -->
+    <RunicDll Condition="'$(RunicDll)' == ''">$(MSBuildProjectDirectory)/frozen/Runic.dll</RunicDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Runic itself, publicized: the driver calls Runic's internals (CastPipeline.TryCast, InscriptionCost.RequestInscribe,
+         RunicMirror, RunicStore, ...) directly, so a rename in Runic is a BUILD error here, not a silent no-op (Runic's own
+         rule, Runic.csproj). Same trick as the VikingOS hall-look driver (VALHEIM-CLIENT-TEST-DRIVER-FACTS.md section 8). -->
+    <Reference Include="Runic"><HintPath>$(RunicDll)</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="assembly_valheim"><HintPath>$(LibsTools)/assembly_valheim.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="assembly_utils"><HintPath>$(LibsTools)/assembly_utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="assembly_guiutils"><HintPath>$(LibsTools)/assembly_guiutils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Splatform"><HintPath>$(LibsTools)/Splatform.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(LibsTools)/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(LibsTools)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(LibsTools)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(LibsTools)/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(LibsTools)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(LibsTools)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(LibsTools)/UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(LibsTools)/UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(LibsTools)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(LibsTools)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <!-- UnityEngine.ScreenCaptureModule is not in libs-Tools: screenshots go through reflection (DDPlaytest's way). -->
+  </ItemGroup>
+</Project>

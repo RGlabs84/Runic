@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Renders Core/Vfx/RuneGlyphs.cs (the in-game glyph data) to raw RGBA, for tools/make_icons.py.
+       Compiles only that one engine-free file, so the icons can never drift from the in-game runes. -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup>
+  <ItemGroup><Compile Include="../../Core/Vfx/RuneGlyphs.cs" /></ItemGroup>
+</Project>

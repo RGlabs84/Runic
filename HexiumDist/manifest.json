@@ -1,0 +1,10 @@
+{
+  "name": "Runic",
+  "version_number": "0.2.0",
+  "website_url": "https://ravenirongames.com/",
+  "description": "Norse rune magic: 36 runes and bind-runes as spells in three aettir, carved into weapons and armor that glow in your own colour. SpellSword, Paladin and Mage armor, optional Wastes spells. Server-authoritative and multiplayer-first",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2360",
+    "ValheimModding-JsonDotNET-13.0.4"
+  ]
+}

@@ -1,0 +1,561 @@
+{
+ "regions_px": {
+  "torso": 1139,
+  "upper_arm": 727,
+  "forearm": 396,
+  "hand": 384,
+  "legs": 1036,
+  "head": 1303,
+  "feet": 670
+ },
+ "Mage_T1_chest": {
+  "base_texture": "TrollLeatherArmorChest_d",
+  "metal_map": null,
+  "garment_px": 6007,
+  "recoloured_px": 6007,
+  "metal_px": 0,
+  "trim_px": 199,
+  "sleeve_px": 576,
+  "item": "ArmorTrollLeatherChest"
+ },
+ "Mage_T1_legs": {
+  "base_texture": "TrollLeatherArmorLegs_d",
+  "metal_map": null,
+  "garment_px": 5299,
+  "recoloured_px": 5297,
+  "metal_px": 2,
+  "trim_px": 68,
+  "sleeve_px": 0,
+  "item": "ArmorTrollLeatherLegs"
+ },
+ "Mage_T2_chest": {
+  "base_texture": "FenringArmorChest_d",
+  "metal_map": null,
+  "garment_px": 5023,
+  "recoloured_px": 4890,
+  "metal_px": 133,
+  "trim_px": 227,
+  "sleeve_px": 0,
+  "item": "ArmorFenringChest"
+ },
+ "Mage_T2_legs": {
+  "base_texture": "FenringArmorLegs_d",
+  "metal_map": null,
+  "garment_px": 3903,
+  "recoloured_px": 3903,
+  "metal_px": 0,
+  "trim_px": 68,
+  "sleeve_px": 0,
+  "item": "ArmorFenringLegs"
+ },
+ "Mage_T3_chest": {
+  "base_texture": "AshlandsMageArmorChest_d",
+  "metal_map": "AshlandsMageArmorChest_m",
+  "garment_px": 3155,
+  "recoloured_px": 2717,
+  "metal_px": 1295,
+  "trim_px": 141,
+  "sleeve_px": 0,
+  "item": "ArmorMageChest_Ashlands"
+ },
+ "Mage_T3_legs": {
+  "base_texture": "AshlandsMageArmorLEGS_d",
+  "metal_map": "AshlandsMageArmorLEGS_m",
+  "garment_px": 3308,
+  "recoloured_px": 1875,
+  "metal_px": 1433,
+  "trim_px": 65,
+  "sleeve_px": 0,
+  "item": "ArmorMageLegs_Ashlands"
+ },
+ "Mage_T4_chest": {
+  "base_texture": "MageArmorChestRed_d",
+  "metal_map": null,
+  "garment_px": 1516,
+  "recoloured_px": 1516,
+  "metal_px": 0,
+  "trim_px": 213,
+  "sleeve_px": 1141,
+  "item": "ArmorMageChest"
+ },
+ "Mage_T4_legs": {
+  "base_texture": "MageArmorLegs_d",
+  "metal_map": null,
+  "garment_px": 3414,
+  "recoloured_px": 3414,
+  "metal_px": 0,
+  "trim_px": 68,
+  "sleeve_px": 0,
+  "item": "ArmorMageLegs"
+ },
+ "SpellSword_T1_chest": {
+  "base_texture": "AbominationArmorChest_d",
+  "metal_map": null,
+  "garment_px": 3017,
+  "recoloured_px": 3017,
+  "metal_px": 0,
+  "trim_px": 279,
+  "sleeve_px": 346,
+  "item": "ArmorRootChest"
+ },
+ "SpellSword_T1_legs": {
+  "base_texture": "AbominationArmorLegs_d",
+  "metal_map": null,
+  "garment_px": 2420,
+  "recoloured_px": 2420,
+  "metal_px": 0,
+  "trim_px": 65,
+  "sleeve_px": 0,
+  "item": "ArmorRootLegs"
+ },
+ "SpellSword_T2_chest": {
+  "base_texture": "SilverArmour_Skin_d",
+  "metal_map": null,
+  "garment_px": 5946,
+  "recoloured_px": 5908,
+  "metal_px": 38,
+  "trim_px": 163,
+  "sleeve_px": 0,
+  "item": "ArmorWolfChest"
+ },
+ "SpellSword_T2_legs": {
+  "base_texture": "SilverArmour_Skin_Legs_d",
+  "metal_map": null,
+  "garment_px": 4514,
+  "recoloured_px": 4420,
+  "metal_px": 94,
+  "trim_px": 68,
+  "sleeve_px": 0,
+  "item": "ArmorWolfLegs"
+ },
+ "SpellSword_T3_chest": {
+  "base_texture": "AshlandsMediumArmorChest_d",
+  "metal_map": "AshlandsMediumArmorChest_M",
+  "garment_px": 3171,
+  "recoloured_px": 3152,
+  "metal_px": 19,
+  "trim_px": 135,
+  "sleeve_px": 0,
+  "item": "ArmorAshlandsMediumChest"
+ },
+ "SpellSword_T3_legs": {
+  "base_texture": "AshlandsMediumArmorLegs_d",
+  "metal_map": null,
+  "garment_px": 3295,
+  "recoloured_px": 3295,
+  "metal_px": 0,
+  "trim_px": 64,
+  "sleeve_px": 0,
+  "item": "ArmorAshlandsMediumlegs"
+ },
+ "SpellSword_T4_chest": {
+  "base_texture": "DN_medium_chest_d",
+  "metal_map": null,
+  "garment_px": 3074,
+  "recoloured_px": 3074,
+  "metal_px": 0,
+  "trim_px": 135,
+  "sleeve_px": 0,
+  "item": "ArmorDeepNorthMediumChest"
+ },
+ "SpellSword_T4_legs": {
+  "base_texture": "AshlandsMediumArmorLegs_d",
+  "metal_map": null,
+  "garment_px": 3295,
+  "recoloured_px": 3295,
+  "metal_px": 0,
+  "trim_px": 64,
+  "sleeve_px": 0,
+  "item": "ArmorDeepNorthMediumlegs"
+ },
+ "Paladin_T1_chest": {
+  "base_texture": "BronzeArmorChest_d",
+  "metal_map": "BronzeArmorChest_m",
+  "garment_px": 1640,
+  "recoloured_px": 1281,
+  "metal_px": 359,
+  "trim_px": 447,
+  "sleeve_px": 448,
+  "item": "ArmorBronzeChest"
+ },
+ "Paladin_T1_legs": {
+  "base_texture": "BronzeArmorLegs_d",
+  "metal_map": "BronzeArmorLegs_m",
+  "garment_px": 3658,
+  "recoloured_px": 3591,
+  "metal_px": 67,
+  "trim_px": 136,
+  "sleeve_px": 0,
+  "item": "ArmorBronzeLegs"
+ },
+ "Paladin_T2_chest": {
+  "base_texture": "PaddedArmorChest_d",
+  "metal_map": "PaddedArmorChest_m",
+  "garment_px": 4112,
+  "recoloured_px": 3579,
+  "metal_px": 533,
+  "trim_px": 376,
+  "sleeve_px": 677,
+  "item": "ArmorPaddedCuirass"
+ },
+ "Paladin_T2_legs": {
+  "base_texture": "Padded_Grieves_d",
+  "metal_map": "Padded_Grieves_m",
+  "garment_px": 4215,
+  "recoloured_px": 4101,
+  "metal_px": 114,
+  "trim_px": 140,
+  "sleeve_px": 0,
+  "item": "ArmorPaddedGreaves"
+ },
+ "Paladin_T3_chest": {
+  "base_texture": "FlametalArmorChest_d",
+  "metal_map": "FlametalArmorChest_m",
+  "garment_px": 3256,
+  "recoloured_px": 2345,
+  "metal_px": 911,
+  "trim_px": 497,
+  "sleeve_px": 0,
+  "item": "ArmorFlametalChest"
+ },
+ "Paladin_T3_legs": {
+  "base_texture": "FlametalArmorLegs_d",
+  "metal_map": null,
+  "garment_px": 2700,
+  "recoloured_px": 2700,
+  "metal_px": 0,
+  "trim_px": 135,
+  "sleeve_px": 0,
+  "item": "ArmorFlametalLegs"
+ },
+ "Paladin_T4_chest": {
+  "base_texture": "carapacearmorChest_d",
+  "metal_map": "carapacearmorChest_m",
+  "garment_px": 1442,
+  "recoloured_px": 23,
+  "metal_px": 1419,
+  "trim_px": 400,
+  "sleeve_px": 677,
+  "item": "ArmorCarapaceChest"
+ },
+ "Paladin_T4_legs": {
+  "base_texture": "carapacearmorLegs_d",
+  "metal_map": null,
+  "garment_px": 3500,
+  "recoloured_px": 3500,
+  "metal_px": 0,
+  "trim_px": 143,
+  "sleeve_px": 0,
+  "item": "ArmorCarapaceLegs"
+ },
+ "extras": {
+  "Mage|ArmorFenringChest|FenringPants": {
+   "recoloured_px": 14203,
+   "metal_px": 255,
+   "accent_glow_px": 0,
+   "metal_map": null,
+   "texture": "FenringArmor_d",
+   "material": "FenringArmor_mat",
+   "mask": "masks/extra_Mage_FenringArmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": -0.1897,
+    "_Saturation": 0.0471,
+    "_Value": -0.02
+   }
+  },
+  "Mage|ArmorFenringLegs|FenringBoots": {
+   "recoloured_px": 14203,
+   "metal_px": 255,
+   "accent_glow_px": 0,
+   "metal_map": null,
+   "texture": "FenringArmor_d",
+   "material": "FenringArmor_mat",
+   "mask": "masks/extra_Mage_FenringArmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": -0.1897,
+    "_Saturation": 0.0471,
+    "_Value": -0.02
+   }
+  },
+  "Mage|ArmorMageChest_Ashlands|AshlandsMageChest": {
+   "recoloured_px": 11041,
+   "metal_px": 96,
+   "accent_glow_px": 0,
+   "metal_map": "AshlandsMageArmor_m",
+   "texture": "AshlandsMageArmor_d",
+   "material": "AshlandsMageArmor_mat",
+   "mask": "masks/extra_Mage_AshlandsMageArmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": -0.3465,
+    "_Saturation": -0.0849,
+    "_Value": -0.02
+   }
+  },
+  "Mage|ArmorMageLegs_Ashlands|AshlandsMageLegs": {
+   "recoloured_px": 11041,
+   "metal_px": 96,
+   "accent_glow_px": 0,
+   "metal_map": "AshlandsMageArmor_m",
+   "texture": "AshlandsMageArmor_d",
+   "material": "AshlandsMageArmor_mat",
+   "mask": "masks/extra_Mage_AshlandsMageArmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": -0.3465,
+    "_Saturation": -0.0849,
+    "_Value": -0.02
+   }
+  },
+  "Mage|ArmorMageChest|MageArmorBody.001": {
+   "recoloured_px": 13661,
+   "metal_px": 143,
+   "accent_glow_px": 0,
+   "metal_map": "MageArmor_m",
+   "texture": "MageArmorRed_d",
+   "material": "MageArmor_mat",
+   "mask": "masks/extra_Mage_MageArmorRed_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": -0.3369,
+    "_Saturation": -0.15,
+    "_Value": -0.02
+   }
+  },
+  "Mage|ArmorMageLegs|MageArmorShoes": {
+   "recoloured_px": 13661,
+   "metal_px": 143,
+   "accent_glow_px": 0,
+   "metal_map": "MageArmor_m",
+   "texture": "MageArmorRed_d",
+   "material": "MageArmor_mat",
+   "mask": "masks/extra_Mage_MageArmorRed_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": -0.3369,
+    "_Saturation": -0.15,
+    "_Value": -0.02
+   }
+  },
+  "SpellSword|ArmorRootChest|RootArmorSkirt": {
+   "recoloured_px": 57387,
+   "metal_px": 1120,
+   "accent_glow_px": 0,
+   "metal_map": null,
+   "texture": "AbominationArmor_d",
+   "material": "AbominationArmor",
+   "mask": "masks/extra_SpellSword_AbominationArmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.375,
+    "_Saturation": 0.026,
+    "_Value": -0.02
+   }
+  },
+  "SpellSword|ArmorRootLegs|RootArmorPants.005": {
+   "recoloured_px": 57387,
+   "metal_px": 1120,
+   "accent_glow_px": 0,
+   "metal_map": null,
+   "texture": "AbominationArmor_d",
+   "material": "AbominationArmor",
+   "mask": "masks/extra_SpellSword_AbominationArmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.375,
+    "_Saturation": 0.026,
+    "_Value": -0.02
+   }
+  },
+  "SpellSword|ArmorWolfChest|SilverWolfArmor": {
+   "recoloured_px": 61982,
+   "metal_px": 6559,
+   "accent_glow_px": 0,
+   "metal_map": "SilverArmourChest_m",
+   "texture": "SilverArmourChest_d",
+   "material": "SilverArmourChest_mat",
+   "mask": "masks/extra_SpellSword_SilverArmourChest_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.405,
+    "_Saturation": 0.0104,
+    "_Value": -0.02
+   }
+  },
+  "SpellSword|ArmorWolfLegs|SilverWolfArmor_Legs": {
+   "recoloured_px": 61982,
+   "metal_px": 6559,
+   "accent_glow_px": 0,
+   "metal_map": "SilverArmourChest_m",
+   "texture": "SilverArmourChest_d",
+   "material": "SilverArmourChest_mat",
+   "mask": "masks/extra_SpellSword_SilverArmourChest_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.405,
+    "_Saturation": 0.0104,
+    "_Value": -0.02
+   }
+  },
+  "SpellSword|ArmorAshlandsMediumChest|AshlandsMedArmorChest": {
+   "recoloured_px": 13777,
+   "metal_px": 798,
+   "accent_glow_px": 0,
+   "metal_map": "ashlandsmediumarmor_m",
+   "texture": "ashlandsmediumarmor_d",
+   "material": "Ashlandsmediumarmor_mat",
+   "mask": "masks/extra_SpellSword_ashlandsmediumarmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.3323,
+    "_Saturation": -0.0016,
+    "_Value": -0.02
+   }
+  },
+  "SpellSword|ArmorAshlandsMediumlegs|AshlandsMedArmorLegs": {
+   "recoloured_px": 13777,
+   "metal_px": 798,
+   "accent_glow_px": 0,
+   "metal_map": "ashlandsmediumarmor_m",
+   "texture": "ashlandsmediumarmor_d",
+   "material": "Ashlandsmediumarmor_mat",
+   "mask": "masks/extra_SpellSword_ashlandsmediumarmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.3323,
+    "_Saturation": -0.0016,
+    "_Value": -0.02
+   }
+  },
+  "SpellSword|ArmorDeepNorthMediumChest|DN_medium_chest": {
+   "recoloured_px": 49411,
+   "metal_px": 1325,
+   "accent_glow_px": 1530,
+   "metal_map": "DN_medium_armor_m",
+   "texture": "DN_medium_armor_d",
+   "material": "DN_armor_medium_mat",
+   "mask": "masks/extra_SpellSword_DN_medium_armor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.3495,
+    "_Saturation": -0.0364,
+    "_Value": -0.02
+   }
+  },
+  "SpellSword|ArmorDeepNorthMediumlegs|DN_medium_legs": {
+   "recoloured_px": 49411,
+   "metal_px": 1325,
+   "accent_glow_px": 1530,
+   "metal_map": "DN_medium_armor_m",
+   "texture": "DN_medium_armor_d",
+   "material": "DN_armor_medium_mat",
+   "mask": "masks/extra_SpellSword_DN_medium_armor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.3495,
+    "_Saturation": -0.0364,
+    "_Value": -0.02
+   }
+  },
+  "Paladin|ArmorBronzeChest|BronzeArmor.001": {
+   "recoloured_px": 6715,
+   "metal_px": 2372,
+   "accent_glow_px": 0,
+   "metal_map": "BronzeArmor_Chest_meshes_chest_m",
+   "texture": "BronzeArmor_Chest_meshes_chest_d",
+   "material": "BronzeArmorMesh_Mat",
+   "mask": "masks/extra_Paladin_BronzeArmor_Chest_meshes_chest_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.0418,
+    "_Saturation": -0.1308,
+    "_Value": -0.02
+   }
+  },
+  "Paladin|ArmorBronzeLegs|BronzeArmor": {
+   "recoloured_px": 6715,
+   "metal_px": 2372,
+   "accent_glow_px": 0,
+   "metal_map": "BronzeArmor_Chest_meshes_chest_m",
+   "texture": "BronzeArmor_Chest_meshes_chest_d",
+   "material": "BronzeArmorMesh_Mat",
+   "mask": "masks/extra_Paladin_BronzeArmor_Chest_meshes_chest_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.0418,
+    "_Saturation": -0.1308,
+    "_Value": -0.02
+   }
+  },
+  "Paladin|ArmorPaddedCuirass|Padded_Cuirrass": {
+   "recoloured_px": 9327,
+   "metal_px": 5282,
+   "accent_glow_px": 0,
+   "metal_map": "paddedarmortest_m",
+   "texture": "paddedarmortest_d",
+   "material": "Padded_mat",
+   "mask": "masks/extra_Paladin_paddedarmortest_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.0323,
+    "_Saturation": -0.0421,
+    "_Value": -0.02
+   }
+  },
+  "Paladin|ArmorPaddedGreaves|Padded_Grieves": {
+   "recoloured_px": 9327,
+   "metal_px": 5282,
+   "accent_glow_px": 0,
+   "metal_map": "paddedarmortest_m",
+   "texture": "paddedarmortest_d",
+   "material": "Padded_mat",
+   "mask": "masks/extra_Paladin_paddedarmortest_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.0323,
+    "_Saturation": -0.0421,
+    "_Value": -0.02
+   }
+  },
+  "Paladin|ArmorFlametalChest|FlamemetalChest": {
+   "recoloured_px": 8098,
+   "metal_px": 7284,
+   "accent_glow_px": 0,
+   "metal_map": "FlametalArmor_m",
+   "texture": "FlametalArmor_d",
+   "material": "FlametalArmor_Mat",
+   "mask": "masks/extra_Paladin_FlametalArmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.039,
+    "_Saturation": 0.0301,
+    "_Value": -0.02
+   }
+  },
+  "Paladin|ArmorFlametalLegs|FlamemetalLegs": {
+   "recoloured_px": 8098,
+   "metal_px": 7284,
+   "accent_glow_px": 0,
+   "metal_map": "FlametalArmor_m",
+   "texture": "FlametalArmor_d",
+   "material": "FlametalArmor_Mat",
+   "mask": "masks/extra_Paladin_FlametalArmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.039,
+    "_Saturation": 0.0301,
+    "_Value": -0.02
+   }
+  },
+  "Paladin|ArmorCarapaceChest|CarapaceArmor": {
+   "recoloured_px": 13913,
+   "metal_px": 815,
+   "accent_glow_px": 0,
+   "metal_map": "carapacearmor_m",
+   "texture": "carapacearmor_d",
+   "material": "carapacearmor_mat",
+   "mask": "masks/extra_Paladin_carapacearmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.0223,
+    "_Saturation": -0.0044,
+    "_Value": -0.02
+   }
+  },
+  "Paladin|ArmorCarapaceLegs|CarapaceLegs": {
+   "recoloured_px": 13913,
+   "metal_px": 815,
+   "accent_glow_px": 0,
+   "metal_map": "carapacearmor_m",
+   "texture": "carapacearmor_d",
+   "material": "carapacearmor_mat",
+   "mask": "masks/extra_Paladin_carapacearmor_d_mask.png",
+   "hsv_fallback": {
+    "_Hue": 0.0223,
+    "_Saturation": -0.0044,
+    "_Value": -0.02
+   }
+  }
+ }
+}

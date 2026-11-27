@@ -1,0 +1,4987 @@
+{
+ "Mage_T1_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 16,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorTrollLeatherChest",
+   "ArmorTrollLeatherLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T1_belt.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   0.0,
+   -0.000259,
+   -4.9e-05
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   -0.0,
+   0.93205,
+   -0.01193
+  ],
+  "slot_tris": {
+   "Glyph": 108,
+   "Leather": 244,
+   "Metal": 152
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 504,
+  "worn_with": "legs"
+ },
+ "Mage_T1_helmet": {
+  "bind_pose_overlaps": {
+   "body": 12,
+   "chest": 0,
+   "legs": 0
+  },
+  "chosen_variant": "B",
+  "class": "Mage",
+  "concept": "Root-woven seer's crown: leather headwrap and rune-painted blindfold under a crown of twisted roots that rises into gnarled spires with amber shards; bone beads on the tails",
+  "donor_base": [
+   "ArmorTrollLeatherChest",
+   "ArmorTrollLeatherLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T1_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Bone": 80,
+   "Crystal": 72,
+   "Glyph": 20,
+   "Leather": 828,
+   "Wood": 1196
+  },
+  "slots": [
+   "Leather",
+   "Glyph",
+   "Crystal",
+   "Bone",
+   "Wood"
+  ],
+  "status": "shapes approved (B), 2026-11-17, owner: \"B all\"",
+  "tier": 1,
+  "tris": 2196,
+  "worn_with": "helmet"
+ },
+ "Mage_T1_helmet_A": {
+  "alternate": "not chosen (the owner picked B)",
+  "bind_pose_overlaps": {
+   "body": 36,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "concept": "Antler-crowned seer's hood: rune-stitched leather cowl with a drooping tail, a bone circlet growing two antlers, carved bone beads at the temples, a focus shard on the brow",
+  "donor_base": [
+   "ArmorTrollLeatherChest",
+   "ArmorTrollLeatherLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T1_helmet_A.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_A",
+  "slot_tris": {
+   "Bone": 608,
+   "Crystal": 24,
+   "Glyph": 84,
+   "Leather": 1028
+  },
+  "slots": [
+   "Leather",
+   "Glyph",
+   "Crystal",
+   "Bone"
+  ],
+  "tier": 1,
+  "tris": 1744,
+  "worn_with": "helmet"
+ },
+ "Mage_T1_helmet_v1": {
+  "bind_pose_overlaps": {
+   "body": 36,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorTrollLeatherChest",
+   "ArmorTrollLeatherLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T1_helmet_v1.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_v1",
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 62,
+   "Leather": 1188,
+   "Metal": 404
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "superseded": "v1 (first pass), kept for reference; replaced by helmet_A / helmet_B on owner review 2026-11-17",
+  "tier": 1,
+  "tris": 1678,
+  "worn_with": "helmet"
+ },
+ "Mage_T1_mantle_l": {
+  "bind_pose_overlaps": {
+   "body": 12,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorTrollLeatherChest",
+   "ArmorTrollLeatherLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T1_mantle_l.fbx",
+  "localEulerAngles": [
+   0.204,
+   83.942,
+   250.998
+  ],
+  "localPosition": [
+   8.3e-05,
+   0.001579,
+   -0.000781
+  ],
+  "localRotation": [
+   -0.543678,
+   0.389414,
+   -0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftShoulder",
+  "part": "mantle_l",
+  "pivot_visual_space": [
+   -0.25133,
+   1.694,
+   -0.06315
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 16,
+   "Leather": 440,
+   "Metal": 156
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 1,
+  "tris": 636,
+  "worn_with": "chest"
+ },
+ "Mage_T1_mantle_r": {
+  "bind_pose_overlaps": {
+   "body": 12,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorTrollLeatherChest",
+   "ArmorTrollLeatherLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T1_mantle_r.fbx",
+  "localEulerAngles": [
+   0.204,
+   276.058,
+   109.002
+  ],
+  "localPosition": [
+   -8.7e-05,
+   0.001574,
+   -0.000779
+  ],
+  "localRotation": [
+   -0.543678,
+   -0.389414,
+   0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightShoulder",
+  "part": "mantle_r",
+  "pivot_visual_space": [
+   0.25089,
+   1.69404,
+   -0.06274
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 16,
+   "Leather": 440,
+   "Metal": 156
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 1,
+  "tris": 636,
+  "worn_with": "chest"
+ },
+ "Mage_T2_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 82,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorFenringChest",
+   "ArmorFenringLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T2_belt.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   -3e-05,
+   -0.000295,
+   -0.00013
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   -0.00298,
+   0.9285,
+   -0.02001
+  ],
+  "slot_tris": {
+   "Glyph": 170,
+   "Leather": 220,
+   "Metal": 192
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 582,
+  "worn_with": "legs"
+ },
+ "Mage_T2_helmet": {
+  "bind_pose_overlaps": {
+   "body": 48,
+   "chest": 0,
+   "legs": 0
+  },
+  "chosen_variant": "B",
+  "class": "Mage",
+  "concept": "Veiled iron crown: fur-hemmed hood, crenellated iron band with a central focus, a veil of chains across the eyes and chain swags to the back",
+  "donor_base": [
+   "ArmorFenringChest",
+   "ArmorFenringLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T2_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Crystal": 24,
+   "Fur": 792,
+   "Glyph": 36,
+   "Mail": 550,
+   "Metal": 864
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "status": "shapes approved (B), 2026-11-17, owner: \"B all\"",
+  "tier": 2,
+  "tris": 2266,
+  "worn_with": "helmet"
+ },
+ "Mage_T2_helmet_A": {
+  "alternate": "not chosen (the owner picked B)",
+  "bind_pose_overlaps": {
+   "body": 44,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "concept": "Iron prong crown over a fur-trimmed hood: seven tall prongs (centre tallest) tipped with stones, hanging rune-stone beads at the temples",
+  "donor_base": [
+   "ArmorFenringChest",
+   "ArmorFenringLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T2_helmet_A.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_A",
+  "slot_tris": {
+   "Crystal": 72,
+   "Fur": 216,
+   "Glyph": 178,
+   "Leather": 662,
+   "Metal": 620
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 2,
+  "tris": 1748,
+  "worn_with": "helmet"
+ },
+ "Mage_T2_helmet_v1": {
+  "bind_pose_overlaps": {
+   "body": 50,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorFenringChest",
+   "ArmorFenringLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T2_helmet_v1.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_v1",
+  "slot_tris": {
+   "Crystal": 72,
+   "Fur": 180,
+   "Glyph": 98,
+   "Leather": 1116,
+   "Metal": 572
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "superseded": "v1 (first pass), kept for reference; replaced by helmet_A / helmet_B on owner review 2026-11-17",
+  "tier": 2,
+  "tris": 2038,
+  "worn_with": "helmet"
+ },
+ "Mage_T2_mantle_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 30,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorFenringChest",
+   "ArmorFenringLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T2_mantle_l.fbx",
+  "localEulerAngles": [
+   0.204,
+   83.942,
+   250.998
+  ],
+  "localPosition": [
+   0.000141,
+   0.0017,
+   -0.000554
+  ],
+  "localRotation": [
+   -0.543678,
+   0.389414,
+   -0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftShoulder",
+  "part": "mantle_l",
+  "pivot_visual_space": [
+   -0.25567,
+   1.66929,
+   -0.05499
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Fur": 308,
+   "Glyph": 20,
+   "Metal": 428
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 2,
+  "tris": 780,
+  "worn_with": "chest"
+ },
+ "Mage_T2_mantle_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 17,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorFenringChest",
+   "ArmorFenringLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T2_mantle_r.fbx",
+  "localEulerAngles": [
+   0.204,
+   276.058,
+   109.002
+  ],
+  "localPosition": [
+   -0.000165,
+   0.001696,
+   -0.000552
+  ],
+  "localRotation": [
+   -0.543678,
+   -0.389414,
+   0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightShoulder",
+  "part": "mantle_r",
+  "pivot_visual_space": [
+   0.25533,
+   1.66946,
+   -0.05263
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Fur": 308,
+   "Glyph": 20,
+   "Metal": 428
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 2,
+  "tris": 780,
+  "worn_with": "chest"
+ },
+ "Mage_T3_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 49,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest_Ashlands",
+   "ArmorMageLegs_Ashlands"
+  ],
+  "fbx": "blender/out/armor/Mage_T3_belt.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   6.8e-05,
+   -0.00035,
+   -0.000205
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   0.00683,
+   0.923,
+   -0.02753
+  ],
+  "slot_tris": {
+   "Crystal": 144,
+   "Glyph": 204,
+   "Leather": 248,
+   "Metal": 364
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 960,
+  "worn_with": "legs"
+ },
+ "Mage_T3_helmet": {
+  "bind_pose_overlaps": {
+   "body": 22,
+   "chest": 4,
+   "legs": 0
+  },
+  "chosen_variant": "B",
+  "class": "Mage",
+  "concept": "Mistland seer's flame crown: black-metal band with rune inlay, flame-blades sweeping back over the crown, a large ember focus held in a ring above the brow, a curtain of black chain round the sides and back with ember drops, a leather drape at the nape",
+  "donor_base": [
+   "ArmorMageChest_Ashlands",
+   "ArmorMageLegs_Ashlands"
+  ],
+  "fbx": "blender/out/armor/Mage_T3_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Crystal": 240,
+   "Glyph": 306,
+   "Leather": 476,
+   "Mail": 476,
+   "Metal": 772
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "status": "shapes approved (B), 2026-11-17, owner: \"B\"",
+  "tier": 3,
+  "tris": 2270,
+  "worn_with": "helmet"
+ },
+ "Mage_T3_helmet_A": {
+  "alternate": "not chosen (the owner picked B)",
+  "bind_pose_overlaps": {
+   "body": 8,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "concept": "Ember spire crown: tall black-metal band with knotwork over a black leather coif, seven rune-cut spires rising at the front (centre tallest) tipped with ember crystals, a veil of black chain across the eyes with ember drops",
+  "donor_base": [
+   "ArmorMageChest_Ashlands",
+   "ArmorMageLegs_Ashlands"
+  ],
+  "fbx": "blender/out/armor/Mage_T3_helmet_A.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_A",
+  "slot_tris": {
+   "Crystal": 264,
+   "Glyph": 468,
+   "Leather": 416,
+   "Mail": 446,
+   "Metal": 838
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "tier": 3,
+  "tris": 2432,
+  "worn_with": "helmet"
+ },
+ "Mage_T3_helmet_v1": {
+  "bind_pose_overlaps": {
+   "body": 42,
+   "chest": 6,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest_Ashlands",
+   "ArmorMageLegs_Ashlands"
+  ],
+  "fbx": "blender/out/armor/Mage_T3_helmet_v1.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_v1",
+  "slot_tris": {
+   "Crystal": 72,
+   "Glyph": 156,
+   "Metal": 1960
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "superseded": "v1 (first pass), kept for reference; replaced by helmet_A / helmet_B on owner review 2026-11-17",
+  "tier": 3,
+  "tris": 2188,
+  "worn_with": "helmet"
+ },
+ "Mage_T3_mantle_l": {
+  "bind_pose_overlaps": {
+   "body": 24,
+   "chest": 102,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest_Ashlands",
+   "ArmorMageLegs_Ashlands"
+  ],
+  "fbx": "blender/out/armor/Mage_T3_mantle_l.fbx",
+  "localEulerAngles": [
+   0.204,
+   83.942,
+   250.998
+  ],
+  "localPosition": [
+   0.000182,
+   0.001792,
+   -0.000546
+  ],
+  "localRotation": [
+   -0.543678,
+   0.389414,
+   -0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftShoulder",
+  "part": "mantle_l",
+  "pivot_visual_space": [
+   -0.26431,
+   1.66591,
+   -0.05088
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Glyph": 70,
+   "Metal": 812
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 954,
+  "worn_with": "chest"
+ },
+ "Mage_T3_mantle_r": {
+  "bind_pose_overlaps": {
+   "body": 26,
+   "chest": 61,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest_Ashlands",
+   "ArmorMageLegs_Ashlands"
+  ],
+  "fbx": "blender/out/armor/Mage_T3_mantle_r.fbx",
+  "localEulerAngles": [
+   0.204,
+   276.058,
+   109.002
+  ],
+  "localPosition": [
+   -0.000182,
+   0.001789,
+   -0.000545
+  ],
+  "localRotation": [
+   -0.543678,
+   -0.389414,
+   0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightShoulder",
+  "part": "mantle_r",
+  "pivot_visual_space": [
+   0.264,
+   1.66596,
+   -0.05089
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Glyph": 70,
+   "Metal": 812
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 954,
+  "worn_with": "chest"
+ },
+ "Mage_T4_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 19,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_belt.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   4e-06,
+   -0.000445,
+   0.000106
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   0.00038,
+   0.9135,
+   0.00354
+  ],
+  "slot_tris": {
+   "Crystal": 144,
+   "Glyph": 228,
+   "Leather": 248,
+   "Metal": 364
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 984,
+  "worn_with": "legs"
+ },
+ "Mage_T4_belt_v1": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 80,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorDeepNorthMageChest",
+   "ArmorDeepNorthMagelegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_belt_v1.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   0.0,
+   -0.000445,
+   -0.000129
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt_v1",
+  "pivot_visual_space": [
+   0.0,
+   0.9135,
+   -0.01991
+  ],
+  "slot_tris": {
+   "Crystal": 144,
+   "Glyph": 228,
+   "Leather": 248,
+   "Metal": 364
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 984,
+  "worn_with": "legs"
+ },
+ "Mage_T4_helmet": {
+  "bind_pose_overlaps": {
+   "body": 12,
+   "chest": 0,
+   "legs": 0
+  },
+  "chosen_variant": "A",
+  "class": "Mage",
+  "concept": "Frost spire crown: frost-steel band with knotwork and crenellated teeth over a fur coif, a palisade of ice spires (centre tallest), a framed ice focus on the brow, an ice veil of icicle beads across the eyes",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Crystal": 768,
+   "Fur": 480,
+   "Glyph": 62,
+   "Mail": 126,
+   "Metal": 868
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "status": "shapes approved (A), 2026-11-17, owner: \"t4 mage go a\"",
+  "tier": 4,
+  "tris": 2304,
+  "worn_with": "helmet"
+ },
+ "Mage_T4_helmet_B": {
+  "alternate": "not chosen (the owner picked A)",
+  "bind_pose_overlaps": {
+   "body": 24,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "concept": "Crown of the Deep North: frost-steel band over a fur coif, a sunburst halo of ice spires standing behind the head, an icicle fringe hanging all round (a short ice veil at the front), a floating ice focus in a frost-steel ring",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_helmet_B.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_B",
+  "slot_tris": {
+   "Crystal": 784,
+   "Fur": 480,
+   "Glyph": 62,
+   "Metal": 792
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 2118,
+  "worn_with": "helmet"
+ },
+ "Mage_T4_helmet_v1": {
+  "bind_pose_overlaps": {
+   "body": 50,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_helmet_v1.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_v1",
+  "slot_tris": {
+   "Crystal": 240,
+   "Fur": 180,
+   "Glyph": 98,
+   "Metal": 1978
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "superseded": "v1 (first pass), kept for reference; replaced by helmet_A / helmet_B on owner review 2026-11-17",
+  "tier": 4,
+  "tris": 2496,
+  "worn_with": "helmet"
+ },
+ "Mage_T4_mantle_l": {
+  "bind_pose_overlaps": {
+   "body": 18,
+   "chest": 42,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_mantle_l.fbx",
+  "localEulerAngles": [
+   0.204,
+   83.942,
+   250.998
+  ],
+  "localPosition": [
+   9.1e-05,
+   0.002623,
+   -0.0003
+  ],
+  "localRotation": [
+   -0.543678,
+   0.389414,
+   -0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftShoulder",
+  "part": "mantle_l",
+  "pivot_visual_space": [
+   -0.33455,
+   1.61488,
+   -0.05758
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Fur": 140,
+   "Glyph": 58,
+   "Metal": 848
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 1118,
+  "worn_with": "chest"
+ },
+ "Mage_T4_mantle_l_v1": {
+  "bind_pose_overlaps": {
+   "body": 28,
+   "chest": 229,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorDeepNorthMageChest",
+   "ArmorDeepNorthMagelegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_mantle_l_v1.fbx",
+  "localEulerAngles": [
+   0.204,
+   83.942,
+   250.998
+  ],
+  "localPosition": [
+   4.2e-05,
+   0.001824,
+   -0.000568
+  ],
+  "localRotation": [
+   -0.543678,
+   0.389414,
+   -0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftShoulder",
+  "part": "mantle_l_v1",
+  "pivot_visual_space": [
+   -0.26752,
+   1.66563,
+   -0.06507
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Fur": 140,
+   "Glyph": 58,
+   "Metal": 848
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 1118,
+  "worn_with": "chest"
+ },
+ "Mage_T4_mantle_r": {
+  "bind_pose_overlaps": {
+   "body": 16,
+   "chest": 47,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_mantle_r.fbx",
+  "localEulerAngles": [
+   0.204,
+   276.058,
+   109.002
+  ],
+  "localPosition": [
+   -0.000185,
+   0.002631,
+   -0.000294
+  ],
+  "localRotation": [
+   -0.543678,
+   -0.389414,
+   0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightShoulder",
+  "part": "mantle_r",
+  "pivot_visual_space": [
+   0.33548,
+   1.61495,
+   -0.04825
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Fur": 140,
+   "Glyph": 58,
+   "Metal": 848
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 1118,
+  "worn_with": "chest"
+ },
+ "Mage_T4_mantle_r_v1": {
+  "bind_pose_overlaps": {
+   "body": 28,
+   "chest": 234,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorDeepNorthMageChest",
+   "ArmorDeepNorthMagelegs"
+  ],
+  "fbx": "blender/out/armor/Mage_T4_mantle_r_v1.fbx",
+  "localEulerAngles": [
+   0.204,
+   276.058,
+   109.002
+  ],
+  "localPosition": [
+   -6.5e-05,
+   0.001823,
+   -0.000567
+  ],
+  "localRotation": [
+   -0.543678,
+   -0.389414,
+   0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightShoulder",
+  "part": "mantle_r_v1",
+  "pivot_visual_space": [
+   0.26751,
+   1.6658,
+   -0.06277
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Fur": 140,
+   "Glyph": 58,
+   "Metal": 848
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 1118,
+  "worn_with": "chest"
+ },
+ "Paladin_T1_gorget": {
+  "bind_pose_overlaps": {
+   "body": 93,
+   "chest": 309,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorBronzeChest",
+   "ArmorBronzeLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T1_gorget.fbx",
+  "localEulerAngles": [
+   5.662,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   -1e-06,
+   0.001539,
+   0.000203
+  ],
+  "localRotation": [
+   0.049387,
+   0.0,
+   0.0,
+   0.99878
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Spine2",
+  "part": "gorget",
+  "pivot_visual_space": [
+   -5e-05,
+   1.6839,
+   -0.04051
+  ],
+  "slot_tris": {
+   "Glyph": 36,
+   "Metal": 552
+  },
+  "slots": [
+   "Metal",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 588,
+  "worn_with": "chest"
+ },
+ "Paladin_T1_helmet": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 0,
+   "legs": 0
+  },
+  "chosen_variant": "B",
+  "class": "Paladin",
+  "concept": "Mask helm (bronze): full face mask with eye holes, nose ridge, moustache and lips, solid neck guard, low comb",
+  "donor_base": [
+   "ArmorBronzeChest",
+   "ArmorBronzeLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T1_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Glyph": 56,
+   "Metal": 1766
+  },
+  "slots": [
+   "Metal",
+   "Glyph"
+  ],
+  "status": "shapes approved (B), 2026-11-17, owner: \"B all\"",
+  "tier": 1,
+  "tris": 1822,
+  "worn_with": "helmet"
+ },
+ "Paladin_T1_helmet_A": {
+  "alternate": "not chosen (the owner picked B)",
+  "bind_pose_overlaps": {
+   "body": 28,
+   "chest": 91,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "concept": "Valsgarde spectacle helm (bronze): riveted cross bands, low comb, spectacle guard with nasal, full mail aventail over mouth and neck",
+  "donor_base": [
+   "ArmorBronzeChest",
+   "ArmorBronzeLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T1_helmet_A.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_A",
+  "slot_tris": {
+   "Glyph": 88,
+   "Mail": 168,
+   "Metal": 1408
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Mail"
+  ],
+  "tier": 1,
+  "tris": 1664,
+  "worn_with": "helmet"
+ },
+ "Paladin_T1_helmet_v1": {
+  "bind_pose_overlaps": {
+   "body": 74,
+   "chest": 144,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorBronzeChest",
+   "ArmorBronzeLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T1_helmet_v1.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_v1",
+  "slot_tris": {
+   "Glyph": 56,
+   "Mail": 140,
+   "Metal": 1348
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Mail"
+  ],
+  "superseded": "v1 (first pass), kept for reference; replaced by helmet_A / helmet_B on owner review 2026-11-17",
+  "tier": 1,
+  "tris": 1544,
+  "worn_with": "helmet"
+ },
+ "Paladin_T1_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 10,
+   "chest": 83,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorBronzeChest",
+   "ArmorBronzeLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T1_pauldron_l.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   0.000158,
+   9.3e-05,
+   -0.000217
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.25194,
+   1.62231,
+   -0.04748
+  ],
+  "slot_tris": {
+   "Glyph": 58,
+   "Leather": 60,
+   "Metal": 488
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 606,
+  "worn_with": "chest"
+ },
+ "Paladin_T1_pauldron_r": {
+  "bind_pose_overlaps": {
+   "body": 12,
+   "chest": 87,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorBronzeChest",
+   "ArmorBronzeLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T1_pauldron_r.fbx",
+  "localEulerAngles": [
+   359.973,
+   270.354,
+   148.357
+  ],
+  "localPosition": [
+   -0.000159,
+   0.0001,
+   -0.000214
+  ],
+  "localRotation": [
+   -0.678258,
+   -0.192032,
+   0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightArm",
+  "part": "pauldron_r",
+  "pivot_visual_space": [
+   0.25206,
+   1.62161,
+   -0.04741
+  ],
+  "slot_tris": {
+   "Glyph": 58,
+   "Leather": 60,
+   "Metal": 488
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 606,
+  "worn_with": "chest"
+ },
+ "Paladin_T1_tasset_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorBronzeChest",
+   "ArmorBronzeLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T1_tasset_l.fbx",
+  "localEulerAngles": [
+   3.853,
+   0.061,
+   180.897
+  ],
+  "localPosition": [
+   0.000939,
+   0.000949,
+   0.001324
+  ],
+  "localRotation": [
+   -0.000268,
+   0.033618,
+   -0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftUpLeg",
+  "part": "tasset_l",
+  "pivot_visual_space": [
+   -0.19822,
+   0.97029,
+   0.11348
+  ],
+  "slot_tris": {
+   "Glyph": 32,
+   "Leather": 44,
+   "Metal": 200
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 276,
+  "worn_with": "legs"
+ },
+ "Paladin_T1_tasset_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorBronzeChest",
+   "ArmorBronzeLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T1_tasset_r.fbx",
+  "localEulerAngles": [
+   3.853,
+   359.939,
+   179.103
+  ],
+  "localPosition": [
+   -0.00094,
+   0.000949,
+   0.001328
+  ],
+  "localRotation": [
+   -0.000268,
+   -0.033618,
+   0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightUpLeg",
+  "part": "tasset_r",
+  "pivot_visual_space": [
+   0.19824,
+   0.97029,
+   0.11394
+  ],
+  "slot_tris": {
+   "Glyph": 26,
+   "Leather": 44,
+   "Metal": 200
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 270,
+  "worn_with": "legs"
+ },
+ "Paladin_T2_gorget": {
+  "bind_pose_overlaps": {
+   "body": 92,
+   "chest": 106,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorPaddedCuirass",
+   "ArmorPaddedGreaves"
+  ],
+  "fbx": "blender/out/armor/Paladin_T2_gorget.fbx",
+  "localEulerAngles": [
+   5.662,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   4e-06,
+   0.0015,
+   8.7e-05
+  ],
+  "localRotation": [
+   0.049387,
+   0.0,
+   0.0,
+   0.99878
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Spine2",
+  "part": "gorget",
+  "pivot_visual_space": [
+   0.00043,
+   1.67889,
+   -0.05167
+  ],
+  "slot_tris": {
+   "Fur": 120,
+   "Glyph": 36,
+   "Metal": 512
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 668,
+  "worn_with": "chest"
+ },
+ "Paladin_T2_helmet": {
+  "bind_pose_overlaps": {
+   "body": 44,
+   "chest": 50,
+   "legs": 0
+  },
+  "chosen_variant": "B",
+  "class": "Paladin",
+  "concept": "Iron mask helm, gilded: gilded brows and moustache, shield-boss disc on the forehead, beast-head crest, runes on the mask's cheeks, laminated neck guard with fur",
+  "donor_base": [
+   "ArmorPaddedCuirass",
+   "ArmorPaddedGreaves"
+  ],
+  "fbx": "blender/out/armor/Paladin_T2_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Fur": 86,
+   "Gilt": 496,
+   "Glyph": 146,
+   "Metal": 1422
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Gilt"
+  ],
+  "status": "shapes approved (B), 2026-11-17, owner: \"B all\"",
+  "tier": 2,
+  "tris": 2150,
+  "worn_with": "helmet"
+ },
+ "Paladin_T2_helmet_A": {
+  "alternate": "not chosen (the owner picked B)",
+  "bind_pose_overlaps": {
+   "body": 28,
+   "chest": 237,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "concept": "Iron spectacle helm, gilded: comb crest ending in beast heads front and back, gilded brow band and boar-headed eyebrows, sun-disc boss on the forehead, mail aventail",
+  "donor_base": [
+   "ArmorPaddedCuirass",
+   "ArmorPaddedGreaves"
+  ],
+  "fbx": "blender/out/armor/Paladin_T2_helmet_A.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_A",
+  "slot_tris": {
+   "Gilt": 720,
+   "Glyph": 120,
+   "Mail": 168,
+   "Metal": 968
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Mail",
+   "Gilt"
+  ],
+  "tier": 2,
+  "tris": 1976,
+  "worn_with": "helmet"
+ },
+ "Paladin_T2_helmet_v1": {
+  "bind_pose_overlaps": {
+   "body": 68,
+   "chest": 196,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorPaddedCuirass",
+   "ArmorPaddedGreaves"
+  ],
+  "fbx": "blender/out/armor/Paladin_T2_helmet_v1.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_v1",
+  "slot_tris": {
+   "Fur": 216,
+   "Glyph": 128,
+   "Metal": 1548
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "superseded": "v1 (first pass), kept for reference; replaced by helmet_A / helmet_B on owner review 2026-11-17",
+  "tier": 2,
+  "tris": 1892,
+  "worn_with": "helmet"
+ },
+ "Paladin_T2_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 5,
+   "chest": 85,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorPaddedCuirass",
+   "ArmorPaddedGreaves"
+  ],
+  "fbx": "blender/out/armor/Paladin_T2_pauldron_l.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   9e-05,
+   0.000223,
+   -0.000263
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.26262,
+   1.61366,
+   -0.05426
+  ],
+  "slot_tris": {
+   "Fur": 76,
+   "Glyph": 60,
+   "Metal": 668
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 804,
+  "worn_with": "chest"
+ },
+ "Paladin_T2_pauldron_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 83,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorPaddedCuirass",
+   "ArmorPaddedGreaves"
+  ],
+  "fbx": "blender/out/armor/Paladin_T2_pauldron_r.fbx",
+  "localEulerAngles": [
+   359.973,
+   270.354,
+   148.357
+  ],
+  "localPosition": [
+   -7.8e-05,
+   0.000223,
+   -0.000263
+  ],
+  "localRotation": [
+   -0.678258,
+   -0.192032,
+   0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightArm",
+  "part": "pauldron_r",
+  "pivot_visual_space": [
+   0.2627,
+   1.61366,
+   -0.0555
+  ],
+  "slot_tris": {
+   "Fur": 76,
+   "Glyph": 60,
+   "Metal": 668
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 804,
+  "worn_with": "chest"
+ },
+ "Paladin_T2_tasset_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 24,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorPaddedCuirass",
+   "ArmorPaddedGreaves"
+  ],
+  "fbx": "blender/out/armor/Paladin_T2_tasset_l.fbx",
+  "localEulerAngles": [
+   3.853,
+   0.061,
+   180.897
+  ],
+  "localPosition": [
+   0.000972,
+   0.001379,
+   0.001372
+  ],
+  "localRotation": [
+   -0.000268,
+   0.033618,
+   -0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftUpLeg",
+  "part": "tasset_l",
+  "pivot_visual_space": [
+   -0.20213,
+   0.92714,
+   0.11538
+  ],
+  "slot_tris": {
+   "Fur": 56,
+   "Glyph": 40,
+   "Leather": 44,
+   "Metal": 292
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Fur",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 432,
+  "worn_with": "legs"
+ },
+ "Paladin_T2_tasset_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 24,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorPaddedCuirass",
+   "ArmorPaddedGreaves"
+  ],
+  "fbx": "blender/out/armor/Paladin_T2_tasset_r.fbx",
+  "localEulerAngles": [
+   3.853,
+   359.939,
+   179.103
+  ],
+  "localPosition": [
+   -0.000983,
+   0.001374,
+   0.001336
+  ],
+  "localRotation": [
+   -0.000268,
+   -0.033618,
+   0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightUpLeg",
+  "part": "tasset_r",
+  "pivot_visual_space": [
+   0.2033,
+   0.92797,
+   0.11187
+  ],
+  "slot_tris": {
+   "Fur": 56,
+   "Glyph": 32,
+   "Leather": 44,
+   "Metal": 292
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Fur",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 424,
+  "worn_with": "legs"
+ },
+ "Paladin_T3_gorget": {
+  "bind_pose_overlaps": {
+   "body": 63,
+   "chest": 973,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorFlametalChest",
+   "ArmorFlametalLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T3_gorget.fbx",
+  "localEulerAngles": [
+   5.662,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   8e-06,
+   0.001582,
+   0.000299
+  ],
+  "localRotation": [
+   0.049387,
+   0.0,
+   0.0,
+   0.99878
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Spine2",
+  "part": "gorget",
+  "pivot_visual_space": [
+   0.00075,
+   1.68913,
+   -0.03138
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 94,
+   "Metal": 528
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 646,
+  "worn_with": "chest"
+ },
+ "Paladin_T3_helmet": {
+  "bind_pose_overlaps": {
+   "body": 16,
+   "chest": 118,
+   "legs": 0
+  },
+  "chosen_variant": "B",
+  "class": "Paladin",
+  "concept": "Black-metal winged mask helm: four-feather wings swept back from the temples, ember crown, ember-stone boss, beast-head crest, gilded mask features, laminated neck guard",
+  "donor_base": [
+   "ArmorFlametalChest",
+   "ArmorFlametalLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T3_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Crystal": 168,
+   "Gilt": 496,
+   "Glyph": 88,
+   "Metal": 1562
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal",
+   "Gilt"
+  ],
+  "status": "shapes approved (B), 2026-11-17, owner: \"B all\"",
+  "tier": 3,
+  "tris": 2314,
+  "worn_with": "helmet"
+ },
+ "Paladin_T3_helmet_A": {
+  "alternate": "not chosen (the owner picked B)",
+  "bind_pose_overlaps": {
+   "body": 28,
+   "chest": 131,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "concept": "Black-metal horned helm: rune-cut horns curving up into bird heads, gilded rune brow, ember sun-boss, beast-head crest, spectacle guard, mail aventail",
+  "donor_base": [
+   "ArmorFlametalChest",
+   "ArmorFlametalLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T3_helmet_A.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_A",
+  "slot_tris": {
+   "Crystal": 24,
+   "Gilt": 720,
+   "Glyph": 376,
+   "Mail": 168,
+   "Metal": 1084
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal",
+   "Mail",
+   "Gilt"
+  ],
+  "tier": 3,
+  "tris": 2372,
+  "worn_with": "helmet"
+ },
+ "Paladin_T3_helmet_v1": {
+  "bind_pose_overlaps": {
+   "body": 50,
+   "chest": 132,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorFlametalChest",
+   "ArmorFlametalLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T3_helmet_v1.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_v1",
+  "slot_tris": {
+   "Crystal": 72,
+   "Glyph": 194,
+   "Metal": 1924
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "superseded": "v1 (first pass), kept for reference; replaced by helmet_A / helmet_B on owner review 2026-11-17",
+  "tier": 3,
+  "tris": 2190,
+  "worn_with": "helmet"
+ },
+ "Paladin_T3_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 456,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorFlametalChest",
+   "ArmorFlametalLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T3_pauldron_l.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   0.000113,
+   -0.000114,
+   -0.000405
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.2571,
+   1.64982,
+   -0.05205
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 94,
+   "Metal": 668
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 786,
+  "worn_with": "chest"
+ },
+ "Paladin_T3_pauldron_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 377,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorFlametalChest",
+   "ArmorFlametalLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T3_pauldron_r.fbx",
+  "localEulerAngles": [
+   359.973,
+   270.354,
+   148.357
+  ],
+  "localPosition": [
+   -9.8e-05,
+   -0.000231,
+   -0.000411
+  ],
+  "localRotation": [
+   -0.678258,
+   -0.192032,
+   0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightArm",
+  "part": "pauldron_r",
+  "pivot_visual_space": [
+   0.25149,
+   1.66009,
+   -0.05361
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 94,
+   "Metal": 668
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 786,
+  "worn_with": "chest"
+ },
+ "Paladin_T3_tasset_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 136,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorFlametalChest",
+   "ArmorFlametalLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T3_tasset_l.fbx",
+  "localEulerAngles": [
+   3.853,
+   0.061,
+   180.897
+  ],
+  "localPosition": [
+   0.001316,
+   0.001443,
+   0.001442
+  ],
+  "localRotation": [
+   -0.000268,
+   0.033618,
+   -0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftUpLeg",
+  "part": "tasset_l",
+  "pivot_visual_space": [
+   -0.23665,
+   0.92082,
+   0.12201
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 36,
+   "Metal": 332
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 392,
+  "worn_with": "legs"
+ },
+ "Paladin_T3_tasset_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 136,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorFlametalChest",
+   "ArmorFlametalLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T3_tasset_r.fbx",
+  "localEulerAngles": [
+   3.853,
+   359.939,
+   179.103
+  ],
+  "localPosition": [
+   -0.001316,
+   0.001443,
+   0.001434
+  ],
+  "localRotation": [
+   -0.000268,
+   -0.033618,
+   0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightUpLeg",
+  "part": "tasset_r",
+  "pivot_visual_space": [
+   0.23668,
+   0.92089,
+   0.1212
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 40,
+   "Metal": 332
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 396,
+  "worn_with": "legs"
+ },
+ "Paladin_T4_gorget": {
+  "bind_pose_overlaps": {
+   "body": 59,
+   "chest": 52,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_gorget.fbx",
+  "localEulerAngles": [
+   5.662,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   8.5e-05,
+   0.001964,
+   0.000174
+  ],
+  "localRotation": [
+   0.049387,
+   0.0,
+   0.0,
+   0.99878
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Spine2",
+  "part": "gorget",
+  "pivot_visual_space": [
+   0.00852,
+   1.72597,
+   -0.0476
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 36,
+   "Metal": 656
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 716,
+  "worn_with": "chest"
+ },
+ "Paladin_T4_gorget_v1": {
+  "bind_pose_overlaps": {
+   "body": 32,
+   "chest": 698,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorDeepNorthHeavyChest",
+   "ArmorDeepNorthHeavylegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_gorget_v1.fbx",
+  "localEulerAngles": [
+   5.662,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   9e-06,
+   0.001618,
+   0.000272
+  ],
+  "localRotation": [
+   0.049387,
+   0.0,
+   0.0,
+   0.99878
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Spine2",
+  "part": "gorget_v1",
+  "pivot_visual_space": [
+   0.0009,
+   1.69253,
+   -0.03442
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 36,
+   "Metal": 640
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 700,
+  "worn_with": "chest"
+ },
+ "Paladin_T4_helmet": {
+  "bind_pose_overlaps": {
+   "body": 16,
+   "chest": 0,
+   "legs": 0
+  },
+  "chosen_variant": "B",
+  "class": "Paladin",
+  "concept": "Frost-steel great-winged mask helm: great five-feather wings, ice crown, beast-head crest, gilded mask features, an ice-stone boss on the brow, laminated neck guard",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Crystal": 168,
+   "Gilt": 496,
+   "Glyph": 88,
+   "Metal": 1634
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal",
+   "Gilt"
+  ],
+  "status": "shapes approved (B), 2026-11-17, owner: \"B all\"",
+  "tier": 4,
+  "tris": 2386,
+  "worn_with": "helmet"
+ },
+ "Paladin_T4_helmet_A": {
+  "alternate": "not chosen (the owner picked B)",
+  "bind_pose_overlaps": {
+   "body": 36,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "concept": "Frost-steel halo helm: a gilded sun halo behind the head with ice rays, ice crown on the brow band, beast-head crest, gilded spectacles, mail aventail",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_helmet_A.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_A",
+  "slot_tris": {
+   "Crystal": 336,
+   "Gilt": 904,
+   "Glyph": 120,
+   "Mail": 168,
+   "Metal": 776
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal",
+   "Mail",
+   "Gilt"
+  ],
+  "tier": 4,
+  "tris": 2304,
+  "worn_with": "helmet"
+ },
+ "Paladin_T4_helmet_v1": {
+  "bind_pose_overlaps": {
+   "body": 48,
+   "chest": 40,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_helmet_v1.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet_v1",
+  "slot_tris": {
+   "Crystal": 216,
+   "Glyph": 56,
+   "Metal": 2136
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "superseded": "v1 (first pass), kept for reference; replaced by helmet_A / helmet_B on owner review 2026-11-17",
+  "tier": 4,
+  "tris": 2408,
+  "worn_with": "helmet"
+ },
+ "Paladin_T4_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 8,
+   "chest": 54,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_pauldron_l.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   0.000259,
+   -0.000233,
+   -0.000284
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.24061,
+   1.65362,
+   -0.03742
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Glyph": 92,
+   "Metal": 780
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 944,
+  "worn_with": "chest"
+ },
+ "Paladin_T4_pauldron_l_v1": {
+  "bind_pose_overlaps": {
+   "body": 4,
+   "chest": 274,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorDeepNorthHeavyChest",
+   "ArmorDeepNorthHeavylegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_pauldron_l_v1.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   0.00025,
+   -0.000487,
+   -0.000715
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l_v1",
+  "pivot_visual_space": [
+   -0.264,
+   1.69791,
+   -0.03855
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Glyph": 92,
+   "Metal": 780
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 944,
+  "worn_with": "chest"
+ },
+ "Paladin_T4_pauldron_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 66,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_pauldron_r.fbx",
+  "localEulerAngles": [
+   359.973,
+   270.354,
+   148.357
+  ],
+  "localPosition": [
+   4e-06,
+   0.000573,
+   -0.000759
+  ],
+  "localRotation": [
+   -0.678258,
+   -0.192032,
+   0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightArm",
+  "part": "pauldron_r",
+  "pivot_visual_space": [
+   0.32323,
+   1.6099,
+   -0.06401
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Glyph": 92,
+   "Metal": 780
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 944,
+  "worn_with": "chest"
+ },
+ "Paladin_T4_pauldron_r_v1": {
+  "bind_pose_overlaps": {
+   "body": 4,
+   "chest": 272,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorDeepNorthHeavyChest",
+   "ArmorDeepNorthHeavylegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_pauldron_r_v1.fbx",
+  "localEulerAngles": [
+   359.973,
+   270.354,
+   148.357
+  ],
+  "localPosition": [
+   -0.00025,
+   -0.000488,
+   -0.000716
+  ],
+  "localRotation": [
+   -0.678258,
+   -0.192032,
+   0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightArm",
+  "part": "pauldron_r_v1",
+  "pivot_visual_space": [
+   0.26398,
+   1.69802,
+   -0.03861
+  ],
+  "slot_tris": {
+   "Crystal": 72,
+   "Glyph": 92,
+   "Metal": 780
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 944,
+  "worn_with": "chest"
+ },
+ "Paladin_T4_tasset_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_tasset_l.fbx",
+  "localEulerAngles": [
+   3.853,
+   0.061,
+   180.897
+  ],
+  "localPosition": [
+   0.001185,
+   0.001507,
+   0.001596
+  ],
+  "localRotation": [
+   -0.000268,
+   0.033618,
+   -0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftUpLeg",
+  "part": "tasset_l",
+  "pivot_visual_space": [
+   -0.22368,
+   0.91325,
+   0.1369
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 30,
+   "Metal": 444
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 498,
+  "worn_with": "legs"
+ },
+ "Paladin_T4_tasset_l_v1": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 42,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorDeepNorthHeavyChest",
+   "ArmorDeepNorthHeavylegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_tasset_l_v1.fbx",
+  "localEulerAngles": [
+   3.853,
+   0.061,
+   180.897
+  ],
+  "localPosition": [
+   0.001251,
+   0.001505,
+   0.001547
+  ],
+  "localRotation": [
+   -0.000268,
+   0.033618,
+   -0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftUpLeg",
+  "part": "tasset_l_v1",
+  "pivot_visual_space": [
+   -0.2303,
+   0.91389,
+   0.13203
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 30,
+   "Metal": 444
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 498,
+  "worn_with": "legs"
+ },
+ "Paladin_T4_tasset_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 3,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_tasset_r.fbx",
+  "localEulerAngles": [
+   3.853,
+   359.939,
+   179.103
+  ],
+  "localPosition": [
+   -0.00116,
+   0.001508,
+   0.001582
+  ],
+  "localRotation": [
+   -0.000268,
+   -0.033618,
+   0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightUpLeg",
+  "part": "tasset_r",
+  "pivot_visual_space": [
+   0.2212,
+   0.91323,
+   0.13556
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 36,
+   "Metal": 444
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 504,
+  "worn_with": "legs"
+ },
+ "Paladin_T4_tasset_r_v1": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 42,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorDeepNorthHeavyChest",
+   "ArmorDeepNorthHeavylegs"
+  ],
+  "fbx": "blender/out/armor/Paladin_T4_tasset_r_v1.fbx",
+  "localEulerAngles": [
+   3.853,
+   359.939,
+   179.103
+  ],
+  "localPosition": [
+   -0.001253,
+   0.001504,
+   0.001546
+  ],
+  "localRotation": [
+   -0.000268,
+   -0.033618,
+   0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightUpLeg",
+  "part": "tasset_r_v1",
+  "pivot_visual_space": [
+   0.23041,
+   0.91395,
+   0.13194
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 36,
+   "Metal": 444
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 504,
+  "worn_with": "legs"
+ },
+ "SpellSword_T1_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 86,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorRootChest",
+   "ArmorRootLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T1_belt.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   -6.5e-05,
+   0.00041,
+   -0.000109
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   -0.00646,
+   0.99902,
+   -0.01795
+  ],
+  "slot_tris": {
+   "Glyph": 76,
+   "Leather": 192,
+   "Metal": 152
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 420,
+  "worn_with": "legs"
+ },
+ "SpellSword_T1_bracer_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 634,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorRootChest",
+   "ArmorRootLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T1_bracer_l.fbx",
+  "localEulerAngles": [
+   359.491,
+   89.639,
+   212.445
+  ],
+  "localPosition": [
+   -1.6e-05,
+   0.001423,
+   -2e-06
+  ],
+  "localRotation": [
+   -0.677683,
+   0.19389,
+   -0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftForeArm",
+  "part": "bracer_l",
+  "pivot_visual_space": [
+   -0.4806,
+   1.21389,
+   -0.06335
+  ],
+  "slot_tris": {
+   "Glyph": 22,
+   "Leather": 448,
+   "Metal": 108
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 578,
+  "worn_with": "chest"
+ },
+ "SpellSword_T1_bracer_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 875,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorRootChest",
+   "ArmorRootLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T1_bracer_r.fbx",
+  "localEulerAngles": [
+   359.491,
+   270.361,
+   147.555
+  ],
+  "localPosition": [
+   1.2e-05,
+   0.001438,
+   -1.1e-05
+  ],
+  "localRotation": [
+   -0.677683,
+   -0.19389,
+   0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightForeArm",
+  "part": "bracer_r",
+  "pivot_visual_space": [
+   0.48213,
+   1.21312,
+   -0.06295
+  ],
+  "slot_tris": {
+   "Glyph": 22,
+   "Leather": 448,
+   "Metal": 108
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 578,
+  "worn_with": "chest"
+ },
+ "SpellSword_T1_helmet": {
+  "bind_pose_overlaps": {
+   "body": 20,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorRootChest",
+   "ArmorRootLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T1_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Glyph": 48,
+   "Leather": 328,
+   "Metal": 908
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "status": "shapes approved, 2026-11-17, owner: \"approve spellsword\"",
+  "tier": 1,
+  "tris": 1284,
+  "worn_with": "helmet"
+ },
+ "SpellSword_T1_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 5,
+   "chest": 205,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorRootChest",
+   "ArmorRootLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T1_pauldron_l.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   0.000238,
+   -0.000188,
+   -0.00087
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.29284,
+   1.6805,
+   -0.03983
+  ],
+  "slot_tris": {
+   "Glyph": 22,
+   "Leather": 44,
+   "Metal": 452
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 1,
+  "tris": 518,
+  "worn_with": "chest"
+ },
+ "SpellSword_T2_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 36,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorWolfChest",
+   "ArmorWolfLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T2_belt.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   0.0,
+   0.00035,
+   -0.000159
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   0.0,
+   0.993,
+   -0.02288
+  ],
+  "slot_tris": {
+   "Glyph": 124,
+   "Leather": 192,
+   "Metal": 168
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 484,
+  "worn_with": "legs"
+ },
+ "SpellSword_T2_bracer_l": {
+  "bind_pose_overlaps": {
+   "body": 12,
+   "chest": 84,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorWolfChest",
+   "ArmorWolfLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T2_bracer_l.fbx",
+  "localEulerAngles": [
+   359.491,
+   89.639,
+   212.445
+  ],
+  "localPosition": [
+   -6e-05,
+   0.001295,
+   4.4e-05
+  ],
+  "localRotation": [
+   -0.677683,
+   0.19389,
+   -0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftForeArm",
+  "part": "bracer_l",
+  "pivot_visual_space": [
+   -0.4699,
+   1.22221,
+   -0.06775
+  ],
+  "slot_tris": {
+   "Fur": 168,
+   "Glyph": 48,
+   "Metal": 612
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 828,
+  "worn_with": "chest"
+ },
+ "SpellSword_T2_bracer_r": {
+  "bind_pose_overlaps": {
+   "body": 12,
+   "chest": 87,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorWolfChest",
+   "ArmorWolfLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T2_bracer_r.fbx",
+  "localEulerAngles": [
+   359.491,
+   270.361,
+   147.555
+  ],
+  "localPosition": [
+   2.3e-05,
+   0.001298,
+   4.3e-05
+  ],
+  "localRotation": [
+   -0.677683,
+   -0.19389,
+   0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightForeArm",
+  "part": "bracer_r",
+  "pivot_visual_space": [
+   0.47011,
+   1.22205,
+   -0.06405
+  ],
+  "slot_tris": {
+   "Fur": 168,
+   "Glyph": 48,
+   "Metal": 612
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 828,
+  "worn_with": "chest"
+ },
+ "SpellSword_T2_helmet": {
+  "bind_pose_overlaps": {
+   "body": 57,
+   "chest": 142,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorWolfChest",
+   "ArmorWolfLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T2_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Glyph": 96,
+   "Mail": 140,
+   "Metal": 1316
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Mail"
+  ],
+  "status": "shapes approved, 2026-11-17, owner: \"approve spellsword\"",
+  "tier": 2,
+  "tris": 1552,
+  "worn_with": "helmet"
+ },
+ "SpellSword_T2_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 114,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorWolfChest",
+   "ArmorWolfLegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T2_pauldron_l.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   4.6e-05,
+   -5.2e-05,
+   -0.000844
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.29772,
+   1.66757,
+   -0.05909
+  ],
+  "slot_tris": {
+   "Fur": 96,
+   "Glyph": 22,
+   "Metal": 608
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "tier": 2,
+  "tris": 726,
+  "worn_with": "chest"
+ },
+ "SpellSword_T3_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 18,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorAshlandsMediumChest",
+   "ArmorAshlandsMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T3_belt.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   -0.0,
+   0.00029,
+   -0.000142
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   -0.0,
+   0.987,
+   -0.02126
+  ],
+  "slot_tris": {
+   "Crystal": 48,
+   "Glyph": 182,
+   "Leather": 192,
+   "Metal": 364
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 786,
+  "worn_with": "legs"
+ },
+ "SpellSword_T3_bracer_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorAshlandsMediumChest",
+   "ArmorAshlandsMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T3_bracer_l.fbx",
+  "localEulerAngles": [
+   359.491,
+   89.639,
+   212.445
+  ],
+  "localPosition": [
+   -3.8e-05,
+   0.001298,
+   3e-06
+  ],
+  "localRotation": [
+   -0.677683,
+   0.19389,
+   -0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftForeArm",
+  "part": "bracer_l",
+  "pivot_visual_space": [
+   -0.47347,
+   1.22417,
+   -0.06558
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 84,
+   "Metal": 636
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 744,
+  "worn_with": "chest"
+ },
+ "SpellSword_T3_bracer_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorAshlandsMediumChest",
+   "ArmorAshlandsMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T3_bracer_r.fbx",
+  "localEulerAngles": [
+   359.491,
+   270.361,
+   147.555
+  ],
+  "localPosition": [
+   3.3e-05,
+   0.001298,
+   3e-06
+  ],
+  "localRotation": [
+   -0.677683,
+   -0.19389,
+   0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightForeArm",
+  "part": "bracer_r",
+  "pivot_visual_space": [
+   0.47346,
+   1.22416,
+   -0.06508
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 84,
+   "Metal": 636
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 744,
+  "worn_with": "chest"
+ },
+ "SpellSword_T3_helmet": {
+  "bind_pose_overlaps": {
+   "body": 72,
+   "chest": 287,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorAshlandsMediumChest",
+   "ArmorAshlandsMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T3_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 242,
+   "Mail": 140,
+   "Metal": 1792
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "status": "shapes approved, 2026-11-17, owner: \"approve spellsword\"",
+  "tier": 3,
+  "tris": 2198,
+  "worn_with": "helmet"
+ },
+ "SpellSword_T3_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 68,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorAshlandsMediumChest",
+   "ArmorAshlandsMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T3_pauldron_l.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   -4.4e-05,
+   9.9e-05,
+   -0.000651
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.28914,
+   1.64456,
+   -0.06797
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 58,
+   "Metal": 696
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 3,
+  "tris": 778,
+  "worn_with": "chest"
+ },
+ "SpellSword_T4_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 8,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_belt.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   0.0,
+   0.00023,
+   -8.7e-05
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   -0.0,
+   0.981,
+   -0.01572
+  ],
+  "slot_tris": {
+   "Crystal": 48,
+   "Glyph": 212,
+   "Leather": 192,
+   "Metal": 364
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 816,
+  "worn_with": "legs"
+ },
+ "SpellSword_T4_belt_v1": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 88,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_belt_v1.fbx",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   0.0,
+   0.00023,
+   4e-06
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt_v1",
+  "pivot_visual_space": [
+   -0.0,
+   0.981,
+   -0.00665
+  ],
+  "slot_tris": {
+   "Crystal": 48,
+   "Glyph": 212,
+   "Leather": 192,
+   "Metal": 364
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 816,
+  "worn_with": "legs"
+ },
+ "SpellSword_T4_bracer_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 18,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_bracer_l.fbx",
+  "localEulerAngles": [
+   359.491,
+   89.639,
+   212.445
+  ],
+  "localPosition": [
+   -1.1e-05,
+   0.0018,
+   -0.000232
+  ],
+  "localRotation": [
+   -0.677683,
+   0.19389,
+   -0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftForeArm",
+  "part": "bracer_l",
+  "pivot_visual_space": [
+   -0.52029,
+   1.1944,
+   -0.06261
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 134,
+   "Leather": 88,
+   "Metal": 504
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 750,
+  "worn_with": "chest"
+ },
+ "SpellSword_T4_bracer_l_v1": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 259,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_bracer_l_v1.fbx",
+  "localEulerAngles": [
+   359.491,
+   89.639,
+   212.445
+  ],
+  "localPosition": [
+   2.2e-05,
+   0.001255,
+   2.9e-05
+  ],
+  "localRotation": [
+   -0.677683,
+   0.19389,
+   -0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftForeArm",
+  "part": "bracer_l_v1",
+  "pivot_visual_space": [
+   -0.46899,
+   1.22639,
+   -0.0596
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 80,
+   "Metal": 748
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 852,
+  "worn_with": "chest"
+ },
+ "SpellSword_T4_bracer_l_v2": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 50,
+   "legs": 18
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_bracer_l_v2.fbx",
+  "localEulerAngles": [
+   359.491,
+   89.639,
+   212.445
+  ],
+  "localPosition": [
+   7e-06,
+   0.001074,
+   0.000549
+  ],
+  "localRotation": [
+   -0.677683,
+   0.19389,
+   -0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftForeArm",
+  "part": "bracer_l_v2",
+  "pivot_visual_space": [
+   -0.41541,
+   1.21381,
+   -0.06093
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 80,
+   "Metal": 748
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the option-B T4 bracer before the bracer fix (strict fit, inflated over the base's elbow cuff), kept as a named alternate",
+  "tier": 4,
+  "tris": 852,
+  "worn_with": "chest"
+ },
+ "SpellSword_T4_bracer_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 18,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_bracer_r.fbx",
+  "localEulerAngles": [
+   359.491,
+   270.361,
+   147.555
+  ],
+  "localPosition": [
+   1.3e-05,
+   0.0018,
+   -0.000232
+  ],
+  "localRotation": [
+   -0.677683,
+   -0.19389,
+   0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightForeArm",
+  "part": "bracer_r",
+  "pivot_visual_space": [
+   0.52029,
+   1.19444,
+   -0.06282
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 134,
+   "Leather": 88,
+   "Metal": 504
+  },
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 750,
+  "worn_with": "chest"
+ },
+ "SpellSword_T4_bracer_r_v1": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 377,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_bracer_r_v1.fbx",
+  "localEulerAngles": [
+   359.491,
+   270.361,
+   147.555
+  ],
+  "localPosition": [
+   -2.5e-05,
+   0.001264,
+   1.7e-05
+  ],
+  "localRotation": [
+   -0.677683,
+   -0.19389,
+   0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightForeArm",
+  "part": "bracer_r_v1",
+  "pivot_visual_space": [
+   0.4705,
+   1.22639,
+   -0.05939
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 80,
+   "Metal": 748
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 852,
+  "worn_with": "chest"
+ },
+ "SpellSword_T4_bracer_r_v2": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 50,
+   "legs": 18
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_bracer_r_v2.fbx",
+  "localEulerAngles": [
+   359.491,
+   270.361,
+   147.555
+  ],
+  "localPosition": [
+   -1.6e-05,
+   0.001083,
+   0.000536
+  ],
+  "localRotation": [
+   -0.677683,
+   -0.19389,
+   0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightForeArm",
+  "part": "bracer_r_v2",
+  "pivot_visual_space": [
+   0.41701,
+   1.21381,
+   -0.06004
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 80,
+   "Metal": 748
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the option-B T4 bracer before the bracer fix (strict fit, inflated over the base's elbow cuff), kept as a named alternate",
+  "tier": 4,
+  "tris": 852,
+  "worn_with": "chest"
+ },
+ "SpellSword_T4_helmet": {
+  "bind_pose_overlaps": {
+   "body": 62,
+   "chest": 53,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_helmet.fbx",
+  "localEulerAngles": [
+   0,
+   0,
+   0
+  ],
+  "localPosition": [
+   0,
+   0,
+   0
+  ],
+  "localRotation": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "localScale": [
+   1,
+   1,
+   1
+  ],
+  "parent": "Helmet_attach (VisEquipment.m_helmet), as a child of the item prefab's \"attach\"",
+  "part": "helmet",
+  "slot_tris": {
+   "Crystal": 48,
+   "Fur": 104,
+   "Glyph": 184,
+   "Metal": 2104
+  },
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "shapes approved, 2026-11-17, owner: \"approve spellsword\"",
+  "tier": 4,
+  "tris": 2440,
+  "worn_with": "helmet"
+ },
+ "SpellSword_T4_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 2,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_pauldron_l.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   9.3e-05,
+   5.2e-05,
+   -0.000717
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.29233,
+   1.65206,
+   -0.05423
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 58,
+   "Metal": 940
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "Option B approved, 2026-11-17 (strict fit over the slimmer T4 base)",
+  "tier": 4,
+  "tris": 1022,
+  "worn_with": "chest"
+ },
+ "SpellSword_T4_pauldron_l_v1": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 16,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/SpellSword_T4_pauldron_l_v1.fbx",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   0.000122,
+   5.6e-05,
+   -0.000717
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l_v1",
+  "pivot_visual_space": [
+   -0.29256,
+   1.6517,
+   -0.05136
+  ],
+  "slot_tris": {
+   "Crystal": 24,
+   "Glyph": 58,
+   "Metal": 940
+  },
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "status": "superseded: the T4 plate before the option-B fix (vanilla Deep North base, standard fit), kept as a named alternate",
+  "tier": 4,
+  "tris": 1022,
+  "worn_with": "chest"
+ },
+ "_about": "Rigid Runic armour pieces (make_armor.py). For each piece: create an empty ANCHOR as a child of `parent` with this local transform, then the FBX's mesh under it at identity. Units: Unity, the rig's bind pose, read from the 1.0.21 Player prefab. localScale 0.01 cancels the bone chain's x100 (Armature) so the mesh is in Visual-space metres (x0.95 in world, like the body). localRotation undoes the bone's bind rotation, so in the bind pose the anchor is axis-aligned with the character. Helmets go under the item's \"attach\" child exactly like vanilla helmets (VisEquipment.AttachItem parents it to m_helmet = Helmet_attach).",
+ "_kits": {
+  "Mage_T1": {
+   "base_donors": [
+    "ArmorTrollLeatherChest",
+    "ArmorTrollLeatherLegs"
+   ],
+   "note": "",
+   "tris": 3972
+  },
+  "Mage_T2": {
+   "base_donors": [
+    "ArmorFenringChest",
+    "ArmorFenringLegs"
+   ],
+   "note": "",
+   "tris": 4408
+  },
+  "Mage_T3": {
+   "base_donors": [
+    "ArmorMageChest_Ashlands",
+    "ArmorMageLegs_Ashlands"
+   ],
+   "note": "",
+   "tris": 5138
+  },
+  "Mage_T4": {
+   "base_donors": [
+    "ArmorMageChest",
+    "ArmorMageLegs"
+   ],
+   "note": "T4 base layer changed by the option-B pick: set ArmorSets.cs Donors to these and set the T4 armour stats in code (do not inherit the Mistlands donors' stats)",
+   "tris": 5524
+  },
+  "Paladin_T1": {
+   "base_donors": [
+    "ArmorBronzeChest",
+    "ArmorBronzeLegs"
+   ],
+   "note": "",
+   "tris": 4168
+  },
+  "Paladin_T2": {
+   "base_donors": [
+    "ArmorPaddedCuirass",
+    "ArmorPaddedGreaves"
+   ],
+   "note": "",
+   "tris": 5282
+  },
+  "Paladin_T3": {
+   "base_donors": [
+    "ArmorFlametalChest",
+    "ArmorFlametalLegs"
+   ],
+   "note": "",
+   "tris": 5320
+  },
+  "Paladin_T4": {
+   "base_donors": [
+    "ArmorCarapaceChest",
+    "ArmorCarapaceLegs"
+   ],
+   "note": "T4 base layer changed by the option-B pick: set ArmorSets.cs Donors to these and set the T4 armour stats in code (do not inherit the Mistlands donors' stats)",
+   "tris": 5992
+  },
+  "SpellSword_T1": {
+   "base_donors": [
+    "ArmorRootChest",
+    "ArmorRootLegs"
+   ],
+   "note": "",
+   "tris": 3378
+  },
+  "SpellSword_T2": {
+   "base_donors": [
+    "ArmorWolfChest",
+    "ArmorWolfLegs"
+   ],
+   "note": "",
+   "tris": 4418
+  },
+  "SpellSword_T3": {
+   "base_donors": [
+    "ArmorAshlandsMediumChest",
+    "ArmorAshlandsMediumlegs"
+   ],
+   "note": "",
+   "tris": 5250
+  },
+  "SpellSword_T4": {
+   "base_donors": [
+    "ArmorDeepNorthMediumChest",
+    "ArmorDeepNorthMediumlegs"
+   ],
+   "note": "",
+   "tris": 5778
+  }
+ }
+}

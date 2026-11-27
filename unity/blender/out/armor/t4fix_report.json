@@ -1,0 +1,83 @@
+{
+ "Mage current": {
+  "body": 56,
+  "base": 543,
+  "tris": 3220,
+  "base_layer": [
+   "ArmorDeepNorthMageChest",
+   "ArmorDeepNorthMagelegs"
+  ]
+ },
+ "SpellSword current": {
+  "body": 0,
+  "base": 740,
+  "tris": 3542,
+  "base_layer": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ]
+ },
+ "Paladin current": {
+  "body": 40,
+  "base": 1328,
+  "tris": 3590,
+  "base_layer": [
+   "ArmorDeepNorthHeavyChest",
+   "ArmorDeepNorthHeavylegs"
+  ]
+ },
+ "Mage A": {
+  "body": 44,
+  "base": 168,
+  "tris": 3220,
+  "base_layer": [
+   "ArmorDeepNorthMageChest",
+   "ArmorDeepNorthMagelegs"
+  ]
+ },
+ "SpellSword A": {
+  "body": 0,
+  "base": 146,
+  "tris": 3542,
+  "base_layer": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ]
+ },
+ "Paladin A": {
+  "body": 50,
+  "base": 310,
+  "tris": 3606,
+  "base_layer": [
+   "ArmorDeepNorthHeavyChest",
+   "ArmorDeepNorthHeavylegs"
+  ]
+ },
+ "Mage B": {
+  "body": 34,
+  "base": 108,
+  "tris": 3220,
+  "base_layer": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ]
+ },
+ "SpellSword B": {
+  "body": 0,
+  "base": 146,
+  "tris": 3542,
+  "base_layer": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ]
+ },
+ "Paladin B": {
+  "body": 67,
+  "base": 175,
+  "tris": 3606,
+  "base_layer": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ]
+ }
+}

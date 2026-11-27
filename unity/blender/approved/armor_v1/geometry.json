@@ -1,0 +1,688 @@
+{
+ "Mage_T1_belt": {
+  "fbx": "Mage_T1_belt.fbx",
+  "polys": 278,
+  "sha1": "26e30f83ccf7cc29a292643753ea291ced87b07d",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 316
+ },
+ "Mage_T1_helmet": {
+  "fbx": "Mage_T1_helmet.fbx",
+  "polys": 1140,
+  "sha1": "5b68ff22d11b4110d3bda1c75c9378a1f4fb4990",
+  "slots": [
+   "Leather",
+   "Glyph",
+   "Crystal",
+   "Bone",
+   "Wood"
+  ],
+  "verts": 1166
+ },
+ "Mage_T1_mantle_l": {
+  "fbx": "Mage_T1_mantle_l.fbx",
+  "polys": 340,
+  "sha1": "876a13427ed248eb66900f18924883bff1722fac",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 336
+ },
+ "Mage_T1_mantle_r": {
+  "fbx": "Mage_T1_mantle_r.fbx",
+  "polys": 340,
+  "sha1": "03e3431bc7b6026bc0b01558de4f26581287595c",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 336
+ },
+ "Mage_T2_belt": {
+  "fbx": "Mage_T2_belt.fbx",
+  "polys": 321,
+  "sha1": "dc26dd91f681b30e8060d8913d6571388ce667cb",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 376
+ },
+ "Mage_T2_helmet": {
+  "fbx": "Mage_T2_helmet.fbx",
+  "polys": 1194,
+  "sha1": "54051147b8100a5ff32d532987cdba204d888a1f",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "verts": 1225
+ },
+ "Mage_T2_mantle_l": {
+  "fbx": "Mage_T2_mantle_l.fbx",
+  "polys": 420,
+  "sha1": "c35ceecb344aebc1f335da8154c1a490c35e4cf7",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 420
+ },
+ "Mage_T2_mantle_r": {
+  "fbx": "Mage_T2_mantle_r.fbx",
+  "polys": 420,
+  "sha1": "cccb688b9431b1718acfeea989478ac53981aaad",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 420
+ },
+ "Mage_T3_belt": {
+  "fbx": "Mage_T3_belt.fbx",
+  "polys": 526,
+  "sha1": "2eb8acda554f8283b41e7f54a62d0b84e1f764c3",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 564
+ },
+ "Mage_T3_helmet": {
+  "fbx": "Mage_T3_helmet.fbx",
+  "polys": 1221,
+  "sha1": "6916f5e87ce0a0c557309c971182e8acb796eedd",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "verts": 1280
+ },
+ "Mage_T3_mantle_l": {
+  "fbx": "Mage_T3_mantle_l.fbx",
+  "polys": 509,
+  "sha1": "ef6fdfae7f82d6cbc0b6c92aad5e239d0fbba2d3",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 520
+ },
+ "Mage_T3_mantle_r": {
+  "fbx": "Mage_T3_mantle_r.fbx",
+  "polys": 509,
+  "sha1": "86b9ca1032a91ef26a43fa2c29d179bb65610de0",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 520
+ },
+ "Mage_T4_belt": {
+  "fbx": "Mage_T4_belt.fbx",
+  "polys": 538,
+  "sha1": "d57362219bfbe9cd9c43341fbc3a46d68e97733e",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 580
+ },
+ "Mage_T4_helmet": {
+  "fbx": "Mage_T4_helmet.fbx",
+  "polys": 1371,
+  "sha1": "5068fd8975a91d5a04c8a5a517d59438a82749a9",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "verts": 1307
+ },
+ "Mage_T4_mantle_l": {
+  "fbx": "Mage_T4_mantle_l.fbx",
+  "polys": 593,
+  "sha1": "dd2a59a101d7e0778a170fb065b392d05ff3eb04",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 606
+ },
+ "Mage_T4_mantle_r": {
+  "fbx": "Mage_T4_mantle_r.fbx",
+  "polys": 593,
+  "sha1": "1f0f62bd3fb6e2c22572133869aa1d2547124bf0",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 606
+ },
+ "Paladin_T1_gorget": {
+  "fbx": "Paladin_T1_gorget.fbx",
+  "polys": 310,
+  "sha1": "f4248898392ae14d43808f778479f07a8d5c0711",
+  "slots": [
+   "Metal",
+   "Glyph"
+  ],
+  "verts": 320
+ },
+ "Paladin_T1_helmet": {
+  "fbx": "Paladin_T1_helmet.fbx",
+  "polys": 964,
+  "sha1": "3fb731732e7e17908db0c7de43bd9fd54e014ea3",
+  "slots": [
+   "Metal",
+   "Glyph"
+  ],
+  "verts": 993
+ },
+ "Paladin_T1_pauldron_l": {
+  "fbx": "Paladin_T1_pauldron_l.fbx",
+  "polys": 327,
+  "sha1": "ba8acec2e60139e58d521a7146c821f33fe091bc",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 340
+ },
+ "Paladin_T1_pauldron_r": {
+  "fbx": "Paladin_T1_pauldron_r.fbx",
+  "polys": 327,
+  "sha1": "c1eec620ea97946d601adb4fe35ecb958861c81c",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 340
+ },
+ "Paladin_T1_tasset_l": {
+  "fbx": "Paladin_T1_tasset_l.fbx",
+  "polys": 152,
+  "sha1": "2832e75eea84934a1a4f974ac8e20617935f69e8",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 168
+ },
+ "Paladin_T1_tasset_r": {
+  "fbx": "Paladin_T1_tasset_r.fbx",
+  "polys": 149,
+  "sha1": "7b1b78e5823dc3aca84e93b1a527c924860ec71a",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 164
+ },
+ "Paladin_T2_gorget": {
+  "fbx": "Paladin_T2_gorget.fbx",
+  "polys": 358,
+  "sha1": "3775b7b2c0ae42a8c339fd15763e351d9623ff68",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "verts": 368
+ },
+ "Paladin_T2_helmet": {
+  "fbx": "Paladin_T2_helmet.fbx",
+  "polys": 1117,
+  "sha1": "3ffc7e6119e24a8bcb55bf1ca3542a7e7575ca00",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Gilt"
+  ],
+  "verts": 1162
+ },
+ "Paladin_T2_pauldron_l": {
+  "fbx": "Paladin_T2_pauldron_l.fbx",
+  "polys": 434,
+  "sha1": "a72b0d537ed8f4ae27ae43e0245250512ad945bb",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "verts": 452
+ },
+ "Paladin_T2_pauldron_r": {
+  "fbx": "Paladin_T2_pauldron_r.fbx",
+  "polys": 434,
+  "sha1": "d1bc0cf9731bb3af534bb1359a85495b0e66cebd",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "verts": 452
+ },
+ "Paladin_T2_tasset_l": {
+  "fbx": "Paladin_T2_tasset_l.fbx",
+  "polys": 234,
+  "sha1": "5c12e31ac2d8d968d0490629145542ec7786d7fe",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Fur",
+   "Glyph"
+  ],
+  "verts": 256
+ },
+ "Paladin_T2_tasset_r": {
+  "fbx": "Paladin_T2_tasset_r.fbx",
+  "polys": 230,
+  "sha1": "6d6b82ec429a0d1621b0e33746fd66edd4972033",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Fur",
+   "Glyph"
+  ],
+  "verts": 252
+ },
+ "Paladin_T3_gorget": {
+  "fbx": "Paladin_T3_gorget.fbx",
+  "polys": 329,
+  "sha1": "ed7e41b22b4eb67bac19715fb59dc8b85da807a9",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 354
+ },
+ "Paladin_T3_helmet": {
+  "fbx": "Paladin_T3_helmet.fbx",
+  "polys": 1230,
+  "sha1": "ff16368c45ceff0ee69232acd5ab2f3ddcde2629",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal",
+   "Gilt"
+  ],
+  "verts": 1243
+ },
+ "Paladin_T3_pauldron_l": {
+  "fbx": "Paladin_T3_pauldron_l.fbx",
+  "polys": 414,
+  "sha1": "e44ebcd0552c5a6a55b9c63e830f858b3b158971",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 440
+ },
+ "Paladin_T3_pauldron_r": {
+  "fbx": "Paladin_T3_pauldron_r.fbx",
+  "polys": 414,
+  "sha1": "0c8844cd6cb0e25e273ace9b21f71f5073e10d03",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 440
+ },
+ "Paladin_T3_tasset_l": {
+  "fbx": "Paladin_T3_tasset_l.fbx",
+  "polys": 205,
+  "sha1": "7c55f4efd0cd753bc2d85af308406ecf8c0920de",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 228
+ },
+ "Paladin_T3_tasset_r": {
+  "fbx": "Paladin_T3_tasset_r.fbx",
+  "polys": 207,
+  "sha1": "55ee78b5a025f9cbd31897c2f4b964da97c33249",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 228
+ },
+ "Paladin_T4_gorget": {
+  "fbx": "Paladin_T4_gorget.fbx",
+  "polys": 366,
+  "sha1": "33dd4700ecd27538dd3dff59065b4d81e5e78087",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 378
+ },
+ "Paladin_T4_helmet": {
+  "fbx": "Paladin_T4_helmet.fbx",
+  "polys": 1266,
+  "sha1": "2479a97468c7ada18bb70240ad594026f62d73d4",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal",
+   "Gilt"
+  ],
+  "verts": 1283
+ },
+ "Paladin_T4_pauldron_l": {
+  "fbx": "Paladin_T4_pauldron_l.fbx",
+  "polys": 507,
+  "sha1": "5768170ab8bbfd05dfc491f951a66a658c43b102",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 528
+ },
+ "Paladin_T4_pauldron_r": {
+  "fbx": "Paladin_T4_pauldron_r.fbx",
+  "polys": 507,
+  "sha1": "ef88b3735c8fe1e9038e3734965e8524b2e5c49a",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 528
+ },
+ "Paladin_T4_tasset_l": {
+  "fbx": "Paladin_T4_tasset_l.fbx",
+  "polys": 260,
+  "sha1": "9f7ad539fc8947a62058da104cae54c07e5e5cfc",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 284
+ },
+ "Paladin_T4_tasset_r": {
+  "fbx": "Paladin_T4_tasset_r.fbx",
+  "polys": 263,
+  "sha1": "c088c9ff9982953375be818ce0e5c80431cb48b4",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 288
+ },
+ "SpellSword_T1_belt": {
+  "fbx": "SpellSword_T1_belt.fbx",
+  "polys": 234,
+  "sha1": "ccc6f7641bd6880090c56b34889a3505b4b36c91",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 254
+ },
+ "SpellSword_T1_bracer_l": {
+  "fbx": "SpellSword_T1_bracer_l.fbx",
+  "polys": 291,
+  "sha1": "d7aacf3e3e19ffc9ba6eb417218e02df5d9ed1d5",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 304
+ },
+ "SpellSword_T1_bracer_r": {
+  "fbx": "SpellSword_T1_bracer_r.fbx",
+  "polys": 291,
+  "sha1": "8b089b0ed3d35bb7abfc723c663d6490eb0774ed",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 304
+ },
+ "SpellSword_T1_helmet": {
+  "fbx": "SpellSword_T1_helmet.fbx",
+  "polys": 678,
+  "sha1": "9aa08cd954a011f13feda4bb03b60934508d90f5",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 694
+ },
+ "SpellSword_T1_pauldron_l": {
+  "fbx": "SpellSword_T1_pauldron_l.fbx",
+  "polys": 284,
+  "sha1": "60be9800173daabf870285f4a643b271801b2ffb",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 282
+ },
+ "SpellSword_T2_belt": {
+  "fbx": "SpellSword_T2_belt.fbx",
+  "polys": 270,
+  "sha1": "b86d927fbe6445fb2de4b465b0e83ca5190db68b",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph"
+  ],
+  "verts": 302
+ },
+ "SpellSword_T2_bracer_l": {
+  "fbx": "SpellSword_T2_bracer_l.fbx",
+  "polys": 442,
+  "sha1": "a8ff94df846b15bbaeaf2e4de32881e560c63106",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "verts": 456
+ },
+ "SpellSword_T2_bracer_r": {
+  "fbx": "SpellSword_T2_bracer_r.fbx",
+  "polys": 442,
+  "sha1": "0ce4e321d2230ca63f89f779c14eb307907f7fcc",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "verts": 456
+ },
+ "SpellSword_T2_helmet": {
+  "fbx": "SpellSword_T2_helmet.fbx",
+  "polys": 832,
+  "sha1": "3618f6e450cc70f02c1e81facca6367b85a93997",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Mail"
+  ],
+  "verts": 858
+ },
+ "SpellSword_T2_pauldron_l": {
+  "fbx": "SpellSword_T2_pauldron_l.fbx",
+  "polys": 394,
+  "sha1": "2fc9c335c898303da39b6ae999d82f03ab2bdeee",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph"
+  ],
+  "verts": 396
+ },
+ "SpellSword_T3_belt": {
+  "fbx": "SpellSword_T3_belt.fbx",
+  "polys": 411,
+  "sha1": "5922fde7b8cb55e580907b6d91a13411f9ee9c0f",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 452
+ },
+ "SpellSword_T3_bracer_l": {
+  "fbx": "SpellSword_T3_bracer_l.fbx",
+  "polys": 378,
+  "sha1": "0942f64c071f3ab3f4825e5e89ac176c3babe2f9",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 402
+ },
+ "SpellSword_T3_bracer_r": {
+  "fbx": "SpellSword_T3_bracer_r.fbx",
+  "polys": 378,
+  "sha1": "4ba3716e973d83ac7714bdccd804e098278071e5",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 402
+ },
+ "SpellSword_T3_helmet": {
+  "fbx": "SpellSword_T3_helmet.fbx",
+  "polys": 1130,
+  "sha1": "1262bbb67ff584b21e20fbfeab7baebd04fd73ab",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal",
+   "Mail"
+  ],
+  "verts": 1184
+ },
+ "SpellSword_T3_pauldron_l": {
+  "fbx": "SpellSword_T3_pauldron_l.fbx",
+  "polys": 411,
+  "sha1": "71498e28df27d84b974b8a69d7a6fcbcff525fdf",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 424
+ },
+ "SpellSword_T4_belt": {
+  "fbx": "SpellSword_T4_belt.fbx",
+  "polys": 426,
+  "sha1": "39e27a9fc6eb7bc4acea00237cb06b44b4c2bf19",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 472
+ },
+ "SpellSword_T4_bracer_l": {
+  "fbx": "SpellSword_T4_bracer_l.fbx",
+  "polys": 399,
+  "sha1": "0df2172208d9f378f327e400a299312872526ed3",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 428
+ },
+ "SpellSword_T4_bracer_r": {
+  "fbx": "SpellSword_T4_bracer_r.fbx",
+  "polys": 399,
+  "sha1": "3eb5ff5f44dd39eb6418d406879d2657fdc5d413",
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 428
+ },
+ "SpellSword_T4_helmet": {
+  "fbx": "SpellSword_T4_helmet.fbx",
+  "polys": 1259,
+  "sha1": "8c3d1033ce788783978702658e4ed05f8448804b",
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 1304
+ },
+ "SpellSword_T4_pauldron_l": {
+  "fbx": "SpellSword_T4_pauldron_l.fbx",
+  "polys": 536,
+  "sha1": "485b885106b885d639a3432dffbc777c1f183b6c",
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "verts": 554
+ },
+ "_about": "approved armour geometry (step 2, 2026-11-17); sha1 over the sorted anchor-space vertex positions (Blender axes, rounded 1e-5) as the FBX re-imports"
+}

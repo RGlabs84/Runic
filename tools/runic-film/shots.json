@@ -1,0 +1,2329 @@
+{
+ "_doc": "Writes shots.json, the film driver's shot list (RunicFilm reads it at start; a camera path changes with no rebuild).",
+ "uiScale": 1.35,
+ "setTier": {
+  "SpellSword": 4,
+  "Paladin": 4,
+  "Mage": 4
+ },
+ "stages": {
+  "forest": {
+   "biome": "BlackForest",
+   "flatRadius": 8,
+   "flatTolerance": 2.5,
+   "minAboveWater": 2,
+   "biomeRadius": 60,
+   "day": 0.755,
+   "env": "Clear",
+   "clear": 0,
+   "fill": 0
+  },
+  "station": {
+   "biome": "Meadows",
+   "flatRadius": 10,
+   "flatTolerance": 1.2,
+   "minAboveWater": 2,
+   "biomeRadius": 40,
+   "day": 0.74,
+   "env": "Clear",
+   "clear": 12,
+   "fill": 0
+  },
+  "battle": {
+   "biome": "BlackForest",
+   "flatRadius": 14,
+   "flatTolerance": 2.0,
+   "minAboveWater": 2,
+   "biomeRadius": 50,
+   "day": 0.715,
+   "env": "Clear",
+   "clear": 18,
+   "fill": 0.5
+  },
+  "swamp": {
+   "biome": "Swamp",
+   "flatRadius": 8,
+   "flatTolerance": 1.5,
+   "minAboveWater": 0.3,
+   "maxAboveWater": 4,
+   "biomeRadius": 30,
+   "day": 0.745,
+   "env": "Clear",
+   "clear": 12,
+   "fill": 0.7,
+   "fillColor": [
+    0.8,
+    0.9,
+    1.0
+   ]
+  }
+ },
+ "arsenal": {
+  "blade": {
+   "item": "SwordBlackmetal",
+   "rune": "Thurisaz"
+  },
+  "drip": {
+   "item": "SwordSilver",
+   "rune": "Isa"
+  },
+  "swirl": {
+   "item": "Battleaxe",
+   "rune": "Jera"
+  },
+  "fly": {
+   "item": "SpearElderbark",
+   "rune": "Tiwaz"
+  },
+  "rise": {
+   "item": "BowDraugrFang",
+   "rune": "Kenaz"
+  },
+  "pulse": {
+   "item": "MaceSilver",
+   "rune": "Mannaz"
+  },
+  "ward": {
+   "item": "ShieldBlackmetal",
+   "rune": "Algiz"
+  }
+ },
+ "shots": [
+  {
+   "id": "S03",
+   "draft": "3",
+   "stage": "forest",
+   "dur": 5.5,
+   "note": "A carved rune stone in a Black Forest clearing at twilight, its rune glowing; a slow push-in along a clear line",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -10,
+      1.5,
+      2.4
+     ],
+     "look": [
+      "stage",
+      0,
+      1.3,
+      3
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 5.5,
+     "pos": [
+      "stage",
+      -3.0,
+      1.15,
+      2.9
+     ],
+     "look": [
+      "stage",
+      0,
+      1.1,
+      3
+     ],
+     "fov": 40,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [],
+   "stone": "Algiz",
+   "stoneAt": [
+    0,
+    0,
+    3
+   ],
+   "hero": [
+    -1.5,
+    0,
+    -7
+   ],
+   "hideHero": true,
+   "fight": false,
+   "settle": 4
+  },
+  {
+   "id": "S04",
+   "draft": "4",
+   "stage": "forest",
+   "dur": 4.5,
+   "note": "The hero reads the stone (RuneStoneObject.Interact): the server teaches Algiz, the stone crumbles",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -3.9,
+      1.3,
+      3.9
+     ],
+     "look": [
+      "stage",
+      0,
+      1.1,
+      3
+     ],
+     "fov": 42,
+     "roll": 0
+    },
+    {
+     "t": 4.5,
+     "pos": [
+      "stage",
+      -3.5,
+      1.25,
+      3.7
+     ],
+     "look": [
+      "stage",
+      0,
+      1.0,
+      3
+     ],
+     "fov": 40,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.4,
+     "do": "read"
+    }
+   ],
+   "foes": [],
+   "stone": "Algiz",
+   "stoneAt": [
+    0,
+    0,
+    3
+   ],
+   "stoneRevoke": true,
+   "hero": [
+    -1.7,
+    0,
+    3
+   ],
+   "face": [
+    1,
+    0,
+    0
+   ],
+   "fight": false,
+   "class": "SpellSword",
+   "weapon": "blade"
+  },
+  {
+   "id": "S05",
+   "draft": "5",
+   "stage": "station",
+   "dur": 5.5,
+   "note": "The Runic station and its 7 extensions at dusk, every carved rune glowing; a crane down from 6.5 m to eye level",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -8,
+      6.5,
+      -3.5
+     ],
+     "look": [
+      "stage",
+      0.6,
+      0.3,
+      0
+     ],
+     "fov": 50,
+     "roll": 0
+    },
+    {
+     "t": 5.5,
+     "pos": [
+      "stage",
+      -4.6,
+      1.3,
+      -1.6
+     ],
+     "look": [
+      "stage",
+      0.4,
+      1.0,
+      0
+     ],
+     "fov": 45,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [],
+   "station": true,
+   "hero": [
+    -9,
+    0,
+    6
+   ],
+   "hideHero": true,
+   "fight": false,
+   "settle": 4
+  },
+  {
+   "id": "S06",
+   "draft": "6",
+   "stage": "station",
+   "dur": 5.0,
+   "note": "The spellbook opens beside the station; four runes go into the four slots, one per aett plus Sowilo",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -4.2,
+      1.9,
+      2.4
+     ],
+     "look": [
+      "stage",
+      0,
+      1.0,
+      0
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      "stage",
+      -3.9,
+      1.8,
+      2.2
+     ],
+     "look": [
+      "stage",
+      0,
+      1.0,
+      0
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.0,
+     "do": "slot",
+     "slot": 0,
+     "rune": ""
+    },
+    {
+     "t": 0.0,
+     "do": "slot",
+     "slot": 1,
+     "rune": ""
+    },
+    {
+     "t": 0.0,
+     "do": "slot",
+     "slot": 2,
+     "rune": ""
+    },
+    {
+     "t": 0.0,
+     "do": "slot",
+     "slot": 3,
+     "rune": ""
+    },
+    {
+     "t": 0.2,
+     "do": "book"
+    },
+    {
+     "t": 0.8,
+     "do": "slot",
+     "slot": 0,
+     "rune": "Thurisaz"
+    },
+    {
+     "t": 1.3,
+     "do": "slot",
+     "slot": 1,
+     "rune": "Isa"
+    },
+    {
+     "t": 1.8,
+     "do": "slot",
+     "slot": 2,
+     "rune": "Tiwaz"
+    },
+    {
+     "t": 2.3,
+     "do": "slot",
+     "slot": 3,
+     "rune": "Sowilo"
+    },
+    {
+     "t": 2.6,
+     "do": "detail",
+     "rune": "Sowilo"
+    }
+   ],
+   "foes": [],
+   "station": true,
+   "hero": [
+    -1.8,
+    0,
+    0.9
+   ],
+   "face": [
+    1,
+    0,
+    -0.5
+   ],
+   "fight": false,
+   "class": "Mage",
+   "weapon": "rise"
+  },
+  {
+   "id": "S07",
+   "draft": "7",
+   "stage": "battle",
+   "dur": 4.0,
+   "note": "The host charges out of the forest edge: a troll, greydwarves, a brute and a shaman",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -1.9,
+      1.9,
+      -2.8
+     ],
+     "look": [
+      "stage",
+      0,
+      1.3,
+      13
+     ],
+     "fov": 42,
+     "roll": 0
+    },
+    {
+     "t": 4.0,
+     "pos": [
+      "hero",
+      -1.6,
+      1.8,
+      -2.0
+     ],
+     "look": [
+      "stage",
+      0,
+      1.3,
+      11
+     ],
+     "fov": 40,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [
+    {
+     "prefab": "Troll",
+     "at": [
+      1.5,
+      0,
+      18
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    },
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      -1,
+      0,
+      13
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 3,
+     "spread": 3,
+     "level": 1
+    },
+    {
+     "prefab": "Greydwarf_Elite",
+     "at": [
+      2.5,
+      0,
+      14
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    },
+    {
+     "prefab": "Greydwarf_Shaman",
+     "at": [
+      -3,
+      0,
+      16
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "SpellSword",
+   "weapon": "blade",
+   "camSmooth": 0.25
+  },
+  {
+   "id": "S08",
+   "draft": "8",
+   "stage": "battle",
+   "dur": 3.4,
+   "note": "Thurisaz (Thurs-Thorn): lightning strikes the lead greydwarf",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -4.6,
+      2.4,
+      4.2
+     ],
+     "look": [
+      "stage",
+      0.3,
+      1.0,
+      8.0
+     ],
+     "fov": 44,
+     "roll": 0
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      "stage",
+      -4.2,
+      2.3,
+      4.9
+     ],
+     "look": [
+      "stage",
+      0.3,
+      1.0,
+      8.0
+     ],
+     "fov": 42,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.2,
+     "do": "cast",
+     "rune": "Thurisaz",
+     "at": "foe0"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      0.4,
+      0,
+      8
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "SpellSword",
+   "weapon": "blade"
+  },
+  {
+   "id": "S09",
+   "draft": "9",
+   "stage": "battle",
+   "dur": 3.4,
+   "note": "Kenaz (Torch): a fire bolt sets a brute alight, over the Mage's shoulder",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -0.9,
+      1.75,
+      -2.6
+     ],
+     "look": [
+      "stage",
+      0.5,
+      1.2,
+      10
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      "hero",
+      -0.8,
+      1.7,
+      -2.2
+     ],
+     "look": [
+      "stage",
+      0.5,
+      1.2,
+      10
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.0,
+     "do": "cast",
+     "rune": "Kenaz",
+     "at": "foe0"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf_Elite",
+     "at": [
+      0.8,
+      0,
+      10
+     ],
+     "hp": 600,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "Mage",
+   "weapon": "rise"
+  },
+  {
+   "id": "S10",
+   "draft": "10",
+   "stage": "battle",
+   "dur": 3.6,
+   "note": "Uruz (Aurochs Rush): the SpellSword charges through two greydwarves, knockback",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -5.2,
+      2.2,
+      1.5
+     ],
+     "look": [
+      "hero",
+      0,
+      1.0,
+      1.5
+     ],
+     "fov": 44,
+     "roll": 0
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      "stage",
+      -5.2,
+      2.2,
+      6.5
+     ],
+     "look": [
+      "hero",
+      0,
+      1.0,
+      1.0
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.0,
+     "do": "cast",
+     "rune": "Uruz",
+     "at": "foe0"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      0.3,
+      0,
+      6.5
+     ],
+     "hp": 300,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    },
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      -0.4,
+      0,
+      8
+     ],
+     "hp": 300,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "SpellSword",
+   "weapon": "blade",
+   "camSmooth": 0.25
+  },
+  {
+   "id": "S11",
+   "draft": "11",
+   "stage": "battle",
+   "dur": 3.6,
+   "note": "Isa (Ice Lock): the troll frozen in place",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -4.2,
+      0.5,
+      3.0
+     ],
+     "look": [
+      "foe0",
+      0,
+      2.4,
+      0
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      "stage",
+      -3.6,
+      0.55,
+      3.6
+     ],
+     "look": [
+      "foe0",
+      0,
+      2.4,
+      0
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.2,
+     "do": "cast",
+     "rune": "Isa",
+     "at": "foe0"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Troll",
+     "at": [
+      0,
+      0,
+      8
+     ],
+     "hp": 2000,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "Mage",
+   "weapon": "rise"
+  },
+  {
+   "id": "S12",
+   "draft": "12",
+   "stage": "battle",
+   "dur": 5.5,
+   "note": "SpellSword: the Thurisaz blade crackles; real hits filled the Runic Charge, the next hit BURSTS (slow motion)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -1.3,
+      1.25,
+      -1.5
+     ],
+     "look": [
+      "stage",
+      0,
+      1.2,
+      1.9
+     ],
+     "fov": 42,
+     "roll": 0
+    },
+    {
+     "t": 5.5,
+     "pos": [
+      "hero",
+      -1.0,
+      1.3,
+      -1.0
+     ],
+     "look": [
+      "stage",
+      0,
+      1.2,
+      1.9
+     ],
+     "fov": 40,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.0,
+     "do": "attack",
+     "at": "foe0"
+    },
+    {
+     "t": 2.1,
+     "do": "attack",
+     "at": "foe0"
+    },
+    {
+     "t": 3.2,
+     "do": "attack",
+     "at": "foe0"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf_Elite",
+     "at": [
+      0,
+      0,
+      1.9
+     ],
+     "hp": 4000,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "SpellSword",
+   "weapon": "blade",
+   "precharge": "melee",
+   "slowmo": [
+    {
+     "on": "burst",
+     "delay": 0.0,
+     "scale": 0.3,
+     "len": 1.6
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "draft": "13",
+   "stage": "battle",
+   "dur": 3.6,
+   "note": "Hagalaz (Hailstorm): hail hammers the pack",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -7,
+      4.2,
+      1.5
+     ],
+     "look": [
+      "stage",
+      0,
+      0.6,
+      10.5
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      "stage",
+      -6.4,
+      3.8,
+      2.5
+     ],
+     "look": [
+      "stage",
+      0,
+      0.6,
+      10.5
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.9,
+     "do": "cast",
+     "rune": "Hagalaz",
+     "at": "stage:0,0,10"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      0,
+      0,
+      11
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 4,
+     "spread": 2.5,
+     "level": 1
+    },
+    {
+     "prefab": "Greydwarf_Shaman",
+     "at": [
+      1.5,
+      0,
+      13
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "Mage",
+   "weapon": "rise"
+  },
+  {
+   "id": "S14",
+   "draft": "14",
+   "stage": "battle",
+   "dur": 4.6,
+   "note": "Tiwaz (Tyr's Mark) on the troll, then the Paladin's mace lands on the marked troll",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -4.4,
+      1.1,
+      0.4
+     ],
+     "look": [
+      "stage",
+      0,
+      1.7,
+      1.6
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 4.6,
+     "pos": [
+      "stage",
+      -4.0,
+      1.0,
+      0.9
+     ],
+     "look": [
+      "stage",
+      0,
+      1.7,
+      1.6
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.5,
+     "do": "cast",
+     "rune": "Tiwaz",
+     "at": "foe0"
+    },
+    {
+     "t": 1.4,
+     "do": "attack",
+     "at": "foe0"
+    },
+    {
+     "t": 2.5,
+     "do": "attack",
+     "at": "foe0"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Troll",
+     "at": [
+      0,
+      0,
+      2.8
+     ],
+     "hp": 5000,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "Paladin",
+   "weapon": "pulse",
+   "shield": "ward"
+  },
+  {
+   "id": "S15",
+   "draft": "15",
+   "stage": "battle",
+   "dur": 3.4,
+   "note": "Laguz (Undertow): a water wave throws the greydwarves back, soaked",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -3.6,
+      3.3,
+      1.8
+     ],
+     "look": [
+      "stage",
+      0,
+      0.5,
+      5.5
+     ],
+     "fov": 46,
+     "roll": 0
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      "stage",
+      -3.3,
+      3.1,
+      2.5
+     ],
+     "look": [
+      "stage",
+      0,
+      0.5,
+      5.5
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.0,
+     "do": "cast",
+     "rune": "Laguz",
+     "at": "stage:0,1,6"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      0,
+      0,
+      5
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 3,
+     "spread": 1.8,
+     "level": 1
+    }
+   ],
+   "class": "Mage",
+   "weapon": "rise"
+  },
+  {
+   "id": "S16",
+   "draft": "16",
+   "stage": "battle",
+   "dur": 5.5,
+   "note": "Paladin: Mannaz (Kinship) war cry, the Algiz shield blocks until its rune bursts, then Algiz (Elk-Ward)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -2.4,
+      0.7,
+      2.6
+     ],
+     "look": [
+      "hero",
+      0,
+      1.3,
+      0
+     ],
+     "fov": 44,
+     "roll": 0
+    },
+    {
+     "t": 5.5,
+     "pos": [
+      "hero",
+      -2.0,
+      0.75,
+      2.1
+     ],
+     "look": [
+      "hero",
+      0,
+      1.3,
+      0
+     ],
+     "fov": 42,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.3,
+     "do": "cast",
+     "rune": "Mannaz",
+     "at": "hero"
+    },
+    {
+     "t": 0.9,
+     "do": "block"
+    },
+    {
+     "t": 3.6,
+     "do": "unblock"
+    },
+    {
+     "t": 3.8,
+     "do": "cast",
+     "rune": "Algiz",
+     "at": "hero"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      0,
+      0,
+      2.2
+     ],
+     "hp": 3000,
+     "awake": 0.0,
+     "count": 2,
+     "spread": 1.0,
+     "level": 1
+    },
+    {
+     "prefab": "Greydwarf_Elite",
+     "at": [
+      0.6,
+      0,
+      2.8
+     ],
+     "hp": 3000,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "Paladin",
+   "weapon": "pulse",
+   "shield": "ward",
+   "precharge": "block",
+   "camSmooth": 0.3
+  },
+  {
+   "id": "S17",
+   "draft": "17",
+   "stage": "battle",
+   "dur": 3.4,
+   "note": "Ehwaz (Sleipnir's Stride): a blink at the troll",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -9,
+      1.6,
+      2.5
+     ],
+     "look": [
+      "hero",
+      0,
+      1.2,
+      2
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      "stage",
+      -9,
+      1.6,
+      4.5
+     ],
+     "look": [
+      "hero",
+      0,
+      1.2,
+      1
+     ],
+     "fov": 45,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.0,
+     "do": "cast",
+     "rune": "Ehwaz",
+     "at": "foe0"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Troll",
+     "at": [
+      0,
+      0,
+      9
+     ],
+     "hp": 3000,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "SpellSword",
+   "weapon": "blade",
+   "camSmooth": 0.25
+  },
+  {
+   "id": "S18",
+   "draft": "18",
+   "stage": "battle",
+   "dur": 5.2,
+   "note": "Ingwaz (Seed of Ing): a seed planted among the pack, 2.5 s, then it explodes",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -4.4,
+      4.3,
+      5.6
+     ],
+     "look": [
+      "stage",
+      0,
+      0.3,
+      9.5
+     ],
+     "fov": 46,
+     "roll": 0
+    },
+    {
+     "t": 5.2,
+     "pos": [
+      "stage",
+      -4.0,
+      4.0,
+      6.4
+     ],
+     "look": [
+      "stage",
+      0,
+      0.3,
+      9.5
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.8,
+     "do": "cast",
+     "rune": "Ingwaz",
+     "at": "stage:0,0,9.5"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "hp": 0,
+     "awake": 2.2,
+     "count": 4,
+     "spread": 2.2,
+     "level": 1
+    }
+   ],
+   "class": "Paladin",
+   "weapon": "pulse",
+   "shield": "ward"
+  },
+  {
+   "id": "S19",
+   "draft": "19",
+   "stage": "battle",
+   "dur": 4.6,
+   "note": "Mage: Jera (Harvest) drains the pack round her, then Ansuz (Odin's Word) shouts them into fear",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -3.6,
+      1.1,
+      1.6
+     ],
+     "look": [
+      "hero",
+      0,
+      1.2,
+      1.4
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 4.6,
+     "pos": [
+      "hero",
+      -3.2,
+      1.0,
+      1.9
+     ],
+     "look": [
+      "hero",
+      0,
+      1.2,
+      1.4
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.5,
+     "do": "cast",
+     "rune": "Jera",
+     "at": "hero"
+    },
+    {
+     "t": 1.7,
+     "do": "cast",
+     "rune": "Ansuz",
+     "at": "ahead"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "hp": 800,
+     "awake": 0.0,
+     "count": 4,
+     "spread": 3.0,
+     "level": 1
+    }
+   ],
+   "class": "Mage",
+   "weapon": "rise",
+   "camSmooth": 0.3
+  },
+  {
+   "id": "S20a",
+   "draft": "20",
+   "stage": "battle",
+   "dur": 2.2,
+   "note": "Blade motion close-up: drip (Isa on a silver sword)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      1.0,
+      1.75,
+      1.1
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 36,
+     "roll": 0
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      "hero",
+      0.85,
+      1.7,
+      0.9
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 34,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [],
+   "fight": false,
+   "camSmooth": 0.15,
+   "settle": 2.0,
+   "class": "SpellSword",
+   "weapon": "drip"
+  },
+  {
+   "id": "S20b",
+   "draft": "20",
+   "stage": "battle",
+   "dur": 2.2,
+   "note": "Blade motion close-up: swirl (Jera on a battleaxe)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      1.0,
+      1.75,
+      1.1
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 36,
+     "roll": 0
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      "hero",
+      0.85,
+      1.7,
+      0.9
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 34,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [],
+   "fight": false,
+   "camSmooth": 0.15,
+   "settle": 2.0,
+   "class": "SpellSword",
+   "weapon": "swirl"
+  },
+  {
+   "id": "S20c",
+   "draft": "20",
+   "stage": "battle",
+   "dur": 2.2,
+   "note": "Blade motion close-up: fly off (Tiwaz on a spear)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      1.0,
+      1.75,
+      1.1
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 36,
+     "roll": 0
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      "hero",
+      0.85,
+      1.7,
+      0.9
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 34,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [],
+   "fight": false,
+   "camSmooth": 0.15,
+   "settle": 2.0,
+   "class": "SpellSword",
+   "weapon": "fly"
+  },
+  {
+   "id": "S20d",
+   "draft": "20",
+   "stage": "battle",
+   "dur": 2.2,
+   "note": "Blade motion close-up: rise (Kenaz on a bow)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      1.0,
+      1.75,
+      1.1
+     ],
+     "look": [
+      "left",
+      0,
+      0,
+      0
+     ],
+     "fov": 36,
+     "roll": 0
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      "hero",
+      0.85,
+      1.7,
+      0.9
+     ],
+     "look": [
+      "left",
+      0,
+      0,
+      0
+     ],
+     "fov": 34,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [],
+   "fight": false,
+   "camSmooth": 0.15,
+   "settle": 2.0,
+   "class": "Mage",
+   "weapon": "rise"
+  },
+  {
+   "id": "S20e",
+   "draft": "20",
+   "stage": "battle",
+   "dur": 2.2,
+   "note": "Blade motion close-up: crackle (Thurisaz on a sword)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      1.0,
+      1.75,
+      1.1
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 36,
+     "roll": 0
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      "hero",
+      0.85,
+      1.7,
+      0.9
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 34,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [],
+   "fight": false,
+   "camSmooth": 0.15,
+   "settle": 2.0,
+   "class": "SpellSword",
+   "weapon": "blade"
+  },
+  {
+   "id": "S20f",
+   "draft": "20",
+   "stage": "battle",
+   "dur": 2.2,
+   "note": "Blade motion close-up: pulse (Mannaz on a mace)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      1.0,
+      1.75,
+      1.1
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 36,
+     "roll": 0
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      "hero",
+      0.85,
+      1.7,
+      0.9
+     ],
+     "look": [
+      "weapon",
+      0,
+      0,
+      0
+     ],
+     "fov": 34,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [],
+   "fight": false,
+   "camSmooth": 0.15,
+   "settle": 2.0,
+   "class": "Paladin",
+   "weapon": "pulse"
+  },
+  {
+   "id": "S21",
+   "draft": "21",
+   "stage": "battle",
+   "dur": 3.6,
+   "note": "Dagaz (Dawnbreak): a blinding flash, the greydwarves lose their target",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -2.8,
+      0.6,
+      3.2
+     ],
+     "look": [
+      "hero",
+      0,
+      1.3,
+      0
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      "hero",
+      -2.4,
+      0.65,
+      2.7
+     ],
+     "look": [
+      "hero",
+      0,
+      1.3,
+      0
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.0,
+     "do": "cast",
+     "rune": "Dagaz",
+     "at": "hero"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Greydwarf",
+     "at": [
+      0,
+      0,
+      3.5
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 5,
+     "spread": 3.5,
+     "level": 1
+    }
+   ],
+   "class": "Paladin",
+   "weapon": "pulse",
+   "shield": "ward",
+   "camSmooth": 0.3
+  },
+  {
+   "id": "S22b",
+   "draft": "22b",
+   "stage": "battle",
+   "dur": 4.4,
+   "note": "The Elder (boss) looms over the clearing; a low push past the SpellSword",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -1.3,
+      0.4,
+      -2.0
+     ],
+     "look": [
+      "stage",
+      0,
+      6,
+      16
+     ],
+     "fov": 48,
+     "roll": 0
+    },
+    {
+     "t": 4.4,
+     "pos": [
+      "hero",
+      -1.1,
+      0.45,
+      -1.4
+     ],
+     "look": [
+      "stage",
+      0,
+      6,
+      16
+     ],
+     "fov": 46,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [
+    {
+     "prefab": "gd_king",
+     "at": [
+      0,
+      0,
+      16
+     ],
+     "hp": 20000,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "SpellSword",
+   "weapon": "blade"
+  },
+  {
+   "id": "S25",
+   "draft": "25",
+   "stage": "battle",
+   "dur": 5.0,
+   "note": "The Elder takes Thurisaz, then the charged blade's burst",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "stage",
+      -5.5,
+      0.7,
+      -1.5
+     ],
+     "look": [
+      "stage",
+      0,
+      3.0,
+      4
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      "stage",
+      -5.0,
+      0.8,
+      -0.8
+     ],
+     "look": [
+      "stage",
+      0,
+      3.0,
+      4
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.4,
+     "do": "cast",
+     "rune": "Thurisaz",
+     "at": "foe0"
+    },
+    {
+     "t": 1.2,
+     "do": "attack",
+     "at": "foe0"
+    },
+    {
+     "t": 2.3,
+     "do": "attack",
+     "at": "foe0"
+    },
+    {
+     "t": 3.4,
+     "do": "attack",
+     "at": "foe0"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "gd_king",
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "hp": 30000,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "SpellSword",
+   "weapon": "blade",
+   "precharge": "melee",
+   "slowmo": [
+    {
+     "on": "burst",
+     "delay": 0.0,
+     "scale": 0.4,
+     "len": 1.0
+    }
+   ]
+  },
+  {
+   "id": "S26m",
+   "draft": "26",
+   "stage": "battle",
+   "dur": 3.0,
+   "note": "Hero shot, low angle: the Mage in class armor, Fehu round them",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -1.1,
+      0.35,
+      2.6
+     ],
+     "look": [
+      "hero",
+      0,
+      1.55,
+      0
+     ],
+     "fov": 40,
+     "roll": 0
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      "hero",
+      -0.85,
+      0.4,
+      2.0
+     ],
+     "look": [
+      "hero",
+      0,
+      1.55,
+      0
+     ],
+     "fov": 38,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.2,
+     "do": "cast",
+     "rune": "Fehu",
+     "at": "hero"
+    }
+   ],
+   "foes": [],
+   "class": "Mage",
+   "weapon": "rise",
+   "face": [
+    -0.5,
+    0,
+    1
+   ],
+   "fight": false
+  },
+  {
+   "id": "S26s",
+   "draft": "26",
+   "stage": "battle",
+   "dur": 3.0,
+   "note": "Hero shot, low angle: the SpellSword in class armor, Raidho round them",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -1.1,
+      0.35,
+      2.6
+     ],
+     "look": [
+      "hero",
+      0,
+      1.55,
+      0
+     ],
+     "fov": 40,
+     "roll": 0
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      "hero",
+      -0.85,
+      0.4,
+      2.0
+     ],
+     "look": [
+      "hero",
+      0,
+      1.55,
+      0
+     ],
+     "fov": 38,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.2,
+     "do": "cast",
+     "rune": "Raidho",
+     "at": "hero"
+    }
+   ],
+   "foes": [],
+   "class": "SpellSword",
+   "weapon": "blade",
+   "face": [
+    -0.5,
+    0,
+    1
+   ],
+   "fight": false
+  },
+  {
+   "id": "S26p",
+   "draft": "26",
+   "stage": "battle",
+   "dur": 3.0,
+   "note": "Hero shot, low angle: the Paladin in class armor, Eihwaz round them",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -1.1,
+      0.35,
+      2.6
+     ],
+     "look": [
+      "hero",
+      0,
+      1.55,
+      0
+     ],
+     "fov": 40,
+     "roll": 0
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      "hero",
+      -0.85,
+      0.4,
+      2.0
+     ],
+     "look": [
+      "hero",
+      0,
+      1.55,
+      0
+     ],
+     "fov": 38,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.2,
+     "do": "cast",
+     "rune": "Eihwaz",
+     "at": "hero"
+    }
+   ],
+   "foes": [],
+   "class": "Paladin",
+   "weapon": "pulse",
+   "shield": "ward",
+   "face": [
+    -0.5,
+    0,
+    1
+   ],
+   "fight": false
+  },
+  {
+   "id": "S22",
+   "draft": "22",
+   "stage": "swamp",
+   "dur": 4.4,
+   "note": "Draugr advance across the bog at dusk",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      1.0,
+      1.9,
+      -2.5
+     ],
+     "look": [
+      "stage",
+      0,
+      1.2,
+      12
+     ],
+     "fov": 46,
+     "roll": 0
+    },
+    {
+     "t": 4.4,
+     "pos": [
+      "hero",
+      0.8,
+      1.8,
+      -1.7
+     ],
+     "look": [
+      "stage",
+      0,
+      1.2,
+      12
+     ],
+     "fov": 44,
+     "roll": 0
+    }
+   ],
+   "cues": [],
+   "foes": [
+    {
+     "prefab": "Draugr",
+     "at": [
+      0,
+      0,
+      13
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 3,
+     "spread": 3,
+     "level": 1
+    },
+    {
+     "prefab": "Draugr_Elite",
+     "at": [
+      1.2,
+      0,
+      15
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "Mage",
+   "weapon": "rise"
+  },
+  {
+   "id": "S23",
+   "draft": "23",
+   "stage": "swamp",
+   "dur": 5.0,
+   "note": "Sowilo (Sunburst): a spirit nova, extra against undead, tears through the draugr ring (slow motion)",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -6.5,
+      3.5,
+      -5.0
+     ],
+     "look": [
+      "hero",
+      0,
+      0.8,
+      0
+     ],
+     "fov": 45,
+     "roll": 0
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      "hero",
+      -7.8,
+      4.2,
+      0.5
+     ],
+     "look": [
+      "hero",
+      0,
+      0.8,
+      0
+     ],
+     "fov": 45,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.2,
+     "do": "cast",
+     "rune": "Sowilo",
+     "at": "hero"
+    }
+   ],
+   "foes": [
+    {
+     "prefab": "Draugr",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "hp": 600,
+     "awake": 0.0,
+     "count": 5,
+     "spread": 6.5,
+     "level": 1
+    },
+    {
+     "prefab": "Draugr_Elite",
+     "at": [
+      0,
+      0,
+      5
+     ],
+     "hp": 0,
+     "awake": 0.0,
+     "count": 1,
+     "spread": 1.6,
+     "level": 1
+    }
+   ],
+   "class": "Mage",
+   "weapon": "rise",
+   "slowmo": [
+    {
+     "on": "cast:Sowilo",
+     "delay": 0.05,
+     "scale": 0.3,
+     "len": 1.6
+    }
+   ],
+   "camSmooth": 0.3
+  },
+  {
+   "id": "S24",
+   "draft": "24",
+   "stage": "swamp",
+   "dur": 4.2,
+   "note": "Wunjo (Joy): cleansed and buffed, the Paladin stands in the glow",
+   "cam": [
+    {
+     "t": 0,
+     "pos": [
+      "hero",
+      -1.7,
+      0.5,
+      2.8
+     ],
+     "look": [
+      "hero",
+      0,
+      1.55,
+      0
+     ],
+     "fov": 42,
+     "roll": 0
+    },
+    {
+     "t": 4.2,
+     "pos": [
+      "hero",
+      -1.25,
+      0.6,
+      2.2
+     ],
+     "look": [
+      "hero",
+      0,
+      1.55,
+      0
+     ],
+     "fov": 40,
+     "roll": 0
+    }
+   ],
+   "cues": [
+    {
+     "t": 0.6,
+     "do": "cast",
+     "rune": "Wunjo",
+     "at": "hero"
+    }
+   ],
+   "foes": [],
+   "class": "Paladin",
+   "weapon": "pulse",
+   "shield": "ward",
+   "fight": false
+  }
+ ]
+}

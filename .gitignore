@@ -1,0 +1,38 @@
+# Game and framework assemblies are referenced from libs-Tools, never copied here.
+bin/
+obj/
+build/
+HexiumDist/plugins/
+*.zip
+__pycache__/
+
+# Unity: generated or local only
+unity/Library/
+unity/Logs/
+unity/Temp/
+unity/UserSettings/
+unity/Build/
+unity/previews/
+
+# Large or reference-only material kept locally
+media/
+tools/_precedent/
+tools/runic-film/frozen/
+tools/*/bin/
+tools/*/obj/
+
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+
+# Never published: textures and data taken from the game (reference only), and renders made over them
+unity/blender/_ref/
+unity/blender/out/armor/repaint/preview/
+unity/blender/out/armor/repaint/preview_v1/
+unity/blender/out/armor/repaint/from_masks/preview/
+unity/blender/out/armor/repaint/extras_preview/
+unity/blender/out/armor/repaint/extras_preview_v1/
+unity/blender/out/armor/repaint/from_masks/extras_preview/

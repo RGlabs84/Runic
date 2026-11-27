@@ -1,0 +1,595 @@
+{
+ "Mage_T4_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 19,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/Mage_T4_belt.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   4e-06,
+   -0.000445,
+   0.000106
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   0.00038,
+   0.9135,
+   0.00354
+  ],
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 984
+ },
+ "Mage_T4_mantle_l": {
+  "bind_pose_overlaps": {
+   "body": 18,
+   "chest": 42,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/Mage_T4_mantle_l.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   0.204,
+   83.942,
+   250.998
+  ],
+  "localPosition": [
+   9.1e-05,
+   0.002623,
+   -0.0003
+  ],
+  "localRotation": [
+   -0.543678,
+   0.389414,
+   -0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftShoulder",
+  "part": "mantle_l",
+  "pivot_visual_space": [
+   -0.33455,
+   1.61488,
+   -0.05758
+  ],
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 1118
+ },
+ "Mage_T4_mantle_r": {
+  "bind_pose_overlaps": {
+   "body": 16,
+   "chest": 47,
+   "legs": 0
+  },
+  "class": "Mage",
+  "donor_base": [
+   "ArmorMageChest",
+   "ArmorMageLegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/Mage_T4_mantle_r.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   0.204,
+   276.058,
+   109.002
+  ],
+  "localPosition": [
+   -0.000185,
+   0.002631,
+   -0.000294
+  ],
+  "localRotation": [
+   -0.543678,
+   -0.389414,
+   0.605978,
+   0.430768
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightShoulder",
+  "part": "mantle_r",
+  "pivot_visual_space": [
+   0.33548,
+   1.61495,
+   -0.04825
+  ],
+  "slots": [
+   "Metal",
+   "Fur",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 1118
+ },
+ "Paladin_T4_gorget": {
+  "bind_pose_overlaps": {
+   "body": 59,
+   "chest": 52,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/Paladin_T4_gorget.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   5.662,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   8.5e-05,
+   0.001964,
+   0.000174
+  ],
+  "localRotation": [
+   0.049387,
+   0.0,
+   0.0,
+   0.99878
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Spine2",
+  "part": "gorget",
+  "pivot_visual_space": [
+   0.00852,
+   1.72597,
+   -0.0476
+  ],
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 716
+ },
+ "Paladin_T4_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 8,
+   "chest": 54,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/Paladin_T4_pauldron_l.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   0.000259,
+   -0.000233,
+   -0.000284
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.24061,
+   1.65362,
+   -0.03742
+  ],
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 944
+ },
+ "Paladin_T4_pauldron_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 66,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/Paladin_T4_pauldron_r.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   359.973,
+   270.354,
+   148.357
+  ],
+  "localPosition": [
+   4e-06,
+   0.000573,
+   -0.000759
+  ],
+  "localRotation": [
+   -0.678258,
+   -0.192032,
+   0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightArm",
+  "part": "pauldron_r",
+  "pivot_visual_space": [
+   0.32323,
+   1.6099,
+   -0.06401
+  ],
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 944
+ },
+ "Paladin_T4_tasset_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 0,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/Paladin_T4_tasset_l.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   3.853,
+   0.061,
+   180.897
+  ],
+  "localPosition": [
+   0.001185,
+   0.001507,
+   0.001596
+  ],
+  "localRotation": [
+   -0.000268,
+   0.033618,
+   -0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftUpLeg",
+  "part": "tasset_l",
+  "pivot_visual_space": [
+   -0.22368,
+   0.91325,
+   0.1369
+  ],
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 498
+ },
+ "Paladin_T4_tasset_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 3,
+   "legs": 0
+  },
+  "class": "Paladin",
+  "donor_base": [
+   "ArmorCarapaceChest",
+   "ArmorCarapaceLegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/Paladin_T4_tasset_r.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   3.853,
+   359.939,
+   179.103
+  ],
+  "localPosition": [
+   -0.00116,
+   0.001508,
+   0.001582
+  ],
+  "localRotation": [
+   -0.000268,
+   -0.033618,
+   0.999404,
+   0.007806
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightUpLeg",
+  "part": "tasset_r",
+  "pivot_visual_space": [
+   0.2212,
+   0.91323,
+   0.13556
+  ],
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 504
+ },
+ "SpellSword_T4_belt": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 8,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/SpellSword_T4_belt.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "localPosition": [
+   0.0,
+   0.00023,
+   -8.7e-05
+  ],
+  "localRotation": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "Hips",
+  "part": "belt",
+  "pivot_visual_space": [
+   -0.0,
+   0.981,
+   -0.01572
+  ],
+  "slots": [
+   "Metal",
+   "Leather",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 816
+ },
+ "SpellSword_T4_bracer_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 50,
+   "legs": 18
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/SpellSword_T4_bracer_l.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   359.491,
+   89.639,
+   212.445
+  ],
+  "localPosition": [
+   7e-06,
+   0.001074,
+   0.000549
+  ],
+  "localRotation": [
+   -0.677683,
+   0.19389,
+   -0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftForeArm",
+  "part": "bracer_l",
+  "pivot_visual_space": [
+   -0.41541,
+   1.21381,
+   -0.06093
+  ],
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 852
+ },
+ "SpellSword_T4_bracer_r": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 50,
+   "legs": 18
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/SpellSword_T4_bracer_r.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   359.491,
+   270.361,
+   147.555
+  ],
+  "localPosition": [
+   -1.6e-05,
+   0.001083,
+   0.000536
+  ],
+  "localRotation": [
+   -0.677683,
+   -0.19389,
+   0.680209,
+   0.201166
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "RightForeArm",
+  "part": "bracer_r",
+  "pivot_visual_space": [
+   0.41701,
+   1.21381,
+   -0.06004
+  ],
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 852
+ },
+ "SpellSword_T4_pauldron_l": {
+  "bind_pose_overlaps": {
+   "body": 0,
+   "chest": 2,
+   "legs": 0
+  },
+  "class": "SpellSword",
+  "donor_base": [
+   "ArmorDeepNorthMediumChest",
+   "ArmorDeepNorthMediumlegs"
+  ],
+  "fbx": "blender/out/armor/t4fix_B/SpellSword_T4_pauldron_l.fbx",
+  "fit": "strict (base layer fully cleared)",
+  "localEulerAngles": [
+   359.973,
+   89.646,
+   211.643
+  ],
+  "localPosition": [
+   9.3e-05,
+   5.2e-05,
+   -0.000717
+  ],
+  "localRotation": [
+   -0.678258,
+   0.192032,
+   -0.682371,
+   0.193544
+  ],
+  "localScale": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "parent": "LeftArm",
+  "part": "pauldron_l",
+  "pivot_visual_space": [
+   -0.29233,
+   1.65206,
+   -0.05423
+  ],
+  "slots": [
+   "Metal",
+   "Glyph",
+   "Crystal"
+  ],
+  "tier": 4,
+  "tris": 1022
+ },
+ "_about": "T4 plate fix, option B: strict fit over a slimmer base (see donor_base). Same attach convention as armor_attach.json. Awaiting the owner's pick."
+}

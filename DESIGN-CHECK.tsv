@@ -1,0 +1,58 @@
+# id	status	evidence	note	claim
+# Runic 0.2.0, DESIGN.md §2b-4c, checked 2026-11-27 on the integrated build (builds + headless server smoke only; nothing run in game)
+D2b.1	not_assessed	Features/UI/SpellbookWindow.cs:118	needs an in-game run: Alt+B outside the inventory	It can be opened and used without the inventory. Alt+B opens it anywhere
+D2b.2	not_assessed	Features/UI/UIFeature.cs:198	needs an in-game run with VikingOS/QoLoLoL	While it is open the mouse is free and visible; movement, attacks and camera look are blocked
+D2b.3	not_assessed		needs an in-game run	Alt+B with the inventory open closes the inventory and opens the book
+D2b.4	not_assessed		needs an in-game run (a click on close must not swing)	The click that opens or closes the book never swings a weapon
+D2b.5	not_assessed		needs an in-game run	Hover a rune and press 1-4: it goes in that slot
+D2b.6	not_assessed		needs an in-game run (IMGUI drag)	Drag a rune onto a slot: it goes in that slot
+D2b.7	not_assessed		needs an in-game run	Left-click a rune: it goes in the first empty slot. If all four are full, the rune is only selected
+D2b.8	not_assessed		needs an in-game run	Right-click a slot: clears it. This replaces the Clear button
+D2b.9	not_assessed	Features/Casting/CastingFeature.cs:33	handler registered; the cast itself needs an in-game run	Right-click a ready rune to cast it. The book closes, and the spell fires at the crosshair through the normal cast pipeline
+D2b.10	not_assessed		needs an in-game run (look)	The glow colour picker is a row in the book: 12 swatches, a hex box and a reset
+D2b.11	not_assessed		needs an in-game run (look)	Bind-runes show their two parents, e.g. Thurisaz+Fehu
+D2b.12	not_assessed	Core/Runes.cs:134	filter is in code; needs a client run without The Wastes	Wastes spells are hidden when The Wastes isn't installed
+D3b.1	not_assessed		needs an in-game inscribe on a helmet, chest and legs	What can be inscribed: helmet, chest and legs. One rune per piece and permanent
+D3b.2	pass	Core/Runes.cs;num:14 runes	readme_gen reads 14 ArmorOk entries: the 8 existing + 6 new	Only defensive runes go on armor (RuneDef.ArmorOk): 14 runes
+D3b.3	pass	Features/Inscriptions/InscriptionsFeature.cs:64	synced config, default 5	Armor charge: 5 hits TAKEN fill it (configurable)
+D3b.4	not_assessed	Features/Inscriptions/ArmorCharge.cs	needs hits taken in game	When it fills, each DIFFERENT rune on the worn armor bursts once; the same rune on two pieces bursts once. Then the charge resets
+D3b.5	not_assessed		balance pass + in-game run	Burst strength comes from the piece's armor value; never damage the wearer
+D3b.6	pass	Core/RunicIds.cs:72;Core/RunicIds.cs:75	keys defined; written in InscriptionSync/ArmorCharge	Armor runes on the network: player ZDO wubrunic_armor_inscribed; armor charge wubrunic_armor_charge
+D3b.7	pass	Features/Inscriptions/InscriptionSync.cs:102;Core/RunicIds.cs:68	0 writes of the old key remain in the code	Weapon slots move to wubrunic_inscribed2 (6 bits per slot); 0.2.0 stops writing wubrunic_inscribed
+D3c.1	not_assessed		needs a 2-player session (look)	One colour per player for ALL their inscribed gear: armor, weapons, bows and shields, whatever runes are on it
+D3c.2	not_assessed	Core/RunicIds.cs:49;Core/RunicIds.cs:79	keys exist; save + relog + remote view need a 2-player session	Saved in Player.m_customData and published to the player ZDO. Every peer draws the WEARER's colour
+D3c.3	not_assessed		needs screenshots (owner look approval)	Runic class armor: glyph lines light in the chosen colour, brighten in 5 steps, flare on the burst; a full inscribed class set adds rising rune sparks
+D3c.4	not_assessed		needs screenshots; vanilla chest/legs with no attach mesh get no glow (agent note)	Vanilla and other armor: a soft emissive glow in the chosen colour, plus the same steps and flare
+D3c.5	not_assessed		needs screenshots	Weapons: today's glow and charge visuals switch from the aett colour to the chosen colour
+D3c.6	pass	/home/rohan/Desktop/Runic-0.2.0-look/all-at-a-glance.jpg	owner approved the look 2026-11-27 ("looks good"): autotest run 2 shots (armor 41, spells, book, glyphs)	Look approval: screenshots of each class at T1 and T4, in sample colours, every charge step, the burst and the sparks
+D3d.1	pass	Features/Inscriptions/InscriptionCost.cs:147;Features/Inscriptions/InscriptionCost.cs:264	existence of the vanilla call path	The cost is described as vanilla Piece.Requirement[], checked with Player.HaveRequirementItems and spent with Player.ConsumeResources
+D3d.2	not_assessed		needs a run with QoLoLoL CraftyBoxes and items only in a chest	QoLoLoL CraftyBoxes counts the Runic table (chests nearby)
+D3d.3	not_assessed		needs a run with AzuCraftyBoxes	AzuCraftyBoxes is expected to work the same way
+D3d.4	not_assessed		needs an in-game run (look)	Each cost line shows met / not met. Without a chest mod the cost behaves as before
+D3d.5	pass	Features/Inscriptions/InscriptionsFeature.cs:62;Core/RunicIds.cs:20	config default OrichalcumScrap; ShardFor picks the Wastes shard	Wastes spells cost RunicIds.ShardWastes plus a Wastes material (default OrichalcumScrap)
+D4b.1	pass	Core/Runes.cs:95;num:36 runes	readme_gen reads 36 entries: 24 + 12 bind-runes	The 12 bind-runes exist with the ids, aettir, parents, tiers and cooldown classes of the §4b table
+D4b.2	pass	Core/Vfx/RuneGlyphs.cs:35;build/checks/bind-rune-glyphs.png	rendered from the real code; Storm Surge hook lowered so it is not plain Tiwaz	Bind-rune glyphs: atlas cells 24-35, 6x6 atlas, drawn from the two parents
+D4b.3	pass	Features/AettFreyr/AettFreyrFeature.cs:39;Features/AettHeimdall/AettHeimdallFeature.cs:35;Features/AettTyr/AettTyrFeature.cs:39	all 12 registered (4 per aett) in code; registration at runtime needs a client run	Each of the 12 new spells is implemented and registered
+D4b.4	not_assessed	Features/AettFreyr/BrambleBlightSpell.cs	needs a cast in game	Bramble Blight: thorn patch at aim point: poison over time + slow
+D4b.5	not_assessed	Features/AettFreyr/ChainLightningSpell.cs	needs a cast in game	Chain Lightning: bolt jumps to 3 more foes, weaker each jump
+D4b.6	not_assessed	Features/AettFreyr/OasisBloomSpell.cs	needs a cast in game	Oasis Bloom: spring ring 10 s, allies inside heal over time
+D4b.7	not_assessed	Features/AettFreyr/MendingLightSpell.cs	needs a cast in game	Mending Light: big heal on one ally, clears burning and poison
+D4b.8	not_assessed	Features/AettHeimdall/GjallarCall.cs	needs a cast in game (taunt through the creature owner)	Gjallar Call: taunt, nearby foes target you; you gain armor + stagger resist
+D4b.9	not_assessed	Features/AettHeimdall/FrostLance.cs	needs a cast in game	Frost Lance: ice spear through 2 foes, slows
+D4b.10	not_assessed	Features/AettHeimdall/WardensAegis.cs	needs a cast in game	Warden's Aegis: smaller absorb shield on every ally in range
+D4b.11	not_assessed	Features/AettHeimdall/Sirocco.cs	needs a cast in game	Sirocco: cone of scorching sand, fire + slash, foes lose target 2 s
+D4b.12	not_assessed	Features/AettTyr/StormSurge.cs	needs a cast on a Wet and a dry foe	Storm Surge: lightning bolt; double damage + stun on Wet foes
+D4b.13	not_assessed	Features/AettTyr/TyrsOath.cs	needs a cast in game	Tyr's Oath: allies in range take 20% less damage; you gain armor
+D4b.14	not_assessed	Features/AettTyr/SunforgeBrand.cs	needs a cast in game	Sunforge Brand: sun-fire pillar after 1 s, fire + spirit, burning ground
+D4b.15	not_assessed	Features/AettTyr/RallyingLight.cs	needs a cast in game	Rallying Light: group heal + cleanse, then 3 s of 90% damage reduction
+D4b.16	not_assessed	Features/World/BossDrops.cs	catalog per tier matches (readme_gen tier ladder: 4/6/4/4/6/4/2/3 + 3); drops need boss kills	Tablets per boss: Eikthyr 4, Elder 6, Bonemass 4, Moder 4, Yagluth 6, Queen 4, Fader 2, Kall 3, Ragnaros 3
+D4c.1	pass	smoke;Runic.csproj	no The Wastes reference in the project; the server smoke ran without The Wastes installed	Soft link only: no reference to The Wastes' assembly; Runic runs without it
+D4c.2	not_assessed	Core/Runes.cs:131	needs a world without The Wastes: open chests, read stones	Without The Wastes the three spells are hidden, never roll and never drop
+D4c.3	not_assessed	Features/World/WorldFeature.cs:78	needs a world with The Wastes	Wastes stones, Wastes chests teach the Wastes spells (Wastes Spell Weight)
+D4c.4	not_assessed	Features/World/BossDrops.cs:64	needs a Ragnaros kill	Ragnaros drops all three Wastes tablets
+D4c.5	pass	smoke;Core/RunicIds.cs:20	the smoke log registers Runic_Shard_Wastes (3 passes)	Wastes Rune Shard item exists (Runic_Shard_Wastes)
+D4c.6	not_assessed		needs a starred kill in the Wastes	Starred Wastes creatures drop the Wastes Rune Shard
+D4c.7	not_assessed		needs a run in the Wastes with its heat on	Oasis Bloom: inside the ring the heat meter cools; leaving it applies TheWastes_HeatResist for 3 min
+D4c.8	not_assessed		needs a Wastes sandstorm	Sirocco: double reach while in a Wastes sandstorm
+D4c.9	not_assessed		needs a Wastes day	Sunforge Brand: +50% by day in the Wastes
+D4c.10	not_assessed	Features/World/WorldTiers.cs:54	fix in code; needs a Wastes world to show T7 stones/tablets	The Wastes counts as T7 (was T1: Meadows runes)

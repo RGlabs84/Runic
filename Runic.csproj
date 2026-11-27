@@ -1,0 +1,165 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>false</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Wub_Runic</RootNamespace>
+    <AssemblyName>Runic</AssemblyName>
+    <Description>Runic: Norse rune magic. Learn the 24 runes of the Elder Futhark as spells and inscribe them onto your weapons. No Jotunn.</Description>
+
+    <!-- ONE source of truth for the version (the Njord / TerroritySmellatory pattern). RunicVersion flows into
+         the generated RunicBuild.Version constant that BepInPlugin and ServerSync read.
+
+         RunicSyncFloor is ServerSync's MinimumRequiredVersion and deliberately NOT the same number: pinning it
+         to the build version disconnects every player on every build. Raise it only when an older client
+         would get something wrong against a newer server (a synced entry renamed/retyped, a wire or
+         m_customData format an older reader cannot skip). -->
+    <RunicVersion>0.2.0</RunicVersion>
+    <RunicSyncFloor>0.1.0</RunicSyncFloor>
+    <!-- Pre-release tag for the MANIFEST only (alpha.N / beta.N / rc.N = Hexium-only); empty = a release, one zip for
+         Hexium AND Thunderstore (tools/fold.py, the user's release rule 2026-10-18). The plugin version stays plain. -->
+    <RunicPreRelease></RunicPreRelease>   <!-- 0.1.0 released 2026-11-18: the alpha.1 DLL as a plain version (Gale profile files carry only X.Y.Z) -->
+    <Version>$(RunicVersion)</Version>
+    <!-- The package version (with any pre-release tag) is stamped into the DLL as AssemblyMetadata("RunicPackage"), so
+         every published package has its own DLL bytes: Hexium refuses a DLL byte-identical to one already published,
+         even by the same team (found 2026-11-18 re-releasing the alpha.1 build as 0.1.0). -->
+    <RunicPackageVersion Condition="'$(RunicPreRelease)' == ''">$(RunicVersion)</RunicPackageVersion>
+    <RunicPackageVersion Condition="'$(RunicPreRelease)' != ''">$(RunicVersion)-$(RunicPreRelease)</RunicPackageVersion>
+
+    <!-- The shared knowledge base: reference DLLs (1.0.21), ServerSync.cs, SharedUI. This project lives outside
+         the ValheimMods tree, so the path is absolute; override with -p:LibsTools=... if it moves. -->
+    <!-- Local copy first (~/WubarrkCODING/libs-Tools, mirrored from the share 2026-11-17: the sshfs share drops reads
+         under load), the share as the fallback. Same order as LordsLadies.csproj. Override with -p:LibsTools=<dir>. -->
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)/../libs-Tools/assembly_valheim.dll') And Exists('$(MSBuildProjectDirectory)/../libs-Tools/SharedUI/GiltFrameTheme.cs') And Exists('$(MSBuildProjectDirectory)/../libs-Tools/ServerSync.cs')">$(MSBuildProjectDirectory)/../libs-Tools</LibsTools>
+    <LibsTools Condition="'$(LibsTools)' == ''">$(HOME)/ArchShare/WubarrkCODING/ValheimMods/libs-Tools</LibsTools>
+
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <Optimize>true</Optimize>
+    <DebugType>portable</DebugType>
+    <!-- Ship the matching PDB without the builder's home path (owner rule 2026-11-20, libs-Tools/pdb_match.py). -->
+    <PathMap>$(MSBuildProjectDirectory)=Runic</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+
+    <OutputPath>bin/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+    <!-- CS8632: ServerSync.cs carries nullable annotations and is compiled in with nullable off. -->
+    <NoWarn>CS8632</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="RunicPackage" Value="$(RunicPackageVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Private members are called directly through the publicizer, never through reflection strings, so a
+         game update that renames one is a BUILD error instead of a silent runtime no-op. -->
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="assembly_valheim">
+      <HintPath>$(LibsTools)/assembly_valheim.dll</HintPath>
+      <Publicize>true</Publicize>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_guiutils"><HintPath>$(LibsTools)/assembly_guiutils.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="assembly_utils"><HintPath>$(LibsTools)/assembly_utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Splatform"><HintPath>$(LibsTools)/Splatform.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(LibsTools)/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(LibsTools)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(LibsTools)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(LibsTools)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(LibsTools)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(LibsTools)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(LibsTools)/UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(LibsTools)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(LibsTools)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(LibsTools)/UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(LibsTools)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(LibsTools)/UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(LibsTools)/UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(LibsTools)/UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(LibsTools)/UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <!-- Valheim's own netstandard 2.1 facade: Unity modules (ImageConversion: Texture2D.LoadImage for the icons)
+         are compiled against netstandard 2.1, and net48 resolves 2.0 by default -> CS1705 (BarrkUI's fix). -->
+    <Reference Include="netstandard"><HintPath>$(LibsTools)/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(LibsTools)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>$(LibsTools)/UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Shared source compiled in from libs-Tools rather than copied, so fixes there reach every mod. -->
+    <Compile Include="$(LibsTools)/ServerSync.cs" Link="Shared/ServerSync.cs" />
+    <Compile Include="$(LibsTools)/SharedUI/GiltFrameTheme.cs" Link="Shared/GiltFrameTheme.cs" />
+  </ItemGroup>
+
+  <!-- Unity AssetBundles (built by unity/, see FEATURES.md) ship INSIDE Runic.dll as embedded resources,
+       named Runic.Bundles.<file>. Load with Assembly.GetManifestResourceStream + AssetBundle.LoadFromMemory. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/Bundles/**" LogicalName="Runic.Bundles.%(Filename)%(Extension)" />
+    <!-- Icons generated by tools/make_icons.py; loaded by Features/Items/ItemIcons.cs as Runic.Icons.<file>. -->
+    <EmbeddedResource Include="Assets/Icons/generated/*.png" LogicalName="Runic.Icons.%(Filename)%(Extension)" />
+    <!-- The Runic station's material table (donor, tint, tiling, glyph glow per model and slot): the same file the approved
+         Blender renders were made from, read at runtime by Features/Items/StationLook.cs. -->
+    <EmbeddedResource Include="unity/blender/station_materials.json" LogicalName="Runic.Data.station_materials.json" />
+    <!-- The class armour (ASSET-001/002, final look approved 2026-11-18), read by Features/Items/ArmorSpec.cs: the piece
+         manifest (bones, anchors, slots, worn_with), the material table, the repaint constants (mask format v2), our 32
+         generated textures and the 35 repaint masks (24 body + 11 extras). Ours only: no vanilla pixels. Client-only decoding. -->
+    <EmbeddedResource Include="unity/blender/armor_attach.json" LogicalName="Runic.Data.armor_attach.json" />
+    <EmbeddedResource Include="unity/blender/armor_materials.json" LogicalName="Runic.Data.armor_materials.json" />
+    <EmbeddedResource Include="unity/blender/out/armor/repaint/repaint.json" LogicalName="Runic.Data.armor_repaint.json" />
+    <EmbeddedResource Include="unity/blender/out/armor/textures/*.png" LogicalName="Runic.ArmorTex.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="unity/blender/out/armor/repaint/masks/*.png" LogicalName="Runic.ArmorMask.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- PARALLEL BUILD ISOLATION. Features live in Features/<Name>/ and depend only on Core.
+       `-p:RunicOnly=<Name>` compiles Core + that one feature, so a half-written sibling feature can't break
+       this build. Pair it with private output folders so concurrent builds never share obj/bin:
+         dotnet build Runic.csproj -c Release -p:RunicOnly=Casting \
+           -p:BaseIntermediateOutputPath=build/Casting/obj/ -p:OutputPath=build/Casting/bin/ -p:RunicSkipDist=true
+       A plain `dotnet build` compiles everything (the integration build). -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);build/**;tools/**;obj/**;bin/**;unity/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RunicOnly)' != ''">
+    <Compile Remove="Features/**" />
+    <Compile Include="Features/$(RunicOnly)/**/*.cs" />
+  </ItemGroup>
+
+  <Target Name="RunicGenerateVersion" BeforeTargets="BeforeCompile;CoreCompile">
+    <PropertyGroup>
+      <RunicVersionFile>$(IntermediateOutputPath)RunicVersion.g.cs</RunicVersionFile>
+    </PropertyGroup>
+    <ItemGroup>
+      <RunicVersionLine Include="// &lt;auto-generated /&gt; Generated by Runic.csproj. Do not edit." />
+      <RunicVersionLine Include="// Change RunicVersion / RunicSyncFloor in Runic.csproj instead." />
+      <RunicVersionLine Include="namespace Wub_Runic" />
+      <RunicVersionLine Include="{" />
+      <RunicVersionLine Include="    internal static class RunicBuild" />
+      <RunicVersionLine Include="    {" />
+      <RunicVersionLine Include="        internal const string Version = &quot;$(RunicVersion)&quot;%3B" />
+      <RunicVersionLine Include="        internal const string SyncFloor = &quot;$(RunicSyncFloor)&quot;%3B" />
+      <RunicVersionLine Include="    }" />
+      <RunicVersionLine Include="}" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(RunicVersionFile)" Lines="@(RunicVersionLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(RunicVersionFile)" />
+      <FileWrites Include="$(RunicVersionFile)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Fold after every build (ported from TerroritySmellatory's TSFold target): stage the DLL, stamp the manifest,
+       validate both stores' rules and pack HexiumDist/Runic-v<ver>[-hexium].zip. Never fails the build. -->
+  <Target Name="RunicFold" AfterTargets="Build" Condition="'$(RunicSkipDist)' != 'true'">
+    <Exec Command="python3 -I &quot;$(MSBuildProjectDirectory)/tools/fold.py&quot; --version $(RunicVersion) --prerelease &quot;$(RunicPreRelease)&quot; --dist &quot;$(MSBuildProjectDirectory)/HexiumDist&quot; --dll &quot;$(MSBuildProjectDirectory)/$(OutputPath)$(AssemblyName).dll&quot;" ContinueOnError="true" />
+  </Target>
+
+</Project>

@@ -1,0 +1,2770 @@
+{
+ "version": 1,
+ "game": "Valheim 1.0.21 (client bundle c4210710)",
+ "status": "final look approved 2026-11-18 (Mage recoloured to midnight blue + silver, owner pick A); wired in game by Features/Items/ArmorSpec.cs, ArmorModels.cs, ArmorRepaint.cs (embedded as Runic.Data.armor_materials.json)",
+ "shader": "Custom/Creature",
+ "facts": [
+  "Vanilla helmet and armour-attachment renderers use Custom/Creature: helmet_bronze_mat, DragonVisor_Mat, Padded_mat, FenringArmor_mat, BronzeArmorMesh_Mat, FlametalArmor_Mat, DN_armor_*_mat, MageArmor_mat, carapacearmor_mat (read from the bundle with UnityPy, 2026-11-17).",
+  "Custom/Creature inputs: _MainTex (+_MainTex_ST), _Color, _Hue/_Saturation/_Value, _EmissionMap, _EmissionColor, _MetallicGlossMap, _Metallic, _MetalColor, _UseGlossmap, _Glossiness, _MetalGloss, _BumpMap, _BumpScale, _TwoSidedNormals, _Cull, _Cutoff, _AddRain, _SnowCover (dump_shader_props).",
+  "Every map is sampled at uv0 * _MainTex_ST (compiled FORWARDBASE 96__DIRECTIONAL.glsl line 53): one tiling per material.",
+  "Metal: _MetallicGlossMap.r * _Metallic, .a * _Glossiness (frag line 178); _MetalColor multiplies albedo on metal (179).",
+  "Emission is always added: _EmissionMap.rgb * _EmissionColor (frag line 461), no keyword; _EmissionMap defaults to white, so non-glowing slots need a black map or _EmissionColor = 0.",
+  "Vanilla armour textures are 64-256 px, mostly point-filtered (m_FilterMode 0), DXT/BC compressed.",
+  "Normal maps unpack as AG (x = a * r): import ours as Unity 'Normal map' textures."
+ ],
+ "how": [
+  "Per piece and per submesh slot: clone a vanilla Custom/Creature material (e.g. helmet_bronze_mat from HelmetBronze/attach, SKINNED-CHARACTER-BUNDLE-FACTS s4: copy the whole material, never Shader.Find), then set _MainTex/_BumpMap/_MetallicGlossMap/_EmissionMap to the listed textures, SetTextureScale('_MainTex', ST), _Color = color, _Metallic, _Glossiness, _MetalGloss, _EmissionColor (HDR, linear).",
+  "Clear what the donor carried that we do not want (its _EmissionColor, _NoiseGlow, _UseStyles) (SKINNED-CHARACTER-BUNDLE-FACTS s5).",
+  "Submeshes follow the piece's slot order (submesh_order); the FBX material names are the slot names.",
+  "Filtering: point, like vanilla armour, for the Valheim pixel look (the previews use the same).",
+  "Glyph slots keep ST (1,1): UV0.x of each glyph face carries its depth in the cut (texture phase UV-only rebuild), sampled by glyph_ramp."
+ ],
+ "uv_metres_per_unit": 0.5,
+ "textures": {
+  "bone_d": {
+   "file": "out/armor/textures/bone_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "bone_n": {
+   "file": "out/armor/textures/bone_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "cloth_d": {
+   "file": "out/armor/textures/cloth_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "cloth_n": {
+   "file": "out/armor/textures/cloth_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "crystal_d": {
+   "file": "out/armor/textures/crystal_d.png",
+   "size": [
+    64,
+    64
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "crystal_e": {
+   "file": "out/armor/textures/crystal_e.png",
+   "size": [
+    64,
+    64
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "fur_d": {
+   "file": "out/armor/textures/fur_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "fur_n": {
+   "file": "out/armor/textures/fur_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "gilt_d": {
+   "file": "out/armor/textures/gilt_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "gilt_m": {
+   "file": "out/armor/textures/gilt_m.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "linear (mask)",
+   "filter": "point"
+  },
+  "gilt_n": {
+   "file": "out/armor/textures/gilt_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "glyph_d": {
+   "file": "out/armor/textures/glyph_d.png",
+   "size": [
+    64,
+    4
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "glyph_ramp": {
+   "file": "out/armor/textures/glyph_ramp.png",
+   "size": [
+    64,
+    4
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "leather_d": {
+   "file": "out/armor/textures/leather_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "leather_n": {
+   "file": "out/armor/textures/leather_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "mail_d": {
+   "file": "out/armor/textures/mail_d.png",
+   "size": [
+    64,
+    64
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "mail_m": {
+   "file": "out/armor/textures/mail_m.png",
+   "size": [
+    64,
+    64
+   ],
+   "import": "linear (mask)",
+   "filter": "point"
+  },
+  "mail_n": {
+   "file": "out/armor/textures/mail_n.png",
+   "size": [
+    64,
+    64
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "metal_t1_d": {
+   "file": "out/armor/textures/metal_t1_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "metal_t1_m": {
+   "file": "out/armor/textures/metal_t1_m.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "linear (mask)",
+   "filter": "point"
+  },
+  "metal_t1_n": {
+   "file": "out/armor/textures/metal_t1_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "metal_t2_d": {
+   "file": "out/armor/textures/metal_t2_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "metal_t2_m": {
+   "file": "out/armor/textures/metal_t2_m.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "linear (mask)",
+   "filter": "point"
+  },
+  "metal_t2_n": {
+   "file": "out/armor/textures/metal_t2_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "metal_t3_d": {
+   "file": "out/armor/textures/metal_t3_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "metal_t3_m": {
+   "file": "out/armor/textures/metal_t3_m.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "linear (mask)",
+   "filter": "point"
+  },
+  "metal_t3_n": {
+   "file": "out/armor/textures/metal_t3_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "metal_t4_d": {
+   "file": "out/armor/textures/metal_t4_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "metal_t4_m": {
+   "file": "out/armor/textures/metal_t4_m.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "linear (mask)",
+   "filter": "point"
+  },
+  "metal_t4_n": {
+   "file": "out/armor/textures/metal_t4_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  },
+  "wood_d": {
+   "file": "out/armor/textures/wood_d.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "sRGB colour",
+   "filter": "point"
+  },
+  "wood_n": {
+   "file": "out/armor/textures/wood_n.png",
+   "size": [
+    128,
+    128
+   ],
+   "import": "normal map",
+   "filter": "point"
+  }
+ },
+ "materials": {
+  "Metal_t1": {
+   "albedo": "metal_t1_d",
+   "normal": "metal_t1_n",
+   "metal_mask": "metal_t1_m",
+   "ST": [
+    1.0,
+    1.0
+   ],
+   "metres_per_tile": 0.5,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.35,
+   "metal_gloss": 0.35,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Leather_t1": {
+   "albedo": "leather_d",
+   "normal": "leather_n",
+   "metal_mask": null,
+   "ST": [
+    1.25,
+    1.25
+   ],
+   "metres_per_tile": 0.4,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.25,
+   "metal_gloss": 0.25,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Glyph_Mage": {
+   "albedo": "glyph_d",
+   "normal": null,
+   "metal_mask": null,
+   "ST": [
+    1,
+    1
+   ],
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.3,
+   "emission_map": "glyph_ramp",
+   "emission_color": [
+    2.21,
+    2.418,
+    2.6
+   ],
+   "note": "UV0.x of glyph faces = depth in the cut (0.92 lit floor, 0.30 walls); ST must stay (1,1)"
+  },
+  "Crystal_t1": {
+   "albedo": "crystal_d",
+   "normal": null,
+   "metal_mask": null,
+   "ST": [
+    3.333,
+    3.333
+   ],
+   "color": [
+    0.95,
+    0.62,
+    0.25
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.85,
+   "emission_map": "crystal_e",
+   "emission_color": [
+    1.235,
+    0.806,
+    0.325
+   ]
+  },
+  "Bone_t1": {
+   "albedo": "bone_d",
+   "normal": "bone_n",
+   "metal_mask": null,
+   "ST": [
+    2.5,
+    2.5
+   ],
+   "metres_per_tile": 0.2,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.35,
+   "metal_gloss": 0.35,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Wood_t1": {
+   "albedo": "wood_d",
+   "normal": "wood_n",
+   "metal_mask": null,
+   "ST": [
+    1.25,
+    1.25
+   ],
+   "metres_per_tile": 0.4,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.15,
+   "metal_gloss": 0.15,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Metal_t2": {
+   "albedo": "metal_t2_d",
+   "normal": "metal_t2_n",
+   "metal_mask": "metal_t2_m",
+   "ST": [
+    1.0,
+    1.0
+   ],
+   "metres_per_tile": 0.5,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.42,
+   "metal_gloss": 0.42,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Leather_t2": {
+   "albedo": "leather_d",
+   "normal": "leather_n",
+   "metal_mask": null,
+   "ST": [
+    1.25,
+    1.25
+   ],
+   "metres_per_tile": 0.4,
+   "color": [
+    0.86,
+    0.8,
+    0.76
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.25,
+   "metal_gloss": 0.25,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Fur_t2": {
+   "albedo": "fur_d",
+   "normal": "fur_n",
+   "metal_mask": null,
+   "ST": [
+    2.0,
+    2.0
+   ],
+   "metres_per_tile": 0.25,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.08,
+   "metal_gloss": 0.08,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Crystal_t2": {
+   "albedo": "crystal_d",
+   "normal": null,
+   "metal_mask": null,
+   "ST": [
+    3.333,
+    3.333
+   ],
+   "color": [
+    0.7,
+    0.86,
+    1.0
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.85,
+   "emission_map": "crystal_e",
+   "emission_color": [
+    1.12,
+    1.376,
+    1.6
+   ]
+  },
+  "Mail_t2": {
+   "albedo": "mail_d",
+   "normal": "mail_n",
+   "metal_mask": "mail_m",
+   "ST": [
+    6.25,
+    6.25
+   ],
+   "metres_per_tile": 0.08,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.45,
+   "metal_gloss": 0.55,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Metal_t3": {
+   "albedo": "metal_t3_d",
+   "normal": "metal_t3_n",
+   "metal_mask": "metal_t3_m",
+   "ST": [
+    1.0,
+    1.0
+   ],
+   "metres_per_tile": 0.5,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.5,
+   "metal_gloss": 0.5,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Leather_t3": {
+   "albedo": "leather_d",
+   "normal": "leather_n",
+   "metal_mask": null,
+   "ST": [
+    1.25,
+    1.25
+   ],
+   "metres_per_tile": 0.4,
+   "color": [
+    0.42,
+    0.4,
+    0.4
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.25,
+   "metal_gloss": 0.25,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Crystal_t3": {
+   "albedo": "crystal_d",
+   "normal": null,
+   "metal_mask": null,
+   "ST": [
+    3.333,
+    3.333
+   ],
+   "color": [
+    1.0,
+    0.38,
+    0.08
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.85,
+   "emission_map": "crystal_e",
+   "emission_color": [
+    3.0,
+    1.14,
+    0.24
+   ]
+  },
+  "Mail_t3": {
+   "albedo": "mail_d",
+   "normal": "mail_n",
+   "metal_mask": "mail_m",
+   "ST": [
+    6.25,
+    6.25
+   ],
+   "metres_per_tile": 0.08,
+   "color": [
+    0.45,
+    0.45,
+    0.5
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.45,
+   "metal_gloss": 0.55,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Metal_t4": {
+   "albedo": "metal_t4_d",
+   "normal": "metal_t4_n",
+   "metal_mask": "metal_t4_m",
+   "ST": [
+    1.0,
+    1.0
+   ],
+   "metres_per_tile": 0.5,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.55,
+   "metal_gloss": 0.55,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Leather_t4": {
+   "albedo": "leather_d",
+   "normal": "leather_n",
+   "metal_mask": null,
+   "ST": [
+    1.25,
+    1.25
+   ],
+   "metres_per_tile": 0.4,
+   "color": [
+    0.7,
+    0.72,
+    0.78
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.25,
+   "metal_gloss": 0.25,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Crystal_t4": {
+   "albedo": "crystal_d",
+   "normal": null,
+   "metal_mask": null,
+   "ST": [
+    3.333,
+    3.333
+   ],
+   "color": [
+    0.45,
+    0.85,
+    1.0
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.85,
+   "emission_map": "crystal_e",
+   "emission_color": [
+    1.35,
+    2.55,
+    3.0
+   ]
+  },
+  "Fur_t4": {
+   "albedo": "fur_d",
+   "normal": "fur_n",
+   "metal_mask": null,
+   "ST": [
+    2.0,
+    2.0
+   ],
+   "metres_per_tile": 0.25,
+   "color": [
+    1.0,
+    1.0,
+    1.05
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.08,
+   "metal_gloss": 0.08,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Mail_t4": {
+   "albedo": "mail_d",
+   "normal": "mail_n",
+   "metal_mask": "mail_m",
+   "ST": [
+    6.25,
+    6.25
+   ],
+   "metres_per_tile": 0.08,
+   "color": [
+    0.86,
+    0.93,
+    1.0
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.45,
+   "metal_gloss": 0.55,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Glyph_Paladin": {
+   "albedo": "glyph_d",
+   "normal": null,
+   "metal_mask": null,
+   "ST": [
+    1,
+    1
+   ],
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.3,
+   "emission_map": "glyph_ramp",
+   "emission_color": [
+    2.6,
+    1.976,
+    0.832
+   ],
+   "note": "UV0.x of glyph faces = depth in the cut (0.92 lit floor, 0.30 walls); ST must stay (1,1)"
+  },
+  "Gilt_t2": {
+   "albedo": "gilt_d",
+   "normal": "gilt_n",
+   "metal_mask": "gilt_m",
+   "ST": [
+    1.6667,
+    1.6667
+   ],
+   "metres_per_tile": 0.3,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.6,
+   "metal_gloss": 0.7,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Gilt_t3": {
+   "albedo": "gilt_d",
+   "normal": "gilt_n",
+   "metal_mask": "gilt_m",
+   "ST": [
+    1.6667,
+    1.6667
+   ],
+   "metres_per_tile": 0.3,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.6,
+   "metal_gloss": 0.7,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Gilt_t4": {
+   "albedo": "gilt_d",
+   "normal": "gilt_n",
+   "metal_mask": "gilt_m",
+   "ST": [
+    1.6667,
+    1.6667
+   ],
+   "metres_per_tile": 0.3,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 1.0,
+   "glossiness": 0.6,
+   "metal_gloss": 0.7,
+   "emission_map": "black (no glow: Custom/Creature always adds _EmissionMap * _EmissionColor)",
+   "emission_color": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Glyph_SpellSword": {
+   "albedo": "glyph_d",
+   "normal": null,
+   "metal_mask": null,
+   "ST": [
+    1,
+    1
+   ],
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "glossiness": 0.3,
+   "emission_map": "glyph_ramp",
+   "emission_color": [
+    0.65,
+    2.6,
+    1.872
+   ],
+   "note": "UV0.x of glyph faces = depth in the cut (0.92 lit floor, 0.30 walls); ST must stay (1,1)"
+  }
+ },
+ "pieces": {
+  "Mage_T1_belt": {
+   "fbx": "blender/out/armor/Mage_T1_belt.fbx",
+   "class": "Mage",
+   "tier": 1,
+   "part": "belt",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_Mage"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "Mage_T1_helmet": {
+   "fbx": "blender/out/armor/Mage_T1_helmet.fbx",
+   "class": "Mage",
+   "tier": 1,
+   "part": "helmet",
+   "slots": {
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t1",
+    "Bone": "Bone_t1",
+    "Wood": "Wood_t1"
+   },
+   "submesh_order": [
+    "Leather",
+    "Glyph",
+    "Crystal",
+    "Bone",
+    "Wood"
+   ]
+  },
+  "Mage_T1_mantle_l": {
+   "fbx": "blender/out/armor/Mage_T1_mantle_l.fbx",
+   "class": "Mage",
+   "tier": 1,
+   "part": "mantle_l",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t1"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T1_mantle_r": {
+   "fbx": "blender/out/armor/Mage_T1_mantle_r.fbx",
+   "class": "Mage",
+   "tier": 1,
+   "part": "mantle_r",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t1"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T2_belt": {
+   "fbx": "blender/out/armor/Mage_T2_belt.fbx",
+   "class": "Mage",
+   "tier": 2,
+   "part": "belt",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Leather": "Leather_t2",
+    "Glyph": "Glyph_Mage"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "Mage_T2_helmet": {
+   "fbx": "blender/out/armor/Mage_T2_helmet.fbx",
+   "class": "Mage",
+   "tier": 2,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t2",
+    "Mail": "Mail_t2"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph",
+    "Crystal",
+    "Mail"
+   ]
+  },
+  "Mage_T2_mantle_l": {
+   "fbx": "blender/out/armor/Mage_T2_mantle_l.fbx",
+   "class": "Mage",
+   "tier": 2,
+   "part": "mantle_l",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t2"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T2_mantle_r": {
+   "fbx": "blender/out/armor/Mage_T2_mantle_r.fbx",
+   "class": "Mage",
+   "tier": 2,
+   "part": "mantle_r",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t2"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T3_belt": {
+   "fbx": "blender/out/armor/Mage_T3_belt.fbx",
+   "class": "Mage",
+   "tier": 3,
+   "part": "belt",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Leather": "Leather_t3",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T3_helmet": {
+   "fbx": "blender/out/armor/Mage_T3_helmet.fbx",
+   "class": "Mage",
+   "tier": 3,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Leather": "Leather_t3",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t3",
+    "Mail": "Mail_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal",
+    "Mail"
+   ]
+  },
+  "Mage_T3_mantle_l": {
+   "fbx": "blender/out/armor/Mage_T3_mantle_l.fbx",
+   "class": "Mage",
+   "tier": 3,
+   "part": "mantle_l",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T3_mantle_r": {
+   "fbx": "blender/out/armor/Mage_T3_mantle_r.fbx",
+   "class": "Mage",
+   "tier": 3,
+   "part": "mantle_r",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T4_belt": {
+   "fbx": "blender/out/armor/Mage_T4_belt.fbx",
+   "class": "Mage",
+   "tier": 4,
+   "part": "belt",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Leather": "Leather_t4",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T4_helmet": {
+   "fbx": "blender/out/armor/Mage_T4_helmet.fbx",
+   "class": "Mage",
+   "tier": 4,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Fur": "Fur_t4",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t4",
+    "Mail": "Mail_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph",
+    "Crystal",
+    "Mail"
+   ]
+  },
+  "Mage_T4_mantle_l": {
+   "fbx": "blender/out/armor/Mage_T4_mantle_l.fbx",
+   "class": "Mage",
+   "tier": 4,
+   "part": "mantle_l",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Fur": "Fur_t4",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Mage_T4_mantle_r": {
+   "fbx": "blender/out/armor/Mage_T4_mantle_r.fbx",
+   "class": "Mage",
+   "tier": 4,
+   "part": "mantle_r",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Fur": "Fur_t4",
+    "Glyph": "Glyph_Mage",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T1_gorget": {
+   "fbx": "blender/out/armor/Paladin_T1_gorget.fbx",
+   "class": "Paladin",
+   "tier": 1,
+   "part": "gorget",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph"
+   ]
+  },
+  "Paladin_T1_helmet": {
+   "fbx": "blender/out/armor/Paladin_T1_helmet.fbx",
+   "class": "Paladin",
+   "tier": 1,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph"
+   ]
+  },
+  "Paladin_T1_pauldron_l": {
+   "fbx": "blender/out/armor/Paladin_T1_pauldron_l.fbx",
+   "class": "Paladin",
+   "tier": 1,
+   "part": "pauldron_l",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "Paladin_T1_pauldron_r": {
+   "fbx": "blender/out/armor/Paladin_T1_pauldron_r.fbx",
+   "class": "Paladin",
+   "tier": 1,
+   "part": "pauldron_r",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "Paladin_T1_tasset_l": {
+   "fbx": "blender/out/armor/Paladin_T1_tasset_l.fbx",
+   "class": "Paladin",
+   "tier": 1,
+   "part": "tasset_l",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "Paladin_T1_tasset_r": {
+   "fbx": "blender/out/armor/Paladin_T1_tasset_r.fbx",
+   "class": "Paladin",
+   "tier": 1,
+   "part": "tasset_r",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "Paladin_T2_gorget": {
+   "fbx": "blender/out/armor/Paladin_T2_gorget.fbx",
+   "class": "Paladin",
+   "tier": 2,
+   "part": "gorget",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph"
+   ]
+  },
+  "Paladin_T2_helmet": {
+   "fbx": "blender/out/armor/Paladin_T2_helmet.fbx",
+   "class": "Paladin",
+   "tier": 2,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Paladin",
+    "Gilt": "Gilt_t2"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph",
+    "Gilt"
+   ]
+  },
+  "Paladin_T2_pauldron_l": {
+   "fbx": "blender/out/armor/Paladin_T2_pauldron_l.fbx",
+   "class": "Paladin",
+   "tier": 2,
+   "part": "pauldron_l",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph"
+   ]
+  },
+  "Paladin_T2_pauldron_r": {
+   "fbx": "blender/out/armor/Paladin_T2_pauldron_r.fbx",
+   "class": "Paladin",
+   "tier": 2,
+   "part": "pauldron_r",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph"
+   ]
+  },
+  "Paladin_T2_tasset_l": {
+   "fbx": "blender/out/armor/Paladin_T2_tasset_l.fbx",
+   "class": "Paladin",
+   "tier": 2,
+   "part": "tasset_l",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Leather": "Leather_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Fur",
+    "Glyph"
+   ]
+  },
+  "Paladin_T2_tasset_r": {
+   "fbx": "blender/out/armor/Paladin_T2_tasset_r.fbx",
+   "class": "Paladin",
+   "tier": 2,
+   "part": "tasset_r",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Leather": "Leather_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_Paladin"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Fur",
+    "Glyph"
+   ]
+  },
+  "Paladin_T3_gorget": {
+   "fbx": "blender/out/armor/Paladin_T3_gorget.fbx",
+   "class": "Paladin",
+   "tier": 3,
+   "part": "gorget",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T3_helmet": {
+   "fbx": "blender/out/armor/Paladin_T3_helmet.fbx",
+   "class": "Paladin",
+   "tier": 3,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t3",
+    "Gilt": "Gilt_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal",
+    "Gilt"
+   ]
+  },
+  "Paladin_T3_pauldron_l": {
+   "fbx": "blender/out/armor/Paladin_T3_pauldron_l.fbx",
+   "class": "Paladin",
+   "tier": 3,
+   "part": "pauldron_l",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T3_pauldron_r": {
+   "fbx": "blender/out/armor/Paladin_T3_pauldron_r.fbx",
+   "class": "Paladin",
+   "tier": 3,
+   "part": "pauldron_r",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T3_tasset_l": {
+   "fbx": "blender/out/armor/Paladin_T3_tasset_l.fbx",
+   "class": "Paladin",
+   "tier": 3,
+   "part": "tasset_l",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T3_tasset_r": {
+   "fbx": "blender/out/armor/Paladin_T3_tasset_r.fbx",
+   "class": "Paladin",
+   "tier": 3,
+   "part": "tasset_r",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T4_gorget": {
+   "fbx": "blender/out/armor/Paladin_T4_gorget.fbx",
+   "class": "Paladin",
+   "tier": 4,
+   "part": "gorget",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T4_helmet": {
+   "fbx": "blender/out/armor/Paladin_T4_helmet.fbx",
+   "class": "Paladin",
+   "tier": 4,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t4",
+    "Gilt": "Gilt_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal",
+    "Gilt"
+   ]
+  },
+  "Paladin_T4_pauldron_l": {
+   "fbx": "blender/out/armor/Paladin_T4_pauldron_l.fbx",
+   "class": "Paladin",
+   "tier": 4,
+   "part": "pauldron_l",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T4_pauldron_r": {
+   "fbx": "blender/out/armor/Paladin_T4_pauldron_r.fbx",
+   "class": "Paladin",
+   "tier": 4,
+   "part": "pauldron_r",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T4_tasset_l": {
+   "fbx": "blender/out/armor/Paladin_T4_tasset_l.fbx",
+   "class": "Paladin",
+   "tier": 4,
+   "part": "tasset_l",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "Paladin_T4_tasset_r": {
+   "fbx": "blender/out/armor/Paladin_T4_tasset_r.fbx",
+   "class": "Paladin",
+   "tier": 4,
+   "part": "tasset_r",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Glyph": "Glyph_Paladin",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T1_belt": {
+   "fbx": "blender/out/armor/SpellSword_T1_belt.fbx",
+   "class": "SpellSword",
+   "tier": 1,
+   "part": "belt",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T1_bracer_l": {
+   "fbx": "blender/out/armor/SpellSword_T1_bracer_l.fbx",
+   "class": "SpellSword",
+   "tier": 1,
+   "part": "bracer_l",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T1_bracer_r": {
+   "fbx": "blender/out/armor/SpellSword_T1_bracer_r.fbx",
+   "class": "SpellSword",
+   "tier": 1,
+   "part": "bracer_r",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T1_helmet": {
+   "fbx": "blender/out/armor/SpellSword_T1_helmet.fbx",
+   "class": "SpellSword",
+   "tier": 1,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T1_pauldron_l": {
+   "fbx": "blender/out/armor/SpellSword_T1_pauldron_l.fbx",
+   "class": "SpellSword",
+   "tier": 1,
+   "part": "pauldron_l",
+   "slots": {
+    "Metal": "Metal_t1",
+    "Leather": "Leather_t1",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T2_belt": {
+   "fbx": "blender/out/armor/SpellSword_T2_belt.fbx",
+   "class": "SpellSword",
+   "tier": 2,
+   "part": "belt",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Leather": "Leather_t2",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T2_bracer_l": {
+   "fbx": "blender/out/armor/SpellSword_T2_bracer_l.fbx",
+   "class": "SpellSword",
+   "tier": 2,
+   "part": "bracer_l",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T2_bracer_r": {
+   "fbx": "blender/out/armor/SpellSword_T2_bracer_r.fbx",
+   "class": "SpellSword",
+   "tier": 2,
+   "part": "bracer_r",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T2_helmet": {
+   "fbx": "blender/out/armor/SpellSword_T2_helmet.fbx",
+   "class": "SpellSword",
+   "tier": 2,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Glyph": "Glyph_SpellSword",
+    "Mail": "Mail_t2"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Mail"
+   ]
+  },
+  "SpellSword_T2_pauldron_l": {
+   "fbx": "blender/out/armor/SpellSword_T2_pauldron_l.fbx",
+   "class": "SpellSword",
+   "tier": 2,
+   "part": "pauldron_l",
+   "slots": {
+    "Metal": "Metal_t2",
+    "Fur": "Fur_t2",
+    "Glyph": "Glyph_SpellSword"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph"
+   ]
+  },
+  "SpellSword_T3_belt": {
+   "fbx": "blender/out/armor/SpellSword_T3_belt.fbx",
+   "class": "SpellSword",
+   "tier": 3,
+   "part": "belt",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Leather": "Leather_t3",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T3_bracer_l": {
+   "fbx": "blender/out/armor/SpellSword_T3_bracer_l.fbx",
+   "class": "SpellSword",
+   "tier": 3,
+   "part": "bracer_l",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T3_bracer_r": {
+   "fbx": "blender/out/armor/SpellSword_T3_bracer_r.fbx",
+   "class": "SpellSword",
+   "tier": 3,
+   "part": "bracer_r",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T3_helmet": {
+   "fbx": "blender/out/armor/SpellSword_T3_helmet.fbx",
+   "class": "SpellSword",
+   "tier": 3,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t3",
+    "Mail": "Mail_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal",
+    "Mail"
+   ]
+  },
+  "SpellSword_T3_pauldron_l": {
+   "fbx": "blender/out/armor/SpellSword_T3_pauldron_l.fbx",
+   "class": "SpellSword",
+   "tier": 3,
+   "part": "pauldron_l",
+   "slots": {
+    "Metal": "Metal_t3",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t3"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T4_belt": {
+   "fbx": "blender/out/armor/SpellSword_T4_belt.fbx",
+   "class": "SpellSword",
+   "tier": 4,
+   "part": "belt",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Leather": "Leather_t4",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T4_bracer_l": {
+   "fbx": "blender/out/armor/SpellSword_T4_bracer_l.fbx",
+   "class": "SpellSword",
+   "tier": 4,
+   "part": "bracer_l",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Leather": "Leather_t4",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T4_bracer_r": {
+   "fbx": "blender/out/armor/SpellSword_T4_bracer_r.fbx",
+   "class": "SpellSword",
+   "tier": 4,
+   "part": "bracer_r",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Leather": "Leather_t4",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Leather",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T4_helmet": {
+   "fbx": "blender/out/armor/SpellSword_T4_helmet.fbx",
+   "class": "SpellSword",
+   "tier": 4,
+   "part": "helmet",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Fur": "Fur_t4",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Fur",
+    "Glyph",
+    "Crystal"
+   ]
+  },
+  "SpellSword_T4_pauldron_l": {
+   "fbx": "blender/out/armor/SpellSword_T4_pauldron_l.fbx",
+   "class": "SpellSword",
+   "tier": 4,
+   "part": "pauldron_l",
+   "slots": {
+    "Metal": "Metal_t4",
+    "Glyph": "Glyph_SpellSword",
+    "Crystal": "Crystal_t4"
+   },
+   "submesh_order": [
+    "Metal",
+    "Glyph",
+    "Crystal"
+   ]
+  }
+ },
+ "class_palette": {
+  "_about": "THE place to change a class colour: cloth / leather / trim / accent / fur (body + extras repaint, sRGB 0-1 as painted), hue (hsv_fallback only), glyph (the Glyph slot's emission colour, x 2.6), tint (ArmorSets.TintFor: icons and the tinted fallback). Then run make_armor_repaint.py and make_armor_materials.py and rebuild the DLL; no code change.",
+  "Mage": {
+   "cloth": [
+    0.109,
+    0.158,
+    0.238
+   ],
+   "leather": [
+    0.12,
+    0.15,
+    0.21
+   ],
+   "trim": [
+    0.78,
+    0.81,
+    0.86
+   ],
+   "hue": 0.6,
+   "fur": [
+    0.58,
+    0.62,
+    0.68
+   ],
+   "glyph": [
+    0.85,
+    0.93,
+    1.0
+   ],
+   "tint": [
+    0.74,
+    0.84,
+    1.0
+   ],
+   "_note": "owner pick A 2026-11-18: midnight blue + silver, ice-white glyphs (was violet-blue; the violet set is kept as *_purple previews)"
+  },
+  "SpellSword": {
+   "cloth": [
+    0.13,
+    0.25,
+    0.22
+   ],
+   "leather": [
+    0.12,
+    0.17,
+    0.15
+   ],
+   "trim": [
+    0.42,
+    0.74,
+    0.62
+   ],
+   "hue": 0.46,
+   "fur": [
+    0.55,
+    0.66,
+    0.62
+   ],
+   "glyph": [
+    0.25,
+    1.0,
+    0.72
+   ],
+   "tint": [
+    0.82,
+    1.0,
+    0.9
+   ]
+  },
+  "Paladin": {
+   "cloth": [
+    0.8,
+    0.74,
+    0.6
+   ],
+   "leather": [
+    0.42,
+    0.25,
+    0.12
+   ],
+   "trim": [
+    0.9,
+    0.68,
+    0.25
+   ],
+   "hue": 0.11,
+   "accent": [
+    0.5,
+    0.09,
+    0.11
+   ],
+   "fur": [
+    0.86,
+    0.82,
+    0.72
+   ],
+   "glyph": [
+    1.0,
+    0.76,
+    0.32
+   ],
+   "tint": [
+    1.0,
+    0.93,
+    0.76
+   ]
+  }
+ },
+ "class_glyph_colour": {
+  "Mage": [
+   0.85,
+   0.93,
+   1.0
+  ],
+  "SpellSword": [
+   0.25,
+   1.0,
+   0.72
+  ],
+  "Paladin": [
+   1.0,
+   0.76,
+   0.32
+  ]
+ },
+ "tier_crystal_glow": {
+  "1": {
+   "colour": [
+    0.95,
+    0.62,
+    0.25
+   ],
+   "intensity": 1.3
+  },
+  "2": {
+   "colour": [
+    0.7,
+    0.86,
+    1.0
+   ],
+   "intensity": 1.6
+  },
+  "3": {
+   "colour": [
+    1.0,
+    0.38,
+    0.08
+   ],
+   "intensity": 3.0
+  },
+  "4": {
+   "colour": [
+    0.45,
+    0.85,
+    1.0
+   ],
+   "intensity": 3.0
+  }
+ },
+ "body_repaint": {
+  "what": "class repaint of the vanilla chest/legs body textures (_ChestTex/_LegsTex), applied by Features/Items/ArmorLook.cs to the texture it already reads back through a RenderTexture (it currently multiplies TintFor).",
+  "masks": "out/armor/repaint/masks/<Class>_T<t>_<chest|legs>_mask.png (body-UV space, 256 px) and extra_<Class>_<texture>_mask.png (the texture's size), FORMAT v2 (make_armor_repaint.py MASK_FORMAT, repaint.json mask_format): R = label*32 (0 keep, 1 cloth, 2 leather, 3 fur, 4 accent, 5 pastel metal -> steel), G = overlay*64 (1 trim, 2 trim edge, 3 accent band), B = 255 on base texels (ref), A = sleeve grain*200. The runtime (Features/Items/ArmorRepaint.cs = apply_armor_repaint.py) rebuilds the previews from them within 1/255. The v1 masks are kept in masks_v1/.",
+  "recipe": [
+   "Per texel (shared by the body textures and the extras' _MainTex):",
+   "L = luminance(src.rgb); low = blur(L, ~6 px); fine = L - blur(L, ~1 px); ref = median(low) over recoloured texels",
+   "shade = clamp(1 + 0.30 * (low / ref - 1) + 0.55 * fine / ref, 0.55, 1.3): a soft trace of the vanilla light/dark plus its fine grain; the large blotches are dropped (fix round 2026-11-17)",
+   "classes: cloth (R, not G), leather (G: hue 12-48 deg, sat > 0.32), white fur (sat < 0.18, value > 0.62: class fur tone), accent glow lines (SpellSword T4: the vanilla orange rune lines)",
+   "rgb = class colour of the texel's class * shade (full replacement, not a blend)",
+   "metal keeps the vanilla pixels if bronze/gold-hued (hue 15-60, sat > 0.35); any other metal (e.g. the Flametal mail's pink/blue cast) becomes: flattened neutral steel = (0.4 L + 0.6 blur(L)) * (0.97, 0.98, 1.0)",
+   "sleeves (A): cloth * (1 + fine grain of cloth_d), bled 2 px into the UV gutter (clean edges), alpha = 1",
+   "hem (B): trim colour, the outer pixel at 0.55; Paladin: a crimson (0.50, 0.09, 0.11) band 2-4 px inside the gold",
+   "Mage T3 upper arm and forearm are always painted as cloth (the vanilla checker sleeves)",
+   "fine grain is capped at +-0.12 (subtle grain, never the vanilla pattern); class labels are smoothed by a 9x9 majority vote; on extras each UV island takes one class",
+   "Paladin: the torso's non-metal is the ivory tabard at every tier; sleeves in the crimson accent; white texels of the SpellSword T2 (Wolf) set are fur even where its metal map says metal",
+   "extras: mask B = accent glow texels: give that extra's clone _EmissionMap = mask B, _EmissionColor = the class glow (SpellSword T4)"
+  ],
+  "class_colours": {
+   "Mage": {
+    "cloth": [
+     0.109,
+     0.158,
+     0.238
+    ],
+    "leather": [
+     0.12,
+     0.15,
+     0.21
+    ],
+    "trim": [
+     0.78,
+     0.81,
+     0.86
+    ],
+    "hue": 0.6
+   },
+   "SpellSword": {
+    "cloth": [
+     0.13,
+     0.25,
+     0.22
+    ],
+    "leather": [
+     0.12,
+     0.17,
+     0.15
+    ],
+    "trim": [
+     0.42,
+     0.74,
+     0.62
+    ],
+    "hue": 0.46
+   },
+   "Paladin": {
+    "cloth": [
+     0.8,
+     0.74,
+     0.6
+    ],
+    "leather": [
+     0.42,
+     0.25,
+     0.12
+    ],
+    "trim": [
+     0.9,
+     0.68,
+     0.25
+    ],
+    "hue": 0.11,
+    "accent": [
+     0.5,
+     0.09,
+     0.11
+    ]
+   }
+  },
+  "sleeves": "Paladin T1/T2/T4 and SpellSword T1 upper arms; Mage T1/T4 upper arm and forearm (where the base leaves the arm bare)",
+  "per_texture": {
+   "Mage_T1_chest": {
+    "base_texture": "TrollLeatherArmorChest_d",
+    "metal_map": null,
+    "garment_px": 6007,
+    "recoloured_px": 6007,
+    "metal_px": 0,
+    "trim_px": 199,
+    "sleeve_px": 576,
+    "item": "ArmorTrollLeatherChest"
+   },
+   "Mage_T1_legs": {
+    "base_texture": "TrollLeatherArmorLegs_d",
+    "metal_map": null,
+    "garment_px": 5299,
+    "recoloured_px": 5297,
+    "metal_px": 2,
+    "trim_px": 68,
+    "sleeve_px": 0,
+    "item": "ArmorTrollLeatherLegs"
+   },
+   "Mage_T2_chest": {
+    "base_texture": "FenringArmorChest_d",
+    "metal_map": null,
+    "garment_px": 5023,
+    "recoloured_px": 4890,
+    "metal_px": 133,
+    "trim_px": 227,
+    "sleeve_px": 0,
+    "item": "ArmorFenringChest"
+   },
+   "Mage_T2_legs": {
+    "base_texture": "FenringArmorLegs_d",
+    "metal_map": null,
+    "garment_px": 3903,
+    "recoloured_px": 3903,
+    "metal_px": 0,
+    "trim_px": 68,
+    "sleeve_px": 0,
+    "item": "ArmorFenringLegs"
+   },
+   "Mage_T3_chest": {
+    "base_texture": "AshlandsMageArmorChest_d",
+    "metal_map": "AshlandsMageArmorChest_m",
+    "garment_px": 3155,
+    "recoloured_px": 2717,
+    "metal_px": 1295,
+    "trim_px": 141,
+    "sleeve_px": 0,
+    "item": "ArmorMageChest_Ashlands"
+   },
+   "Mage_T3_legs": {
+    "base_texture": "AshlandsMageArmorLEGS_d",
+    "metal_map": "AshlandsMageArmorLEGS_m",
+    "garment_px": 3308,
+    "recoloured_px": 1875,
+    "metal_px": 1433,
+    "trim_px": 65,
+    "sleeve_px": 0,
+    "item": "ArmorMageLegs_Ashlands"
+   },
+   "Mage_T4_chest": {
+    "base_texture": "MageArmorChestRed_d",
+    "metal_map": null,
+    "garment_px": 1516,
+    "recoloured_px": 1516,
+    "metal_px": 0,
+    "trim_px": 213,
+    "sleeve_px": 1141,
+    "item": "ArmorMageChest"
+   },
+   "Mage_T4_legs": {
+    "base_texture": "MageArmorLegs_d",
+    "metal_map": null,
+    "garment_px": 3414,
+    "recoloured_px": 3414,
+    "metal_px": 0,
+    "trim_px": 68,
+    "sleeve_px": 0,
+    "item": "ArmorMageLegs"
+   },
+   "SpellSword_T1_chest": {
+    "base_texture": "AbominationArmorChest_d",
+    "metal_map": null,
+    "garment_px": 3017,
+    "recoloured_px": 3017,
+    "metal_px": 0,
+    "trim_px": 279,
+    "sleeve_px": 346,
+    "item": "ArmorRootChest"
+   },
+   "SpellSword_T1_legs": {
+    "base_texture": "AbominationArmorLegs_d",
+    "metal_map": null,
+    "garment_px": 2420,
+    "recoloured_px": 2420,
+    "metal_px": 0,
+    "trim_px": 65,
+    "sleeve_px": 0,
+    "item": "ArmorRootLegs"
+   },
+   "SpellSword_T2_chest": {
+    "base_texture": "SilverArmour_Skin_d",
+    "metal_map": null,
+    "garment_px": 5946,
+    "recoloured_px": 5908,
+    "metal_px": 38,
+    "trim_px": 163,
+    "sleeve_px": 0,
+    "item": "ArmorWolfChest"
+   },
+   "SpellSword_T2_legs": {
+    "base_texture": "SilverArmour_Skin_Legs_d",
+    "metal_map": null,
+    "garment_px": 4514,
+    "recoloured_px": 4420,
+    "metal_px": 94,
+    "trim_px": 68,
+    "sleeve_px": 0,
+    "item": "ArmorWolfLegs"
+   },
+   "SpellSword_T3_chest": {
+    "base_texture": "AshlandsMediumArmorChest_d",
+    "metal_map": "AshlandsMediumArmorChest_M",
+    "garment_px": 3171,
+    "recoloured_px": 3152,
+    "metal_px": 19,
+    "trim_px": 135,
+    "sleeve_px": 0,
+    "item": "ArmorAshlandsMediumChest"
+   },
+   "SpellSword_T3_legs": {
+    "base_texture": "AshlandsMediumArmorLegs_d",
+    "metal_map": null,
+    "garment_px": 3295,
+    "recoloured_px": 3295,
+    "metal_px": 0,
+    "trim_px": 64,
+    "sleeve_px": 0,
+    "item": "ArmorAshlandsMediumlegs"
+   },
+   "SpellSword_T4_chest": {
+    "base_texture": "DN_medium_chest_d",
+    "metal_map": null,
+    "garment_px": 3074,
+    "recoloured_px": 3074,
+    "metal_px": 0,
+    "trim_px": 135,
+    "sleeve_px": 0,
+    "item": "ArmorDeepNorthMediumChest"
+   },
+   "SpellSword_T4_legs": {
+    "base_texture": "AshlandsMediumArmorLegs_d",
+    "metal_map": null,
+    "garment_px": 3295,
+    "recoloured_px": 3295,
+    "metal_px": 0,
+    "trim_px": 64,
+    "sleeve_px": 0,
+    "item": "ArmorDeepNorthMediumlegs"
+   },
+   "Paladin_T1_chest": {
+    "base_texture": "BronzeArmorChest_d",
+    "metal_map": "BronzeArmorChest_m",
+    "garment_px": 1640,
+    "recoloured_px": 1281,
+    "metal_px": 359,
+    "trim_px": 447,
+    "sleeve_px": 448,
+    "item": "ArmorBronzeChest"
+   },
+   "Paladin_T1_legs": {
+    "base_texture": "BronzeArmorLegs_d",
+    "metal_map": "BronzeArmorLegs_m",
+    "garment_px": 3658,
+    "recoloured_px": 3591,
+    "metal_px": 67,
+    "trim_px": 136,
+    "sleeve_px": 0,
+    "item": "ArmorBronzeLegs"
+   },
+   "Paladin_T2_chest": {
+    "base_texture": "PaddedArmorChest_d",
+    "metal_map": "PaddedArmorChest_m",
+    "garment_px": 4112,
+    "recoloured_px": 3579,
+    "metal_px": 533,
+    "trim_px": 376,
+    "sleeve_px": 677,
+    "item": "ArmorPaddedCuirass"
+   },
+   "Paladin_T2_legs": {
+    "base_texture": "Padded_Grieves_d",
+    "metal_map": "Padded_Grieves_m",
+    "garment_px": 4215,
+    "recoloured_px": 4101,
+    "metal_px": 114,
+    "trim_px": 140,
+    "sleeve_px": 0,
+    "item": "ArmorPaddedGreaves"
+   },
+   "Paladin_T3_chest": {
+    "base_texture": "FlametalArmorChest_d",
+    "metal_map": "FlametalArmorChest_m",
+    "garment_px": 3256,
+    "recoloured_px": 2345,
+    "metal_px": 911,
+    "trim_px": 497,
+    "sleeve_px": 0,
+    "item": "ArmorFlametalChest"
+   },
+   "Paladin_T3_legs": {
+    "base_texture": "FlametalArmorLegs_d",
+    "metal_map": null,
+    "garment_px": 2700,
+    "recoloured_px": 2700,
+    "metal_px": 0,
+    "trim_px": 135,
+    "sleeve_px": 0,
+    "item": "ArmorFlametalLegs"
+   },
+   "Paladin_T4_chest": {
+    "base_texture": "carapacearmorChest_d",
+    "metal_map": "carapacearmorChest_m",
+    "garment_px": 1442,
+    "recoloured_px": 23,
+    "metal_px": 1419,
+    "trim_px": 400,
+    "sleeve_px": 677,
+    "item": "ArmorCarapaceChest"
+   },
+   "Paladin_T4_legs": {
+    "base_texture": "carapacearmorLegs_d",
+    "metal_map": null,
+    "garment_px": 3500,
+    "recoloured_px": 3500,
+    "metal_px": 0,
+    "trim_px": 143,
+    "sleeve_px": 0,
+    "item": "ArmorCarapaceLegs"
+   }
+  },
+  "extras_tint": {
+   "note": "kept for reference: today's ArmorSets.Tint multiplies TintFor; the step-3 recipe below replaces it",
+   "TintFor": {
+    "Mage": [
+     0.74,
+     0.84,
+     1.0
+    ],
+    "SpellSword": [
+     0.82,
+     1.0,
+     0.9
+    ],
+    "Paladin": [
+     1.0,
+     0.93,
+     0.76
+    ]
+   }
+  },
+  "extras": {
+   "note": "the bulky vanilla extra meshes (Custom/Creature _MainTex atlases) get the SAME recolour as the body (recipe above, without sleeves/trim), applied to the _MainTex the runtime reads back the way ArmorLook already does for the body texture; masks are ours (out/armor/repaint/masks/extra_<Class>_<texture>_mask.png: R recolour, G leather). hsv_fallback: the cheaper _Hue/_Saturation/_Value material floats (no texture work), measured to be WORSE on multi-colour atlases (it rotates every colour by one angle).",
+   "per_mesh": {
+    "Mage|ArmorFenringChest|FenringPants": {
+     "recoloured_px": 14203,
+     "metal_px": 255,
+     "accent_glow_px": 0,
+     "metal_map": null,
+     "texture": "FenringArmor_d",
+     "material": "FenringArmor_mat",
+     "mask": "masks/extra_Mage_FenringArmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": -0.2897,
+      "_Saturation": 0.0471,
+      "_Value": -0.02
+     }
+    },
+    "Mage|ArmorFenringLegs|FenringBoots": {
+     "recoloured_px": 14203,
+     "metal_px": 255,
+     "accent_glow_px": 0,
+     "metal_map": null,
+     "texture": "FenringArmor_d",
+     "material": "FenringArmor_mat",
+     "mask": "masks/extra_Mage_FenringArmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": -0.2897,
+      "_Saturation": 0.0471,
+      "_Value": -0.02
+     }
+    },
+    "Mage|ArmorMageChest_Ashlands|AshlandsMageChest": {
+     "recoloured_px": 11041,
+     "metal_px": 96,
+     "accent_glow_px": 0,
+     "metal_map": "AshlandsMageArmor_m",
+     "texture": "AshlandsMageArmor_d",
+     "material": "AshlandsMageArmor_mat",
+     "mask": "masks/extra_Mage_AshlandsMageArmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": -0.4465,
+      "_Saturation": -0.0849,
+      "_Value": -0.02
+     }
+    },
+    "Mage|ArmorMageLegs_Ashlands|AshlandsMageLegs": {
+     "recoloured_px": 11041,
+     "metal_px": 96,
+     "accent_glow_px": 0,
+     "metal_map": "AshlandsMageArmor_m",
+     "texture": "AshlandsMageArmor_d",
+     "material": "AshlandsMageArmor_mat",
+     "mask": "masks/extra_Mage_AshlandsMageArmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": -0.4465,
+      "_Saturation": -0.0849,
+      "_Value": -0.02
+     }
+    },
+    "Mage|ArmorMageChest|MageArmorBody.001": {
+     "recoloured_px": 13661,
+     "metal_px": 143,
+     "accent_glow_px": 0,
+     "metal_map": "MageArmor_m",
+     "texture": "MageArmorRed_d",
+     "material": "MageArmor_mat",
+     "mask": "masks/extra_Mage_MageArmorRed_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": -0.4369,
+      "_Saturation": -0.15,
+      "_Value": -0.02
+     }
+    },
+    "Mage|ArmorMageLegs|MageArmorShoes": {
+     "recoloured_px": 13661,
+     "metal_px": 143,
+     "accent_glow_px": 0,
+     "metal_map": "MageArmor_m",
+     "texture": "MageArmorRed_d",
+     "material": "MageArmor_mat",
+     "mask": "masks/extra_Mage_MageArmorRed_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": -0.4369,
+      "_Saturation": -0.15,
+      "_Value": -0.02
+     }
+    },
+    "SpellSword|ArmorRootChest|RootArmorSkirt": {
+     "recoloured_px": 57387,
+     "metal_px": 1120,
+     "accent_glow_px": 0,
+     "metal_map": null,
+     "texture": "AbominationArmor_d",
+     "material": "AbominationArmor",
+     "mask": "masks/extra_SpellSword_AbominationArmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.375,
+      "_Saturation": 0.026,
+      "_Value": -0.02
+     }
+    },
+    "SpellSword|ArmorRootLegs|RootArmorPants.005": {
+     "recoloured_px": 57387,
+     "metal_px": 1120,
+     "accent_glow_px": 0,
+     "metal_map": null,
+     "texture": "AbominationArmor_d",
+     "material": "AbominationArmor",
+     "mask": "masks/extra_SpellSword_AbominationArmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.375,
+      "_Saturation": 0.026,
+      "_Value": -0.02
+     }
+    },
+    "SpellSword|ArmorWolfChest|SilverWolfArmor": {
+     "recoloured_px": 61982,
+     "metal_px": 6559,
+     "accent_glow_px": 0,
+     "metal_map": "SilverArmourChest_m",
+     "texture": "SilverArmourChest_d",
+     "material": "SilverArmourChest_mat",
+     "mask": "masks/extra_SpellSword_SilverArmourChest_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.405,
+      "_Saturation": 0.0104,
+      "_Value": -0.02
+     }
+    },
+    "SpellSword|ArmorWolfLegs|SilverWolfArmor_Legs": {
+     "recoloured_px": 61982,
+     "metal_px": 6559,
+     "accent_glow_px": 0,
+     "metal_map": "SilverArmourChest_m",
+     "texture": "SilverArmourChest_d",
+     "material": "SilverArmourChest_mat",
+     "mask": "masks/extra_SpellSword_SilverArmourChest_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.405,
+      "_Saturation": 0.0104,
+      "_Value": -0.02
+     }
+    },
+    "SpellSword|ArmorAshlandsMediumChest|AshlandsMedArmorChest": {
+     "recoloured_px": 13777,
+     "metal_px": 798,
+     "accent_glow_px": 0,
+     "metal_map": "ashlandsmediumarmor_m",
+     "texture": "ashlandsmediumarmor_d",
+     "material": "Ashlandsmediumarmor_mat",
+     "mask": "masks/extra_SpellSword_ashlandsmediumarmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.3323,
+      "_Saturation": -0.0016,
+      "_Value": -0.02
+     }
+    },
+    "SpellSword|ArmorAshlandsMediumlegs|AshlandsMedArmorLegs": {
+     "recoloured_px": 13777,
+     "metal_px": 798,
+     "accent_glow_px": 0,
+     "metal_map": "ashlandsmediumarmor_m",
+     "texture": "ashlandsmediumarmor_d",
+     "material": "Ashlandsmediumarmor_mat",
+     "mask": "masks/extra_SpellSword_ashlandsmediumarmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.3323,
+      "_Saturation": -0.0016,
+      "_Value": -0.02
+     }
+    },
+    "SpellSword|ArmorDeepNorthMediumChest|DN_medium_chest": {
+     "recoloured_px": 49411,
+     "metal_px": 1325,
+     "accent_glow_px": 1530,
+     "metal_map": "DN_medium_armor_m",
+     "texture": "DN_medium_armor_d",
+     "material": "DN_armor_medium_mat",
+     "mask": "masks/extra_SpellSword_DN_medium_armor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.3495,
+      "_Saturation": -0.0364,
+      "_Value": -0.02
+     }
+    },
+    "SpellSword|ArmorDeepNorthMediumlegs|DN_medium_legs": {
+     "recoloured_px": 49411,
+     "metal_px": 1325,
+     "accent_glow_px": 1530,
+     "metal_map": "DN_medium_armor_m",
+     "texture": "DN_medium_armor_d",
+     "material": "DN_armor_medium_mat",
+     "mask": "masks/extra_SpellSword_DN_medium_armor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.3495,
+      "_Saturation": -0.0364,
+      "_Value": -0.02
+     }
+    },
+    "Paladin|ArmorBronzeChest|BronzeArmor.001": {
+     "recoloured_px": 6715,
+     "metal_px": 2372,
+     "accent_glow_px": 0,
+     "metal_map": "BronzeArmor_Chest_meshes_chest_m",
+     "texture": "BronzeArmor_Chest_meshes_chest_d",
+     "material": "BronzeArmorMesh_Mat",
+     "mask": "masks/extra_Paladin_BronzeArmor_Chest_meshes_chest_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.0418,
+      "_Saturation": -0.1308,
+      "_Value": -0.02
+     }
+    },
+    "Paladin|ArmorBronzeLegs|BronzeArmor": {
+     "recoloured_px": 6715,
+     "metal_px": 2372,
+     "accent_glow_px": 0,
+     "metal_map": "BronzeArmor_Chest_meshes_chest_m",
+     "texture": "BronzeArmor_Chest_meshes_chest_d",
+     "material": "BronzeArmorMesh_Mat",
+     "mask": "masks/extra_Paladin_BronzeArmor_Chest_meshes_chest_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.0418,
+      "_Saturation": -0.1308,
+      "_Value": -0.02
+     }
+    },
+    "Paladin|ArmorPaddedCuirass|Padded_Cuirrass": {
+     "recoloured_px": 9327,
+     "metal_px": 5282,
+     "accent_glow_px": 0,
+     "metal_map": "paddedarmortest_m",
+     "texture": "paddedarmortest_d",
+     "material": "Padded_mat",
+     "mask": "masks/extra_Paladin_paddedarmortest_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.0323,
+      "_Saturation": -0.0421,
+      "_Value": -0.02
+     }
+    },
+    "Paladin|ArmorPaddedGreaves|Padded_Grieves": {
+     "recoloured_px": 9327,
+     "metal_px": 5282,
+     "accent_glow_px": 0,
+     "metal_map": "paddedarmortest_m",
+     "texture": "paddedarmortest_d",
+     "material": "Padded_mat",
+     "mask": "masks/extra_Paladin_paddedarmortest_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.0323,
+      "_Saturation": -0.0421,
+      "_Value": -0.02
+     }
+    },
+    "Paladin|ArmorFlametalChest|FlamemetalChest": {
+     "recoloured_px": 8098,
+     "metal_px": 7284,
+     "accent_glow_px": 0,
+     "metal_map": "FlametalArmor_m",
+     "texture": "FlametalArmor_d",
+     "material": "FlametalArmor_Mat",
+     "mask": "masks/extra_Paladin_FlametalArmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.039,
+      "_Saturation": 0.0301,
+      "_Value": -0.02
+     }
+    },
+    "Paladin|ArmorFlametalLegs|FlamemetalLegs": {
+     "recoloured_px": 8098,
+     "metal_px": 7284,
+     "accent_glow_px": 0,
+     "metal_map": "FlametalArmor_m",
+     "texture": "FlametalArmor_d",
+     "material": "FlametalArmor_Mat",
+     "mask": "masks/extra_Paladin_FlametalArmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.039,
+      "_Saturation": 0.0301,
+      "_Value": -0.02
+     }
+    },
+    "Paladin|ArmorCarapaceChest|CarapaceArmor": {
+     "recoloured_px": 13913,
+     "metal_px": 815,
+     "accent_glow_px": 0,
+     "metal_map": "carapacearmor_m",
+     "texture": "carapacearmor_d",
+     "material": "carapacearmor_mat",
+     "mask": "masks/extra_Paladin_carapacearmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.0223,
+      "_Saturation": -0.0044,
+      "_Value": -0.02
+     }
+    },
+    "Paladin|ArmorCarapaceLegs|CarapaceLegs": {
+     "recoloured_px": 13913,
+     "metal_px": 815,
+     "accent_glow_px": 0,
+     "metal_map": "carapacearmor_m",
+     "texture": "carapacearmor_d",
+     "material": "carapacearmor_mat",
+     "mask": "masks/extra_Paladin_carapacearmor_d_mask.png",
+     "hsv_fallback": {
+      "_Hue": 0.0223,
+      "_Saturation": -0.0044,
+      "_Value": -0.02
+     }
+    }
+   }
+  }
+ },
+ "palette_reference": {
+  "note": "measured on vanilla armour atlases 2026-11-17 (mean RGB of metal-masked / other texels)",
+  "bronze_metal": [
+   0.62,
+   0.39,
+   0.18
+  ],
+  "bronze_mesh_metal": [
+   0.82,
+   0.53,
+   0.3
+  ],
+  "iron_metal": [
+   0.6,
+   0.58,
+   0.57
+  ],
+  "leather": [
+   0.35,
+   0.23,
+   0.13
+  ],
+  "flametal_mean": [
+   0.32,
+   0.29,
+   0.28
+  ],
+  "carapace_mean": [
+   0.23,
+   0.2,
+   0.19
+  ],
+  "dn_heavy_mean": [
+   0.46,
+   0.42,
+   0.38
+  ],
+  "luminance_sd": "0.1-0.2",
+  "sizes": "64-256 px"
+ }
+}

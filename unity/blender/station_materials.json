@@ -1,0 +1,1142 @@
+{
+ "version": 1,
+ "game": "Valheim 1.0.21 (client bundle c4210710)",
+ "shader": "Custom/Piece",
+ "how": [
+  "For each slot: clone the donor material (prefab + renderer path + material name, picked by exact path and by shader name Custom/Piece, never a Valheim/Snow Mesh renderer: VANILLA-PIECE-INTEROP-FACTS s11).",
+  "Donors with 'texture_from' keep the wood donor's Custom/Piece clone and SetTexture _MainTex (and _BumpMap, or a flat normal when null) from the named material; their own shaders are not Custom/Piece.",
+  "Then: _Color = tint; SetTextureScale/Offset('_MainTex') = ST / (0,0) (Custom/Piece samples every map with uv0 * _MainTex_ST, no per-map ST); apply 'set' floats.",
+  "Glyph slots: ST = (1,1); _EmissionMap = the generated glyph_ramp; _EmissionColor = colour * intensity (HDR). UV0 of glyph faces carries the depth in the cut, so the ramp darkens the rim and walls and lights the floor.",
+  "Filtering: vanilla samples these textures POINT (m_FilterMode 0): 3 cm texels at the grausten density look blocky up close. For the smooth look approved in the previews, give each clone a bilinear GPU copy: new Texture2D(src.width, src.height, src.format, src.mipmapCount > 1) + Graphics.CopyTexture(src, copy) + copy.filterMode = Bilinear (never change filterMode on the shared vanilla texture: every vanilla grausten wall would change). Cost: 7 small textures, once.",
+  "Leave _ValueNoise at the donor's value (vanilla per-piece mottle; not shown in the Blender previews).",
+  "UV0 of every Runic station mesh is world-scaled at 1 UV = 1.5 m, so ST = 1.5 / metres_per_tile.",
+  "Submeshes are identified by UV1.x = slot index in the model's slot list (see the FBX), not by Unity's import order.",
+  "vertex_colour is false everywhere: Custom/Piece reads POSITION, NORMAL, TANGENT and TEXCOORD0 only (all 32 DEFERRED variants of the 1.0.21 shader checked), so baked AO in vertex colour would be ignored."
+ ],
+ "uv_metres_per_unit": 1.5,
+ "donors": {
+  "wood": {
+   "prefab": "wood_wall_half",
+   "renderer": "New/high/plank (2)",
+   "material": "woodwall",
+   "albedo": "Planks5c_low",
+   "normal": "Planks5c_low_n",
+   "size": 128,
+   "filter": "point in vanilla (m_FilterMode 0); the Runic clones use a BILINEAR copy (see how)",
+   "donor_ST": [
+    -0.56,
+    0.12
+   ],
+   "donor_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "glossiness": 0.25,
+   "metallic": 0.0,
+   "bump_scale": 1.0,
+   "value_noise": 1.0,
+   "vanilla_metres_per_tile": "wall planks 1.2-2.8 m along U x ~5.5 m along V; wood_pole ~3 m",
+   "why": "the vanilla wood-wall planks: seamless tiling, grain along U (matches our UV0, U = each timber's long axis). The workbench / dark-wood beam / table maps are per-mesh atlases or two-band strips that stripe on world-scaled UVs (VANILLA-PIECE-INTEROP-FACTS s8)."
+  },
+  "stone": {
+   "prefab": "Piece_grausten_wall_1x2",
+   "renderer": "new/low",
+   "material": "Grausten_mat",
+   "albedo": "Grausten_d",
+   "normal": "Grausten_n",
+   "metal_mask": "Grausten_m",
+   "size": 128,
+   "filter": "point in vanilla (m_FilterMode 0); the Runic clones use a BILINEAR copy (see how)",
+   "donor_ST": [
+    1,
+    1
+   ],
+   "donor_color": [
+    0.79,
+    0.79,
+    0.79,
+    1
+   ],
+   "glossiness": 0.146,
+   "metallic": 1.0,
+   "metallic_alpha_gloss": 0.548,
+   "bump_scale": 1.0,
+   "value_noise": 0.0,
+   "vanilla_metres_per_tile": "grausten stones ~4 m, grausten walls 5-6 m",
+   "why": "seamless split-stone with tool streaks; the stone_wall 'stone' map is an atlas"
+  },
+  "marble": {
+   "prefab": "blackmarble_stair",
+   "renderer": "New/high",
+   "material": "blackmarble",
+   "albedo": "marble_d",
+   "normal": "marble_n",
+   "size": 256,
+   "filter": "point in vanilla (m_FilterMode 0); the Runic clones use a BILINEAR copy (see how)",
+   "donor_ST": [
+    1,
+    1
+   ],
+   "donor_color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "glossiness": 0.5,
+   "metallic": 0.0,
+   "bump_scale": 1.0,
+   "value_noise": 1.0,
+   "set": {
+    "_TriplanarMap": 0.0
+   },
+   "vanilla_metres_per_tile": "triplanar, _TriplanarScale 0.14 = ~7 m per tile (measured 6-8 m on marble pieces)",
+   "why": "Mistlands black marble with gold veins. Vanilla draws it TRIPLANAR (ignores UVs); we turn that off and use UV0 at the same ~7 m scale so it stays put on a rotated piece"
+  },
+  "iron": {
+   "prefab": "iron_grate",
+   "renderer": "New/Cube.034_Cube.030",
+   "material": "metalwall",
+   "albedo": "metalwall",
+   "normal": "metalwall_n",
+   "size": 32,
+   "filter": "point in vanilla (m_FilterMode 0); the Runic clones use a BILINEAR copy (see how)",
+   "donor_ST": [
+    2,
+    2
+   ],
+   "donor_color": [
+    0.6275,
+    0.6275,
+    0.6275,
+    1
+   ],
+   "glossiness": 0.512,
+   "metallic": 1.0,
+   "bump_scale": 1.0,
+   "value_noise": 0.6,
+   "vanilla_metres_per_tile": "~1.1 m (iron_grate, iron cage)",
+   "why": "the vanilla iron grate/cage iron; the forge and chest metals are atlases"
+  },
+  "linen": {
+   "base": "wood",
+   "texture_from": {
+    "prefab": "Karve",
+    "renderer": "ship/mast/Karve_Sail/Karve_Sail (SkinnedMeshRenderer)",
+    "material": "sail_white",
+    "albedo": "sail_white",
+    "normal": null,
+    "size": 128,
+    "filter": "point in vanilla (m_FilterMode 0); the Runic clones use a BILINEAR copy (see how)"
+   },
+   "glossiness": 0.0,
+   "metallic": 0.0,
+   "bump_scale": 0.0,
+   "value_noise": 0.0,
+   "vanilla_metres_per_tile": "not measurable (skinned cloth sail); chosen 1.0 m so the weave reads",
+   "why": "the longship's white woven sail: the only seamless linen in the game. Cloth is NOT Custom/Piece, so clone the wood donor (Custom/Piece) and SetTexture _MainTex = sail_white, _BumpMap = flat. Source fixed 2026-11-18: the texture was first located on the bundle root drakkar_sail (VikingShip / sail_mat), which is NOT a ZNetScene prefab in 1.0.21; the same sail_white texture is on the Karve's sail (ZNetScene prefab Karve, material sail_white). The runtime still finds the texture by name on any ZNetScene prefab if this locator ever misses"
+  },
+  "hide": {
+   "base": "wood",
+   "texture_from": {
+    "prefab": "Raft",
+    "renderer": "ship/visual/mast/Karve_Sail/Karve_Sail (SkinnedMeshRenderer)",
+    "material": "sail_brown",
+    "albedo": "sail_hide",
+    "normal": "sail_hide_normal",
+    "size": 256,
+    "filter": "point in vanilla (m_FilterMode 0); the Runic clones use a BILINEAR copy (see how)"
+   },
+   "glossiness": 0.283,
+   "metallic": 0.0,
+   "bump_scale": 1.0,
+   "value_noise": 0.0,
+   "vanilla_metres_per_tile": "not measurable (skinned cloth sail); chosen 1.0 m (one hide-patch per ~1 m)",
+   "why": "the karve's stitched-hide sail: leather/hide with a sewn edge band. Same clone-and-SetTexture route as linen"
+  },
+  "bone": {
+   "base": "wood",
+   "texture_from": {
+    "prefab": "bone_stack",
+    "renderer": "stack",
+    "material": "bonefragments",
+    "albedo": "bonefragments_d",
+    "normal": "bonefragments_n",
+    "size": 32,
+    "filter": "point in vanilla (m_FilterMode 0); the Runic clones use a BILINEAR copy (see how)"
+   },
+   "glossiness": 0.34,
+   "metallic": 0.0,
+   "bump_scale": 1.0,
+   "value_noise": 0.0,
+   "vanilla_metres_per_tile": "chosen 0.5 m (32 px map)",
+   "why": "pale bone; its own material is not Custom/Piece, so it rides a wood-donor clone"
+  }
+ },
+ "models": {
+  "Runic_Station": {
+   "Wood": {
+    "donor": "wood",
+    "tint": [
+     0.66,
+     0.58,
+     0.5,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.5,
+     3.0
+    ],
+    "ST": [
+     1.0,
+     0.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Stone": {
+    "donor": "stone",
+    "tint": [
+     0.5,
+     0.5,
+     0.54,
+     1.0
+    ],
+    "metres_per_tile": [
+     4,
+     4
+    ],
+    "ST": [
+     0.375,
+     0.375
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Metal": {
+    "donor": "iron",
+    "tint": [
+     0.42,
+     0.42,
+     0.45,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.1,
+     1.1
+    ],
+    "ST": [
+     1.3636,
+     1.3636
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Cloth": {
+    "donor": "hide",
+    "tint": [
+     0.88,
+     0.76,
+     0.64,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.0,
+     1.0
+    ],
+    "ST": [
+     1.5,
+     1.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Bone": {
+    "donor": "bone",
+    "tint": [
+     0.96,
+     0.9,
+     0.78,
+     1.0
+    ],
+    "metres_per_tile": [
+     0.5,
+     0.5
+    ],
+    "ST": [
+     3.0,
+     3.0
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Glyph_Freyr": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      1.0,
+      0.72,
+      0.25
+     ],
+     "intensity": 3.12,
+     "aett": "Freyr",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   },
+   "Glyph_Heimdall": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      0.35,
+      0.75,
+      1.0
+     ],
+     "intensity": 3.12,
+     "aett": "Heimdall",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   },
+   "Glyph_Tyr": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      0.95,
+      0.12,
+      0.2
+     ],
+     "intensity": 3.12,
+     "aett": "Tyr",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   }
+  },
+  "Runic_Station_Ext2": {
+   "Wood": {
+    "donor": "wood",
+    "tint": [
+     0.62,
+     0.55,
+     0.47,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.5,
+     3.0
+    ],
+    "ST": [
+     1.0,
+     0.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Stone": {
+    "donor": "stone",
+    "tint": [
+     0.55,
+     0.55,
+     0.58,
+     1.0
+    ],
+    "metres_per_tile": [
+     4,
+     4
+    ],
+    "ST": [
+     0.375,
+     0.375
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Metal": {
+    "donor": "iron",
+    "tint": [
+     0.62,
+     0.48,
+     0.3,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.1,
+     1.1
+    ],
+    "ST": [
+     1.3636,
+     1.3636
+    ],
+    "emission": null,
+    "vertex_colour": false,
+    "note": "bronze band: iron donor tinted bronze"
+   },
+   "Cloth": {
+    "donor": "hide",
+    "tint": [
+     0.88,
+     0.76,
+     0.64,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.0,
+     1.0
+    ],
+    "ST": [
+     1.5,
+     1.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Bone": {
+    "donor": "bone",
+    "tint": [
+     0.96,
+     0.9,
+     0.78,
+     1.0
+    ],
+    "metres_per_tile": [
+     0.5,
+     0.5
+    ],
+    "ST": [
+     3.0,
+     3.0
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Glyph": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      1.0,
+      0.72,
+      0.25
+     ],
+     "intensity": 3.12,
+     "aett": "Freyr",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   }
+  },
+  "Runic_Station_Ext3": {
+   "Wood": {
+    "donor": "wood",
+    "tint": [
+     0.55,
+     0.52,
+     0.42,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.5,
+     3.0
+    ],
+    "ST": [
+     1.0,
+     0.5
+    ],
+    "emission": null,
+    "vertex_colour": false,
+    "note": "swamp-darkened"
+   },
+   "Stone": {
+    "donor": "stone",
+    "tint": [
+     0.5,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "metres_per_tile": [
+     4,
+     4
+    ],
+    "ST": [
+     0.375,
+     0.375
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Metal": {
+    "donor": "iron",
+    "tint": [
+     0.4,
+     0.36,
+     0.32,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.1,
+     1.1
+    ],
+    "ST": [
+     1.3636,
+     1.3636
+    ],
+    "emission": null,
+    "vertex_colour": false,
+    "note": "bog iron"
+   },
+   "Cloth": {
+    "donor": "hide",
+    "tint": [
+     0.88,
+     0.76,
+     0.64,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.0,
+     1.0
+    ],
+    "ST": [
+     1.5,
+     1.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Bone": {
+    "donor": "bone",
+    "tint": [
+     0.96,
+     0.9,
+     0.78,
+     1.0
+    ],
+    "metres_per_tile": [
+     0.5,
+     0.5
+    ],
+    "ST": [
+     3.0,
+     3.0
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Glyph": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      0.55,
+      1.0,
+      0.35
+     ],
+     "intensity": 2.75,
+     "aett": "Freyr",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   }
+  },
+  "Runic_Station_Ext4": {
+   "Wood": {
+    "donor": "wood",
+    "tint": [
+     0.6,
+     0.58,
+     0.56,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.5,
+     3.0
+    ],
+    "ST": [
+     1.0,
+     0.5
+    ],
+    "emission": null,
+    "vertex_colour": false,
+    "note": "frost-greyed"
+   },
+   "Stone": {
+    "donor": "stone",
+    "tint": [
+     0.78,
+     0.82,
+     0.88,
+     1.0
+    ],
+    "metres_per_tile": [
+     4,
+     4
+    ],
+    "ST": [
+     0.375,
+     0.375
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Metal": {
+    "donor": "iron",
+    "tint": [
+     0.42,
+     0.42,
+     0.45,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.1,
+     1.1
+    ],
+    "ST": [
+     1.3636,
+     1.3636
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Cloth": {
+    "donor": "hide",
+    "tint": [
+     0.88,
+     0.76,
+     0.64,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.0,
+     1.0
+    ],
+    "ST": [
+     1.5,
+     1.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Glyph": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      0.35,
+      0.75,
+      1.0
+     ],
+     "intensity": 3.12,
+     "aett": "Heimdall",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   }
+  },
+  "Runic_Station_Ext5": {
+   "Wood": {
+    "donor": "wood",
+    "tint": [
+     0.72,
+     0.62,
+     0.5,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.5,
+     3.0
+    ],
+    "ST": [
+     1.0,
+     0.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Metal": {
+    "donor": "iron",
+    "tint": [
+     0.42,
+     0.42,
+     0.45,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.1,
+     1.1
+    ],
+    "ST": [
+     1.3636,
+     1.3636
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Cloth": {
+    "donor": "linen",
+    "tint": [
+     0.93,
+     0.89,
+     0.8,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.0,
+     1.0
+    ],
+    "ST": [
+     1.5,
+     1.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Glyph": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      1.0,
+      0.72,
+      0.25
+     ],
+     "intensity": 3.12,
+     "aett": "Freyr",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   }
+  },
+  "Runic_Station_Ext6": {
+   "Wood": {
+    "donor": "wood",
+    "tint": [
+     0.58,
+     0.5,
+     0.52,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.5,
+     3.0
+    ],
+    "ST": [
+     1.0,
+     0.5
+    ],
+    "emission": null,
+    "vertex_colour": false,
+    "note": "yggdrasil-dark"
+   },
+   "Stone": {
+    "donor": "marble",
+    "tint": [
+     0.85,
+     0.85,
+     0.9,
+     1.0
+    ],
+    "metres_per_tile": [
+     7,
+     7
+    ],
+    "ST": [
+     0.2143,
+     0.2143
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Metal": {
+    "donor": "iron",
+    "tint": [
+     0.42,
+     0.42,
+     0.45,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.1,
+     1.1
+    ],
+    "ST": [
+     1.3636,
+     1.3636
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Cloth": {
+    "donor": "linen",
+    "tint": [
+     0.93,
+     0.89,
+     0.8,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.0,
+     1.0
+    ],
+    "ST": [
+     1.5,
+     1.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Bone": {
+    "donor": "bone",
+    "tint": [
+     0.96,
+     0.9,
+     0.78,
+     1.0
+    ],
+    "metres_per_tile": [
+     0.5,
+     0.5
+    ],
+    "ST": [
+     3.0,
+     3.0
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Glyph": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      0.7,
+      0.88,
+      1.0
+     ],
+     "intensity": 3.12,
+     "aett": "Heimdall",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   }
+  },
+  "Runic_Station_Ext7": {
+   "Wood": {
+    "donor": "wood",
+    "tint": [
+     0.34,
+     0.29,
+     0.26,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.5,
+     3.0
+    ],
+    "ST": [
+     1.0,
+     0.5
+    ],
+    "emission": null,
+    "vertex_colour": false,
+    "note": "charred"
+   },
+   "Stone": {
+    "donor": "stone",
+    "tint": [
+     0.7,
+     0.66,
+     0.55,
+     1.0
+    ],
+    "metres_per_tile": [
+     4,
+     4
+    ],
+    "ST": [
+     0.375,
+     0.375
+    ],
+    "emission": null,
+    "vertex_colour": false,
+    "note": "ash and sulfur"
+   },
+   "Metal": {
+    "donor": "iron",
+    "tint": [
+     0.36,
+     0.34,
+     0.34,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.1,
+     1.1
+    ],
+    "ST": [
+     1.3636,
+     1.3636
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Cloth": {
+    "donor": "hide",
+    "tint": [
+     0.7,
+     0.58,
+     0.48,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.0,
+     1.0
+    ],
+    "ST": [
+     1.5,
+     1.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Glyph": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      1.0,
+      0.36,
+      0.1
+     ],
+     "intensity": 3.75,
+     "aett": "Tyr",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   }
+  },
+  "Runic_Station_Ext8": {
+   "Wood": {
+    "donor": "wood",
+    "tint": [
+     0.64,
+     0.6,
+     0.56,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.5,
+     3.0
+    ],
+    "ST": [
+     1.0,
+     0.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Stone": {
+    "donor": "stone",
+    "tint": [
+     0.72,
+     0.72,
+     0.74,
+     1.0
+    ],
+    "metres_per_tile": [
+     4,
+     4
+    ],
+    "ST": [
+     0.375,
+     0.375
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Metal": {
+    "donor": "iron",
+    "tint": [
+     0.42,
+     0.42,
+     0.45,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.1,
+     1.1
+    ],
+    "ST": [
+     1.3636,
+     1.3636
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Cloth": {
+    "donor": "linen",
+    "tint": [
+     0.86,
+     0.84,
+     0.8,
+     1.0
+    ],
+    "metres_per_tile": [
+     1.0,
+     1.0
+    ],
+    "ST": [
+     1.5,
+     1.5
+    ],
+    "emission": null,
+    "vertex_colour": false
+   },
+   "Glyph": {
+    "donor": "stone",
+    "tint": [
+     0.07,
+     0.065,
+     0.06,
+     1.0
+    ],
+    "metres_per_tile": null,
+    "ST": [
+     1.0,
+     1.0
+    ],
+    "emission": {
+     "colour": [
+      0.35,
+      0.75,
+      1.0
+     ],
+     "intensity": 3.75,
+     "aett": "Heimdall",
+     "map": "the generated glyph ramp (see glyph_ramp): SetTexture('_EmissionMap', ramp); _EmissionColor = colour x intensity (HDR)"
+    },
+    "vertex_colour": false,
+    "uv0": "carved-glow coordinate (u = depth in the cut 0..1, v = 0.5), written by make_station.py; not world-scaled"
+   }
+  }
+ },
+ "glyph_ramp": {
+  "size": [
+   64,
+   4
+  ],
+  "rim0": 0.04,
+  "rim1": 0.16,
+  "wall": 0.3,
+  "edge0": 0.45,
+  "edge1": 1.0,
+  "power": 1.5,
+  "formula": "u in [0,1] across the width (texel centres); sst(a,b,x) = smoothstep; value = sst(rim0,rim1,u) * (wall + (1 - wall) * sst(edge0,edge1,u)^power); RGB = value, A = 1. Wrap Clamp, filter Bilinear, no mips.",
+  "why": "UV0.x of every Glyph-slot vertex is its depth in the cut: 0 where the cut meets the face, 1 on the groove floor (painted strips: 0 at the cloth, 1 on top; crystals, coals, lens: 1). The ramp gives a thin black rim at the lip, dim walls (30 %) and a soft rise to full light on the floor, so the light sits in the cut yet still reads from grazing angles (a floor-only glow vanishes on horizontal blanks seen from above)."
+ }
+}
