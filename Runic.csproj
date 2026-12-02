@@ -17,7 +17,7 @@
          to the build version disconnects every player on every build. Raise it only when an older client
          would get something wrong against a newer server (a synced entry renamed/retyped, a wire or
          m_customData format an older reader cannot skip). -->
-    <RunicVersion>0.2.0</RunicVersion>
+    <RunicVersion>0.2.1</RunicVersion>
     <RunicSyncFloor>0.1.0</RunicSyncFloor>
     <!-- Pre-release tag for the MANIFEST only (alpha.N / beta.N / rc.N = Hexium-only); empty = a release, one zip for
          Hexium AND Thunderstore (tools/fold.py, the user's release rule 2026-10-18). The plugin version stays plain. -->
@@ -41,7 +41,8 @@
     <Optimize>true</Optimize>
     <DebugType>portable</DebugType>
     <!-- Ship the matching PDB without the builder's home path (owner rule 2026-11-20, libs-Tools/pdb_match.py). -->
-    <PathMap>$(MSBuildProjectDirectory)=Runic</PathMap>
+    <!-- PathMap covers the project, ../libs-Tools and the NuGet root (2026-11-29: the PDB held /home/... paths of linked files) -->
+    <PathMap>$(MSBuildProjectDirectory)=Runic,$([System.IO.Path]::GetFullPath('$(LibsTools)'))=libs-Tools,$(NuGetPackageRoot)=nuget/</PathMap>
     <EnableSourceLink>false</EnableSourceLink>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
 

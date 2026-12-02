@@ -6,6 +6,7 @@ Everything here is READ FROM THE CODE, so the store page always shows what the D
   - default cooldown seconds per class: Core/Spells.cs (SpellRegistry.DefaultCooldown)
   - tier -> biome: Core/Runes.cs (RuneCatalog.TierBiome); tier -> boss: Features/World/BossDrops.cs
   - class bonuses: Core/ClassBonuses.cs
+  - chest odds (0.2.1): the World - Chests defaults in Features/World/WorldFeature.cs
 """
 import os
 import re
@@ -198,3 +199,21 @@ def counts(forge):
     """Rune counts per aett, for the hook line."""
     runes = _runes()
     return str(len(runes))
+
+
+def _chest_default(key):
+    """A World - Chests default from Features/World/WorldFeature.cs: Synced(..., ChestsSection, "<key>", <value>, ...)."""
+    src = _read("Features/World/WorldFeature.cs")
+    m = re.search(r'ChestsSection,\s*"' + re.escape(key) + r'",\s*([0-9.]+)f?\s*,', src)
+    if not m:
+        raise SystemExit(f"readme_gen: no default for chest setting {key!r} in Features/World/WorldFeature.cs")
+    return float(m.group(1))
+
+
+def chest_odds(forge):
+    """0.2.1: what a dungeon/camp chest rolls by default (tablet and Rune Shard chances, shard count)."""
+    tablet = _chest_default("Tablet Chance")
+    shard = _chest_default("Shard Chance")
+    lo, hi = int(_chest_default("Shard Min")), int(_chest_default("Shard Max"))
+    count = f"{lo}" if hi <= lo else f"{lo}–{hi}"
+    return f"**{tablet:.0%}** a rune tablet · **{shard:.0%}** {count} Rune Shards"

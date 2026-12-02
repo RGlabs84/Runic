@@ -13,7 +13,7 @@ Read [DESIGN.md](DESIGN.md) first: §2–§7 are the rules, §8 is the reuse map
 | `Features/AettTyr/` | Tyr's aett | The 8 Tyr runes |
 | `Features/Items/` | Items | Spellbook, 24 tablets, 8 Rune Shards, Runic station + extensions + Hammer, recipes, 12 class armor sets. `StationLook.cs` owns the station's and extensions' LOOK (our models, donor materials, glow); `ArmorSpec.cs`, `ArmorModels.cs`, `ArmorRepaint.cs` and `ArmorLook.cs` own the class armour's LOOK (our helmets and plates, their materials, the base-layer repaint, icons) |
 | `Features/Inscriptions/` | Inscriptions | Inscribe flow at the station, Runic Charge, burst trigger, glow for all peers, tooltip/badges, upgrade carry-over |
-| `Features/World/` | World | Rune stones (new dungeons + camps), server-authoritative reading, chest tablets + one-time top-up, boss tablet drops, starred-monster shard drops |
+| `Features/World/` | World | Rune stones (new dungeons + camps), server-authoritative reading, chest loot (tablet + shard rolls inside the chest's loot-table roll, HearthShare soft hook) + one-time top-up, boss tablet drops, starred-monster shard drops |
 | `Features/UI/` | Integrator | Spellbook window (gilt IMGUI), HUD spell bar with cooldowns and charge |
 
 ## Rules

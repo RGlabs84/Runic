@@ -79,6 +79,14 @@ Runes come from three sources:
 - **Old chests are topped up once.** After install, every dungeon and camp chest, looted or not,
   gets one tablet roll added once. Each chest is marked so it never repeats. This is how
   long-running servers get runes.
+- **0.2.1 (decided with the owner 2026-12-02): the roll rides inside the chest's own loot roll.** The tablet roll and the
+  chest shard roll (§3) are added to `DropTable.GetDropListItems` for every loot chest's table, so every roller of that
+  table gets them: vanilla's fill, and per-player loot mods. **HearthShare** (Twigology) gives each player a personal
+  share rolled on the server from the chest PREFAB's table; 0.2.0 added the tablet to the shared inventory after the fill,
+  so HearthShare players never saw one (owner report 2026-12-02). A soft hook on HearthShare's `Roll(Container, Vector3)`
+  lends the chest position, which picks the tier. The top-up marker is versioned: 1 = tablet roll (0.1.x/0.2.0),
+  2 = tablet + shards; an old chest rolls only what it has not had (`Features/World/ChestLoot.cs`, `ChestTablets.cs`,
+  `HearthShareCompat.cs`).
 
 **What a stone or tablet holds:**
 - **A random rune of the area's tier or lower,** from any aett, **weighted toward the area's own
@@ -128,8 +136,11 @@ spellbook loadout are never lost.
   - There is one shard per biome tier, e.g. "Black Forest Rune Shard".
   - **The rune's tier sets the shard tier,** whatever the item. Inscribing Sowilo (T8) needs Deep North
     shards even on an early weapon.
-  - **Only starred monsters drop shards** (1★ and 2★), with 2★ dropping more often.
+  - **Of the creatures, only starred monsters drop shards** (1★ and 2★), with 2★ dropping more often.
   - Duplicate tablets and stones also break into shards (§2).
+  - **Dungeon and camp chests roll shards too** (0.2.1, owner 2026-12-02): 35% per chest roll ("Shard Chance"), 1–2 shards
+    ("Shard Min" / "Shard Max") of the chest's area tier, Wastes Rune Shards in The Wastes. Rolled with the chest's loot
+    like the tablet (§2), so HearthShare's personal shares include it, and once as the top-up of chests that filled before.
 - **Burst strength = a share of the item's own damage, multiplied up by the rune's aett skill.**
   Better weapons and a stronger school both make bursts hit harder. Shields scale from block power.
 
@@ -771,6 +782,7 @@ build. Their behaviour descriptions still hold; re-find the lines in the 1.0.21 
 - **Tiers:** one per biome, T1 Meadows (Eikthyr) to T8 Deep North (Kall). The roster's tiers are
   kept, so boss drops vary.
 - **Shards:** Rune Shards drop from starred monsters only, and the rune's tier sets the shard tier.
+  **Changed 2026-12-02 (0.2.1):** dungeon and camp chests roll shards too (§3).
 - **Stones and chest tablets:** hold a random rune of the area's tier or lower, fixed when created
   and visible.
 - **Duplicates:** a known tablet breaks into shards; a known stone needs a second Use to break.

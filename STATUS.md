@@ -1,25 +1,29 @@
 # Runic: status and handoff
 
 <!-- CHECKPOINT -->
-- **Updated:** 2026-11-27 08:30.
-- **Current task:** **0.2.0 PACKAGED**: `HexiumDist/Runic-v0.2.0.zip` (zip sha256 6a3f39f319aabf26..., 7 entries incl. plugins/Runic.pdb).
-  NOT uploaded. FROZEN once uploaded (one zip to Hexium AND Thunderstore).
-- **Gate (2026-11-27):**
-  - build 0 errors / 0 warnings;
-  - refcheck OK on the 1.0.31 client + server (22,840 refs, 73 Harmony targets);
-  - server smoke PASS on the packed DLL;
-  - fold: 0 failed of 16 store checks, PDB match with no home path;
-  - design check: 0 broken, 0 missing (12 pass of 56);
-  - leftovers: 1 old TODO (ClassBonuses, balance pass).
-  - The owner chose no game runs for the final build. Runs 1/2 (before the armor upgrade scaling) are in build/checks.
-- **Look approved by the owner 2026-11-27.**
-- **New since the agents:** armor bursts scale ×(1 + 0.25 per upgrade) ("Armor Burst Per Upgrade"); the fold now packs the PDB;
-  the csproj has PathMap with SourceLink off.
-- **Next step:** owner uploads (or asks me to). New Dawn must update the server, the DwarvenDefender whitelist and the profile
-  file BEFORE players (version match).
-- **Blocked on:** the owner's upload / New Dawn timing.
-- **Files in progress:** none.
-- **Open questions for the owner:** upload and New Dawn timing.
+- **Updated:** 2026-12-02.
+- **REFOLDED 2026-12-02 (docs done): `HexiumDist/Runic-v0.2.1.zip`** (5,080,157 bytes, sha256 b46f2016c7ecd018..., DLL md5
+  adb05292..., same DLL as the first tester zip): store rules 0 failed of 16, 35 badges checked, PDB matches, no home path.
+  README NEW IN 0.2.1 (odds from `readme_gen.chest_odds`), CHANGELOG dated. Upload-ready; NOT uploaded.
+- **Current task: 0.2.1 chest loot, BUILT, not released, nothing committed.** Players with HearthShare (Twigology, per-player
+  loot) never saw tablets: 0.2.0 dropped them into the chest AFTER the fill. Now the tablet roll and a NEW chest shard roll
+  (Shard Chance 0.35, Shard Min 1, Max 2; owner 2026-12-02) ride inside `DropTable.GetDropListItems` for every loot chest's
+  table (`Features/World/ChestLoot.cs`); a soft hook on HearthShare's `Roll(Container, Vector3)` lends the chest position
+  (`HearthShareCompat.cs`); the top-up flag is versioned (1 = tablet, 2 = tablet + shards), so old chests get one shard roll.
+- **Checks 2026-12-02:** build 0 errors / 0 warnings (`bin/Runic.dll` 0.2.1, `-p:RunicSkipDist=true`); refcheck OK on the
+  1.0.32 Windows client AND Linux server (23,023 refs, 76 Harmony targets, 0 fatal); README forge exit 0 (new keys checked).
+  A mod that replaces vanilla's fill without rolling the table gets Runic's loot added directly (ChestLoot fill watch).
+  NOT ASSESSED: server smoke + autotest (Linux-only launchers), design check, clean install, old saves, multiplayer.
+- **0.2.0** stays released and frozen (GitHub/Thunderstore/Hexium, 2026-11-27).
+- **Next step:** STANDING BY for the owner's tester (zip + HearthShare 1.0.2 on server and clients). On a clean report and the
+  owner's go: upload this same zip to Hexium AND Thunderstore (+ GitHub release), commit + tag v0.2.1. Then New Dawn: server,
+  DwarvenDefender whitelist (`Wubarrk-Runic-0.2.1`), profile, before players.
+- **Blocked on:** the tester's report.
+- **Files in progress (uncommitted):** Features/World/{ChestLoot,HearthShareCompat,ChestTablets,WorldFeature,ShardDrops}.cs,
+  Core/RunicIds.cs, Runic.csproj (0.2.1 + the 2026-11-29 PathMap fix), DESIGN.md, FEATURES.md, README.src.md, readme_gen.py,
+  tools/fold.py (-X utf8 for Windows), HexiumDist/{CHANGELOG.md,README.md,manifest.json}.
+- **Open questions for the owner:** HearthShare is not in either local New Dawn Gale profile (2026-12-01 admin log): which
+  server runs it?
 <!-- /CHECKPOINT -->
 
 **Paused 2026-11-17 (end of day), to be tested by the user at a later date.** The libs-Tools mirror is complete and builds

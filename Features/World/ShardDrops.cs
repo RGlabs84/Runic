@@ -7,7 +7,8 @@ using Wub_Runic.Core;
 namespace Wub_Runic.Features.World
 {
     /// <summary>
-    /// DESIGN.md §2/§10: Rune Shards drop from starred monsters only (not bosses, not tames, not players). Level 2 =
+    /// DESIGN.md §2/§10: of the creatures, Rune Shards drop from starred monsters only (not bosses, not tames, not players);
+    /// since 0.2.1 dungeon and camp chests roll shards too (ChestLoot). Level 2 =
     /// 1 star, level 3+ = 2 stars. Shard tier = the biome tier where it died (Ocean = nearest land, WorldTiers.TierAt); in The
     /// Wastes (only when it is installed) it is the Wastes shard.
     ///

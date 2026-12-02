@@ -3,7 +3,7 @@
 # ᚨ Runic
 
 ![ᚨ RUNIC · THE ELDER FUTHARK, AWAKE](https://img.shields.io/badge/RUNIC-THE_ELDER_FUTHARK%2C_AWAKE-2c5a63?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgMUw4IDVNMyA1TDggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGFhNGE5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.2.0](https://img.shields.io/badge/VERSION-0.2.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.2.1](https://img.shields.io/badge/VERSION-0.2.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![STATUS · ALPHA](https://img.shields.io/badge/STATUS-ALPHA-b8860b?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · SERVER-AUTHORITATIVE](https://img.shields.io/badge/CLIENT_%2B_SERVER-SERVER--AUTHORITATIVE-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
@@ -21,20 +21,17 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 
 ---
 
-![ᛞ NEW IN 0.2.0 · TWELVE BIND-RUNES](https://img.shields.io/badge/NEW_IN_0.2.0-TWELVE_BIND--RUNES-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.2.1 · CHESTS SHARE THEIR RUNES](https://img.shields.io/badge/NEW_IN_0.2.1-CHESTS_SHARE_THEIR_RUNES-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Twelve new spells, runes for your armor, and a spellbook that gets out of your way.**
+**Rune tablets in every player's own loot, and Rune Shards in dungeon chests.**
 
 | You | It |
 |---|---|
-| **find a bind-rune**, two runes cut on one stave | twelve new spells: poison thorns, chain lightning, frost lances and storm surges, plus wards, oaths and heals for the shield-wall |
-| **play with The Wastes** | three more, found only there: Oasis Bloom, Sirocco and Sunforge Brand. Ragnaros carries all three |
-| **carve a rune of protection into your helmet, chest or legs** | take hits, and it bursts to guard you and your band |
-| **pick a glow colour in the spellbook** | all your carved gear shines in that one colour, on every player's screen |
-| **press Alt+B anywhere** | the book opens on its own, with your mouse free: hover a rune and press 1–4, drag it to a slot, or right-click it to cast |
-| **carve at the Runic station with a chest-crafting mod** | shards and materials in nearby chests count |
+| **play with HearthShare** or another mod that gives each player their own chest loot | your own share of a chest can hold a rune tablet: Runic's tablet roll is now part of the chest's own loot |
+| **open a dungeon or camp chest** | it can hold Rune Shards of its land, Wastes Rune Shards in The Wastes. Each chest: **25%** a rune tablet · **35%** 1–2 Rune Shards |
+| **play on a world that ran 0.2.0** | every chest that already filled rolls for shards once, the next time it loads |
 
-🔹 **Fixed:** rune stones and chests in The Wastes no longer hand out Meadows runes · 🔹 **Built for Valheim 1.0.31**
+🔹 The bind-runes, armor runes and glow colour of 0.2.0 are all below, and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
 
 ---
 
@@ -44,11 +41,11 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 |---|---|---|
 | 🧪 | you install this **alpha** | it has passed automated single-player and dedicated-server tests. Back up your world first. |
 | 🤝 | you play on a **server** | install Runic on the server **and** every player. Players without it, or with a different version, are turned away — a vanilla player opening a chest could otherwise wipe modded items for everyone. |
-| 🌍 | you add it to an **old world** | rune stones appear only in dungeons and camps generated after install; every existing chest gets one tablet roll instead, so old worlds still teach runes. |
+| 🌍 | you add it to an **old world** | rune stones appear only in dungeons and camps generated after install; every existing chest gets one tablet roll and one shard roll instead, so old worlds still teach runes. |
 | ✂️ | you **carve a rune** into an item | it is permanent. One rune per item, and it can never be changed. |
 | ⌨️ | **Alt+1 to Alt+4** or **Alt+B** clash with another mod | rebind them in the settings. |
 | 🏜️ | you play with **The Wastes** | three Wastes spells join the book. Without The Wastes they never appear, and nothing else changes. |
-| 🔁 | you **update from 0.1.x** | learned runes, skills, loadouts and carvings all carry over. The server and every player must update together. |
+| 🔁 | you **update from 0.1.x or 0.2.0** | learned runes, skills, loadouts and carvings all carry over. The server and every player must update together. |
 
 ---
 
@@ -184,7 +181,7 @@ Each aett is its own skill, from 0 to 100. A rune unlocks at a skill level set b
 | Where | What you find |
 |---|---|
 | 🪨 **Rune stones** in dungeons and camps | read one to learn its rune. The first reader takes it; the hover tells you which rune it holds |
-| 📦 **Chests** in dungeons and camps | rune tablets, used from your inventory |
+| 📦 **Chests** in dungeons and camps | rune tablets, used from your inventory, and Rune Shards of their land |
 | 💀 **Every boss** | a tablet for every rune of its tier |
 | ⭐ **Starred monsters** | Rune Shards of their biome, for carving |
 | 🏜️ **The Wastes** (with The Wastes mod) | its stones, chests and Ragnaros teach the three Wastes spells; its starred monsters drop Wastes Rune Shards |
@@ -310,7 +307,7 @@ Open your inventory and drag the bar where you want it: the place is saved (`Spe
 <details>
 <summary>🛠️ <b>Make runes rarer or more common</b></summary>
 
-`Tablet Chance` sets how often a chest holds a tablet; `Stones Per Dungeon` and `Stones Per Camp` set how many stones a new location gets; `Own Tier Weight` sets how strongly stones and chests favour the land's own runes (1 makes every eligible rune equally likely).
+`Tablet Chance` sets how often a chest holds a tablet, and `Shard Chance` how often it holds Rune Shards (`Shard Min` to `Shard Max`); `Stones Per Dungeon` and `Stones Per Camp` set how many stones a new location gets; `Own Tier Weight` sets how strongly stones and chests favour the land's own runes (1 makes every eligible rune equally likely).
 
 </details>
 
@@ -341,6 +338,7 @@ Turn `Rune Particles` off, or lower `Glow Intensity`. These are yours alone and 
 | **VikingOS** | built for it: move the spell bar in its layout editor or by dragging it; whichever moved it last keeps it, and the two never fight |
 | **QoLoLoL** | tested together: the Inscribe panel finds free space around its equipment panel and carved windows, and the spell bar draws above them while you move it. Its CraftyBoxes lets carving use nearby chests |
 | **Chest-crafting mods** (QoLoLoL CraftyBoxes, AzuCraftyBoxes) | carving at the Runic station uses vanilla's own crafting checks, so these mods count your nearby chests |
+| **HearthShare** and other per-player loot mods | Runic's tablets and shards roll inside the chest's own loot, so every player's personal share can hold them |
 | **The Wastes** | built for it: three Wastes spells, Wastes Rune Shards and Ragnaros's tablets; Oasis Bloom eases its heat, Sirocco rides its sandstorms, Sunforge Brand burns hotter by its day. Optional: Runic runs the same without it |
 | **TortalPortal** | Homecoming (Othala) obeys its teleport rules |
 | **Shadows of Midgard** | built for it: Odin's Word still makes monsters flee |

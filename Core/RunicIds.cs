@@ -81,7 +81,9 @@ namespace Wub_Runic.Core
         /// <summary>Rune stone ZDO string: the rune id it holds (fixed at creation, visible on hover).</summary>
         public const string ZdoStoneRune = "wubrunic_stone_rune";
 
-        /// <summary>Chest ZDO int: 1 once the one-time tablet top-up has run (DESIGN.md §2).</summary>
+        /// <summary>Chest ZDO int: which of Runic's chest rolls the chest has had (DESIGN.md §2, §3). 0 = none, 1 = the tablet roll
+        /// (0.1.x/0.2.0), 2 = tablet + Rune Shards (0.2.1, World's ChestLoot.RollVersion). The one-time top-up rolls only what is
+        /// missing. Owned by World.</summary>
         public const string ZdoChestToppedUp = "wubrunic_chest_topup";
 
         /// <summary>Rune stone ZDO int: 1 while a camp stone still needs seating on the ground by its first

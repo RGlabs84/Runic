@@ -46,7 +46,9 @@ def forge_readme(dist: pathlib.Path) -> bool:
     if not src.exists() or not FORGE.exists():
         print(f"fold: cannot forge the README ({'no README.src.md' if not src.exists() else 'no ' + str(FORGE)})")
         return False
-    cmd = [sys.executable, "-I", str(FORGE), str(src), str(dist / "README.md"),
+    # -X utf8: on Windows a child's stdout is the ANSI code page, and the forge's summary line (rune glyphs) crashes it
+    # (2026-12-02). -I ignores PYTHONUTF8/PYTHONIOENCODING, so the flag has to be on the command line. No effect on Linux.
+    cmd = [sys.executable, "-I", "-X", "utf8", str(FORGE), str(src), str(dist / "README.md"),
            "--manifest", str(dist / "manifest.json"), "--code-root", str(ROOT)]
     if os.environ.get("RUNIC_CHECK_BADGES") == "1":
         cmd.append("--check-badges")
@@ -89,7 +91,8 @@ def pdb_ok(staged_dll: pathlib.Path) -> bool:
     if not pdb.exists() or not PDB_MATCH.exists():
         print(f"fold: no {'PDB' if not pdb.exists() else str(PDB_MATCH)}")
         return False
-    r = subprocess.run([sys.executable, "-I", str(PDB_MATCH), str(staged_dll), str(pdb)], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(PDB_MATCH), str(staged_dll), str(pdb)], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
     print("fold: pdb_match:", (r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr).strip() else r.returncode)
     home = os.path.expanduser("~").encode()
     leak = home in staged_dll.read_bytes() or home in pdb.read_bytes()

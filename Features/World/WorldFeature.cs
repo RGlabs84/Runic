@@ -6,7 +6,8 @@ namespace Wub_Runic.Features.World
 {
     /// <summary>
     /// The World feature (DESIGN.md §2 "Learning", §3 shards, §7): rune stones in newly generated dungeons and
-    /// camps, server-authoritative reading, chest tablets plus the one-time top-up of existing chests, boss
+    /// camps, server-authoritative reading, chest loot (a tablet roll and, since 0.2.1, a Rune Shard roll, both inside the chest's
+    /// own loot-table roll so per-player loot mods such as HearthShare see them) plus the one-time top-up of existing chests, boss
     /// tablet drops (including Ragnaros', The Wastes' boss), and starred-monster shard drops (Wastes shards in The Wastes). Tablets and shards are the Items feature's prefabs,
     /// looked up by name at runtime (RunicIds.Tablet / RunicIds.Shard).
     /// </summary>
@@ -19,6 +20,7 @@ namespace Wub_Runic.Features.World
             typeof(StoneReading),
             typeof(StonePlacement),
             typeof(ChestTablets),
+            typeof(ChestLoot),
             typeof(ShardDrops),
             typeof(BossDrops),
         };
@@ -28,6 +30,13 @@ namespace Wub_Runic.Features.World
             WorldConfig.Bind();
             WorldWords.Add();
             RunicRegistry.AddSceneStage("World: rune stone prefab", RuneStonePrefab.Register);
+            // Chest loot (0.2.1): every loot chest prefab's table, so a roll of the PREFAB's table (HearthShare, on the server)
+            // is recognised, and HearthShare's Roll lends its chest position. Both re-entrant.
+            RunicRegistry.AddSceneStage("World: chest loot tables", () =>
+            {
+                ChestLoot.RegisterPrefabs();
+                HearthShareCompat.TryHook();
+            });
             StoneReading.Register();   // RunicRpc names, attached by Core to every connection
             // Boss tablets are spawned by BossDrops' Character.OnDeath prefix (BWH pattern); no prefab edit, no stage.
         }
@@ -45,6 +54,9 @@ namespace Wub_Runic.Features.World
         internal static ConfigEntry<int> DuplicateShards;
         internal static ConfigEntry<float> ChestTabletChance;
         internal static ConfigEntry<int> ChestTabletRolls;
+        internal static ConfigEntry<float> ChestShardChance;
+        internal static ConfigEntry<int> ChestShardMin;
+        internal static ConfigEntry<int> ChestShardMax;
         internal static ConfigEntry<int> ChestOwnTierWeight;
         internal static ConfigEntry<int> WastesSpellWeight;
         internal static ConfigEntry<bool> BossOnePerPlayer;
@@ -66,11 +78,20 @@ namespace Wub_Runic.Features.World
                     new AcceptableValueRange<int>(0, 20)));
 
             ChestTabletChance = RunicConfig.Synced(RunicConfig.File, ChestsSection, "Tablet Chance", 0.25f,
-                new ConfigDescription("Chance of each tablet roll (see Tablet Rolls) that a dungeon/camp chest gets a rune tablet of the area's tier or lower: when it fills, and once as the one-time top-up for chests that existed before the mod.",
+                new ConfigDescription("Chance of each tablet roll (see Tablet Rolls) that a dungeon/camp chest gets a rune tablet of the area's tier or lower. Rolled with the chest's own loot: when it fills, in every personal share of a per-player loot mod such as HearthShare, and once as the one-time top-up for chests that existed before the mod.",
                     new AcceptableValueRange<float>(0f, 1f)));
             ChestTabletRolls = RunicConfig.Synced(RunicConfig.File, ChestsSection, "Tablet Rolls", 1,
-                new ConfigDescription("How many times a chest rolls Tablet Chance (on fill, and once for the top-up). Each success adds a DIFFERENT rune; a full chest takes nothing more.",
+                new ConfigDescription("How many times a chest rolls Tablet Chance (with its loot, and once for the top-up). Each success adds a DIFFERENT rune; a full chest takes nothing more.",
                     new AcceptableValueRange<int>(1, 5)));
+            ChestShardChance = RunicConfig.Synced(RunicConfig.File, ChestsSection, "Shard Chance", 0.35f,
+                new ConfigDescription("Chance that a dungeon/camp chest also holds Rune Shards of the area's tier (Wastes Rune Shards in The Wastes), rolled with the chest's own loot like Tablet Chance: when it fills, in every personal share of a per-player loot mod such as HearthShare, and once as the top-up for chests that filled before Runic 0.2.1.",
+                    new AcceptableValueRange<float>(0f, 1f)));
+            ChestShardMin = RunicConfig.Synced(RunicConfig.File, ChestsSection, "Shard Min", 1,
+                new ConfigDescription("Fewest Rune Shards a chest holds when its Shard Chance succeeds.",
+                    new AcceptableValueRange<int>(1, 20)));
+            ChestShardMax = RunicConfig.Synced(RunicConfig.File, ChestsSection, "Shard Max", 2,
+                new ConfigDescription("Most Rune Shards a chest holds when its Shard Chance succeeds (below Shard Min counts as Shard Min).",
+                    new AcceptableValueRange<int>(1, 20)));
             ChestOwnTierWeight = RunicConfig.Synced(RunicConfig.File, ChestsSection, "Own Tier Weight", 3,
                 new ConfigDescription("How many times more likely a chest tablet or a NEW rune stone is to be a rune of the area's OWN tier than of any lower tier. 1 = every rune of the area's tier or lower equally likely.",
                     new AcceptableValueRange<int>(1, 10)));

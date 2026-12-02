@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.1 (2026-12-02)
+
+Chests share their runes with per-player loot mods, and now hold Rune Shards too. Built for Valheim 1.0.32.
+**The server and every player must update together.**
+
+- **Rune tablets show up with HearthShare** (and any other mod that rolls a chest's loot for each player). Runic's tablet
+  roll is now part of the chest's own loot roll instead of an extra item dropped in after it. Chests a player already
+  opened through HearthShare keep the share they rolled.
+- **Dungeon and camp chests can hold Rune Shards:** 35% per chest, 1 to 2 shards of the land's tier (Wastes Rune Shards
+  in The Wastes). Settings "Shard Chance", "Shard Min" and "Shard Max" under World - Chests.
+- **Chests that filled before this update** get one shard roll the next time they load (a chest that never had Runic's
+  tablet roll gets both). Each chest rolls only once.
+
 ## 0.2.0 (2026-11-27)
 
 Twelve new spells, runes for armor, and a spellbook that gets out of your way. Built for Valheim 1.0.31.
