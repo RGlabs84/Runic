@@ -17,6 +17,10 @@
 # -Only: phase letters to run after A (boot) and W (world), e.g. BELM. Phases E and L need B (it grants the runes).
 # -WaitForIdleSeconds: queue behind other heavy jobs. Wait up to this long until no Valheim client or server and no
 #        dotnet build/test has been running for a full minute, then start. Without it a running client is refused at once.
+# -ExtraPlugins: other mods to load with Runic (a compat run, or one run that exercises two mods): plugin folders or
+#        single DLLs, separated by ';'. Copied into the profile, never linked.
+# -ExtraConfig: a folder whose contents are copied into BepInEx\config (the other mods' settings).
+#        Whatever those mods write under the profile's BepInEx folder is copied to <out>\profile-BepInEx after the run.
 # -Dry:  print the plan and check the prerequisites; start nothing.
 # Exit: 0 PASS, 1 FAIL, 4 NOT ASSESSED, 2 a prerequisite is missing, 3 refused (a client is running, Steam is not).
 param(
@@ -24,6 +28,8 @@ param(
     [string]$Only = $env:RUNIC_AUTOTEST_ONLY,
     [int]$TimeoutSeconds = 1800,
     [int]$WaitForIdleSeconds = 0,
+    [string]$ExtraPlugins = $env:RUNIC_AUTOTEST_EXTRA,
+    [string]$ExtraConfig = $env:RUNIC_AUTOTEST_CONFIG,
     [switch]$Dry
 )
 $ErrorActionPreference = "Stop"
@@ -67,6 +73,12 @@ $missing = @()
 foreach ($f in @($RunicDll, $DriverDll, $PackZip, $GameExe, (Join-Path $Game "winhttp.dll"))) {
     if (-not (Test-Path $f)) { $missing += $f }
 }
+$extras = @()
+if ($ExtraPlugins) { $extras = @($ExtraPlugins -split ';' | Where-Object { $_ } | ForEach-Object { $_.Trim() }) }
+foreach ($x in $extras) {
+    if (Test-Path $x) { Write-Output "  extra plugin: $x ($(if (Test-Path $x -PathType Leaf) { Get-Md5Short $x } else { 'folder' }))" } else { $missing += $x }
+}
+if ($ExtraConfig) { if (Test-Path $ExtraConfig -PathType Container) { Write-Output "  extra config: $ExtraConfig" } else { $missing += $ExtraConfig } }
 
 if ($Dry) {
     foreach ($f in @($RunicDll, $DriverDll, $PackZip, $GameExe, (Join-Path $Game "winhttp.dll"))) {
@@ -132,6 +144,18 @@ Copy-Item -Recurse -Path $packCore -Destination (Join-Path $ProfileDir "BepInEx"
 Copy-Item -Path (Join-Path $Pack "BepInExPack_Valheim\BepInEx\config\BepInEx.cfg") -Destination (Join-Path $ProfileDir "BepInEx\config")
 Copy-Item -Path $RunicDll -Destination (Join-Path $ProfileDir "BepInEx\plugins\Wubarrk-Runic")
 Copy-Item -Path $DriverDll -Destination (Join-Path $ProfileDir "BepInEx\plugins\RunicAutoTest")
+foreach ($x in $extras) {
+    if (Test-Path $x -PathType Leaf) {
+        $dest = Join-Path $ProfileDir ("BepInEx\plugins\" + [System.IO.Path]::GetFileNameWithoutExtension($x))
+        New-Item -ItemType Directory -Force -Path $dest | Out-Null
+        Copy-Item -Path $x -Destination $dest
+    } else { Copy-Item -Recurse -Path $x -Destination (Join-Path $ProfileDir "BepInEx\plugins") }
+    "extra plugin: $x" | Out-File -Append -Encoding utf8 -FilePath (Join-Path $Out "extra.txt")
+}
+if ($ExtraConfig) {
+    Copy-Item -Recurse -Force -Path (Join-Path $ExtraConfig "*") -Destination (Join-Path $ProfileDir "BepInEx\config")
+    "extra config: $ExtraConfig" | Out-File -Append -Encoding utf8 -FilePath (Join-Path $Out "extra.txt")
+}
 $Preloader = Join-Path $ProfileDir "BepInEx\core\BepInEx.Preloader.dll"
 "Runic.dll $(Get-Md5Short (Join-Path $ProfileDir 'BepInEx\plugins\Wubarrk-Runic\Runic.dll'))`r`nRunicAutoTest.dll $(Get-Md5Short (Join-Path $ProfileDir 'BepInEx\plugins\RunicAutoTest\RunicAutoTest.dll'))" |
     Out-File -Encoding utf8 -FilePath (Join-Path $Out "dlls.md5")
@@ -197,6 +221,14 @@ foreach ($pair in @(
         @((Join-Path $Saves "Player.log"), "Player.log"),
         @((Join-Path $Saves "worlds_local\RunicAutoTest.runic.json"), "RunicAutoTest.runic.json"))) {
     if (Test-Path $pair[0]) { Copy-Item -Force -Path $pair[0] -Destination (Join-Path $Out $pair[1]) }
+}
+
+# What the loaded mods wrote under the profile (their own logs and the final config files), for whoever owns those mods.
+if ($extras.Count -gt 0 -or $ExtraConfig) {
+    $keep = Join-Path $Out "profile-BepInEx"
+    New-Item -ItemType Directory -Force -Path $keep | Out-Null
+    Get-ChildItem -Path (Join-Path $ProfileDir "BepInEx") | Where-Object { $_.Name -notin @("core", "plugins", "patchers", "cache", "LogOutput.log") } |
+        ForEach-Object { Copy-Item -Recurse -Force -Path $_.FullName -Destination $keep }
 }
 
 $resultsFile = Join-Path $Out "results.txt"
