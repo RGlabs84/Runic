@@ -1,4 +1,4 @@
-# run-autotest.ps1 [-OutDir <dir>] [-Only <phase letters>] [-TimeoutSeconds <s>] [-Dry]
+# run-autotest.ps1 [-OutDir <dir>] [-Only <phase letters>] [-TimeoutSeconds <s>] [-WaitForIdleSeconds <s>] [-Dry]
 #
 # The Windows twin of run-autotest.sh (2026-12-06): Runic's unattended in-game test on the Windows Steam client.
 # The game is started with a BepInEx profile of its own (Runic.dll + RunicAutoTest.dll only). The game folder is not
@@ -15,12 +15,15 @@
 #   - One heavy job at a time on this machine (no heavy.sh here): run it only when no build, server or other client runs.
 #
 # -Only: phase letters to run after A (boot) and W (world), e.g. BELM. Phases E and L need B (it grants the runes).
+# -WaitForIdleSeconds: queue behind other heavy jobs. Wait up to this long until no Valheim client or server and no
+#        dotnet build/test has been running for a full minute, then start. Without it a running client is refused at once.
 # -Dry:  print the plan and check the prerequisites; start nothing.
 # Exit: 0 PASS, 1 FAIL, 4 NOT ASSESSED, 2 a prerequisite is missing, 3 refused (a client is running, Steam is not).
 param(
     [string]$OutDir = "",
     [string]$Only = $env:RUNIC_AUTOTEST_ONLY,
     [int]$TimeoutSeconds = 1800,
+    [int]$WaitForIdleSeconds = 0,
     [switch]$Dry
 )
 $ErrorActionPreference = "Stop"
@@ -79,6 +82,32 @@ if ($Dry) {
     if ($have.Count -gt 0) { Write-Output "  test saves already there: $($have -join ', ')" } else { Write-Output "  no test saves yet: the run creates them (a new world generates on its first load)" }
     Write-Output "(-Dry: nothing started)"
     exit 0
+}
+
+# ---- the queue: one heavy job at a time on this machine
+function Get-HeavyJobs {
+    $jobs = @(Get-Process -Name "valheim", "valheim_server" -ErrorAction SilentlyContinue | ForEach-Object { "$($_.ProcessName) (pid $($_.Id))" })
+    $builds = @(Get-CimInstance Win32_Process -Filter "Name='dotnet.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -match '\s(build|test|msbuild|publish)(\s|$)' } | ForEach-Object { "dotnet build/test (pid $($_.ProcessId))" })
+    return @($jobs + $builds)
+}
+if ($WaitForIdleSeconds -gt 0) {
+    $queue = [System.Diagnostics.Stopwatch]::StartNew()
+    $quiet = 0
+    $last = ""
+    while ($quiet -lt 60 -and $queue.Elapsed.TotalSeconds -lt $WaitForIdleSeconds) {
+        $busy = Get-HeavyJobs
+        if ($busy.Count -eq 0) { $quiet += 10 } else {
+            $quiet = 0
+            $now = $busy -join ", "
+            if ($now -ne $last) { Write-Output "queued behind: $now (waited $([int]$queue.Elapsed.TotalSeconds) s)"; $last = $now }
+        }
+        Start-Sleep -Seconds 10
+    }
+    if ($quiet -ge 60) { Write-Output "the machine has been free for a minute after $([int]$queue.Elapsed.TotalSeconds) s: starting" }
+    else { Write-Output "still busy after $WaitForIdleSeconds s: giving up the queue" }
+    $clients = @(Get-Process -Name "valheim" -ErrorAction SilentlyContinue)
+    $steam = @(Get-Process -Name "steam" -ErrorAction SilentlyContinue)
 }
 
 if ($clients.Count -gt 0) { Write-Output "a Valheim client is already running (pid $($clients[0].Id)): not starting another"; exit 3 }
