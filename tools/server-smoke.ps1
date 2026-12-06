@@ -1,0 +1,97 @@
+# server-smoke.ps1 [-WaitSeconds <s>]
+#
+# The Windows twin of server-smoke.sh (2026-12-06): boot a headless dedicated server with Runic alone, wait for the world
+# to come up, stop it, and judge the BepInEx log. Run it through the heavy-job gate:
+#   powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\rglmo\valheim-testbed\heavy.ps1 6G runic-server tools\server-smoke.ps1
+#
+# The server is the testbed's isolated copy (valheim-testbed\autotest-letitgrow\server-game, which holds the doorstop
+# proxy winhttp.dll), never the Steam install; BepInEx's root is this run's own profile through doorstop's command line
+# (the pattern of autotest-wonderland-spawns\run.ps1). The world and saves live in the run's own folder (-savedir).
+# Different from Linux: Windows has no SIGTERM for a windowless process, so the server is killed and the throwaway
+# world's shutdown save is not seen.
+# Exit: 0 PASS, 1 FAIL, 4 NOT ASSESSED, 2 a prerequisite is missing.
+param([int]$WaitSeconds = 240)
+$ErrorActionPreference = "Stop"
+
+$Mod = (Resolve-Path (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "..")).Path
+$Testbed = Join-Path $env:USERPROFILE "valheim-testbed"
+$Game = if ($env:RUNIC_SERVER_DIR) { $env:RUNIC_SERVER_DIR } else { Join-Path $Testbed "autotest-letitgrow\server-game" }
+$LibsTools = if ($env:LIBS_TOOLS) { $env:LIBS_TOOLS } else { Join-Path (Split-Path -Parent $Mod) "libs-Tools" }
+$PackZip = Join-Path $LibsTools "denikson-BepInExPack_Valheim-5.4.2360.zip"
+$Pack = Join-Path $Testbed "autotest-runic\pack"
+$RunicDll = Join-Path $Mod "bin\Runic.dll"
+$Out = Join-Path $Testbed ("smoke-runic\results-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+$Prof = Join-Path $Out "profile"
+
+foreach ($f in @($RunicDll, $PackZip, (Join-Path $Game "valheim_server.exe"), (Join-Path $Game "winhttp.dll"))) {
+    if (-not (Test-Path $f)) { Write-Output "smoke: missing $f"; exit 2 }
+}
+$packCore = Join-Path $Pack "BepInExPack_Valheim\BepInEx\core"
+if (-not (Test-Path (Join-Path $packCore "BepInEx.Preloader.dll"))) {
+    New-Item -ItemType Directory -Force -Path $Pack | Out-Null
+    Expand-Archive -Path $PackZip -DestinationPath $Pack -Force
+}
+foreach ($d in @("BepInEx\plugins\Wubarrk-Runic", "BepInEx\config", "BepInEx\patchers", "saves")) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $(if ($d -eq "saves") { $Out } else { $Prof }) $d) | Out-Null
+}
+Copy-Item -Recurse -Path $packCore -Destination (Join-Path $Prof "BepInEx")
+Copy-Item -Path (Join-Path $Pack "BepInExPack_Valheim\BepInEx\config\BepInEx.cfg") -Destination (Join-Path $Prof "BepInEx\config")
+Copy-Item -Path $RunicDll -Destination (Join-Path $Prof "BepInEx\plugins\Wubarrk-Runic")
+
+$used = @(Get-NetUDPEndpoint -ErrorAction SilentlyContinue | ForEach-Object LocalPort)
+$Port = @(2530, 2532, 2534, 2536) | Where-Object { $used -notcontains $_ -and $used -notcontains ($_ + 1) } | Select-Object -First 1
+if (-not $Port) { Write-Output "smoke: ports 2530-2537 are all in use"; exit 2 }
+
+$md5 = (Get-FileHash -Algorithm MD5 -Path $RunicDll).Hash.Substring(0, 8).ToLower()
+$srv = (Get-FileHash -Algorithm MD5 -Path (Join-Path $Game "valheim_server_Data\Managed\assembly_valheim.dll")).Hash.Substring(0, 8).ToLower()
+Write-Output "smoke: Runic $md5; server copy $Game (assembly_valheim $srv); port $Port; out $Out"
+
+$console = Join-Path $Out "console.log"
+$bepLog = Join-Path $Prof "BepInEx\LogOutput.log"
+$env:SteamAppId = "892970"
+$p = Start-Process -FilePath (Join-Path $Game "valheim_server.exe") -WorkingDirectory $Game -PassThru -WindowStyle Hidden -ArgumentList @(
+    "--doorstop-enabled", "true", "--doorstop-target-assembly", "`"$(Join-Path $Prof 'BepInEx\core\BepInEx.Preloader.dll')`"",
+    "-nographics", "-batchmode", "-name", "RunicSmoke", "-port", "$Port", "-world", "RunicDedi", "-password", "runic123",
+    "-public", "0", "-savedir", "`"$(Join-Path $Out 'saves')`"", "-saveinterval", "1800", "-logFile", "`"$console`"")
+Write-Output "smoke: server pid $($p.Id), waiting up to $WaitSeconds s"
+
+$ready = $false
+$watch = [System.Diagnostics.Stopwatch]::StartNew()
+while (-not $p.HasExited -and $watch.Elapsed.TotalSeconds -lt $WaitSeconds) {
+    Start-Sleep -Seconds 5
+    if ((Test-Path $console) -and (Select-String -Path $console -Pattern "Game server connected|Done generating locations|Opened Steam server" -Quiet)) {
+        $ready = $true
+        Write-Output "smoke: server up after $([int]$watch.Elapsed.TotalSeconds) s; letting it run 30 s"
+        Start-Sleep -Seconds 30
+        break
+    }
+}
+if ($p.HasExited) { Write-Output "smoke: the server exited by itself (exit code $($p.ExitCode))" }
+else { Stop-Process -Id $p.Id -Force -Confirm:$false; Start-Sleep -Seconds 3; Write-Output "smoke: server stopped (killed: throwaway world, no shutdown save)" }
+if (Test-Path $bepLog) { Copy-Item -Force -Path $bepLog -Destination (Join-Path $Out "LogOutput.log") }
+
+$runicLines = @(); $errLines = @()
+if (Test-Path $bepLog) {
+    $runicLines = @(Select-String -Path $bepLog -Pattern "Runic|runic")
+    $errLines = @(Select-String -Path $bepLog -Pattern "\[Error|\[Fatal|Exception|Feature Lost|NullReference")
+}
+Write-Output "==== ready=$ready"
+Write-Output "==== Runic lines (BepInEx log), first 40 of $($runicLines.Count)"
+$runicLines | Select-Object -First 40 | ForEach-Object { $_.Line }
+Write-Output "==== errors / exceptions (BepInEx log)"
+$errLines | Select-Object -First 40 | ForEach-Object { "$($_.LineNumber): $($_.Line)" }
+Write-Output "==== server console: key lines"
+if (Test-Path $console) { Select-String -Path $console -Pattern "Game server connected|Done generating|Opened Steam|Exception|Crash" | Select-Object -First 20 | ForEach-Object { $_.Line } }
+
+# ---- the verdict: PASS, FAIL or NOT ASSESSED, never a silent pass
+$why = ""
+if (-not (Test-Path $bepLog)) { $why = "no BepInEx log: BepInEx never started" }
+elseif (-not $ready) { $why = "the world never came up within $WaitSeconds s" }
+elseif ($runicLines.Count -eq 0) { $why = "no Runic line in the log: the plugin never loaded" }
+$newer = @(Get-ChildItem -Path (Join-Path $Mod "Core"), (Join-Path $Mod "Features") -Recurse -Filter *.cs |
+    Where-Object { $_.LastWriteTimeUtc -gt (Get-Item $RunicDll).LastWriteTimeUtc })
+if ($errLines.Count -gt 0) { $verdict = "FAIL" } elseif ($why) { $verdict = "NOT ASSESSED" } else { $verdict = "PASS" }
+Write-Output "==== VERDICT: $verdict  ($($runicLines.Count) Runic lines, $($errLines.Count) error lines in the BepInEx log; ready=$ready)"
+if ($why) { Write-Output "     not assessed because: $why" }
+if ($newer.Count -gt 0) { Write-Output "     WARNING: source is newer than bin\Runic.dll (e.g. $($newer[0].Name)): this run did not test the current code" }
+switch ($verdict) { "PASS" { exit 0 } "FAIL" { exit 1 } default { exit 4 } }

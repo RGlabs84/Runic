@@ -3,7 +3,7 @@
 # ᚨ Runic
 
 ![ᚨ RUNIC · THE ELDER FUTHARK, AWAKE](https://img.shields.io/badge/RUNIC-THE_ELDER_FUTHARK%2C_AWAKE-2c5a63?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgMUw4IDVNMyA1TDggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGFhNGE5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.2.1](https://img.shields.io/badge/VERSION-0.2.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.2.2](https://img.shields.io/badge/VERSION-0.2.2-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![STATUS · ALPHA](https://img.shields.io/badge/STATUS-ALPHA-b8860b?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · SERVER-AUTHORITATIVE](https://img.shields.io/badge/CLIENT_%2B_SERVER-SERVER--AUTHORITATIVE-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
@@ -21,17 +21,18 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 
 ---
 
-![ᛞ NEW IN 0.2.1 · CHESTS SHARE THEIR RUNES](https://img.shields.io/badge/NEW_IN_0.2.1-CHESTS_SHARE_THEIR_RUNES-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.2.2 · THE WORLD'S CHESTS, AND GEAR THAT KEEPS ITS LOOK](https://img.shields.io/badge/NEW_IN_0.2.2-THE_WORLD%27S_CHESTS%2C_AND_GEAR_THAT_KEEPS_ITS_LOOK-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Rune tablets in every player's own loot, and Rune Shards in dungeon chests.**
+**Runic loot only from chests the world made, and carved gear that looks like itself.**
 
 | You | It |
 |---|---|
-| **play with HearthShare** or another mod that gives each player their own chest loot | your own share of a chest can hold a rune tablet: Runic's tablet roll is now part of the chest's own loot |
-| **open a dungeon or camp chest** | it can hold Rune Shards of its land, Wastes Rune Shards in The Wastes. Each chest: **25%** a rune tablet · **35%** 1–2 Rune Shards |
-| **play on a world that ran 0.2.0** | every chest that already filled rolls for shards once, the next time it loads |
+| **build a crypt or camp chest** with a mod that puts them in the build menu | it holds no rune tablets and no Rune Shards. Only chests the world generated roll them. Each of those: **25%** a rune tablet · **35%** 1–2 Rune Shards |
+| **carve a rune** into a weapon, shield, bow or armor piece | the item keeps its own look. Its rune shows as runes moving on the weapon, the colour of its swing and a spray of runes when it bursts, all in your colour |
+| **liked the old glow** on the item itself | turn `Item Glow` on. It is yours alone |
+| **play on a server** | everyone updates together: this version turns away older ones |
 
-🔹 The bind-runes, armor runes and glow colour of 0.2.0 are all below, and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
+🔹 The chest shards and HearthShare support of 0.2.1, and the bind-runes, armor runes and colour pick of 0.2.0, are all below and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
 
 ---
 
@@ -133,7 +134,7 @@ Each aett is its own skill, from 0 to 100. A rune unlocks at a skill level set b
 | **click a ready rune** | it goes into your first empty slot |
 | **right-click a ready rune** | the book closes and the spell flies at your crosshair |
 | **right-click a slot** | it is emptied |
-| **pick a colour in the book's colour row** | every carved item you wear glows in it, for everyone |
+| **pick a colour in the book's colour row** | the runes of every carved item you wear show in it, for everyone |
 | **press Alt+1 … Alt+4** | cast; the bar under your health shows each spell's cooldown |
 | **land hits with a carved weapon** | pips on the bar fill toward its burst |
 
@@ -159,7 +160,7 @@ Each aett is its own skill, from 0 to 100. A rune unlocks at a skill level set b
 | **fill the charge** | the rune bursts: a smaller echo of its spell |
 | **carve your helmet, chest or legs** | only runes of protection and healing fit armor, fourteen in all |
 | **take hits in carved armor** | its charge fills; when full, each different rune on your armor bursts once to guard you and your band, stronger with every upgrade of the piece |
-| **look at your gear** | it glows in the one colour you picked in the spellbook, brighter as the charge fills |
+| **look at your gear** | it keeps its own look; its runes move in the one colour you picked in the spellbook, busier as the charge fills |
 
 <details>
 <summary>📖 <b>Read the saga</b> — what a carving keeps, and what it never loses</summary>
@@ -234,7 +235,7 @@ The **Runic station** goes up in the Meadows once Eikthyr falls. Seven extension
 | 💫 **rings and auras of glyphs** | round area spells and buffed allies |
 | ☄️ **trails of runes** | behind bolts and hailstones |
 | 🗡️ **runes moving on carved weapons** | always, faster as the charge builds |
-| 🛡️ **carved armor glowing** | brighter with each hit you take, flaring when it bursts |
+| 🛡️ **runes bursting from carved armor** | a spray of runes when its charge bursts, and slow sparks round a full class set |
 | 🪨 **a carved rune stone** | glowing in its aett's colour, its rune lit in the panel |
 
 All of it is drawn from the real Elder Futhark, by the mod itself — no extra textures to download, nothing a server has to send.
@@ -314,7 +315,7 @@ Open your inventory and drag the bar where you want it: the place is saved (`Spe
 <details>
 <summary>🛠️ <b>Too many runes on your weapon?</b></summary>
 
-Turn `Rune Particles` off, or lower `Glow Intensity`. These are yours alone and never synced.
+Turn `Rune Particles` off. If you liked the old glow on the item itself, turn `Item Glow` on and set `Glow Intensity`. These are yours alone and never synced.
 
 </details>
 
@@ -374,7 +375,7 @@ Turn `Rune Particles` off, or lower `Glow Intensity`. These are yours alone and 
 |---|---|
 | Casting - Keys | `Spell Slot 1` · `Spell Slot 2` · `Spell Slot 3` · `Spell Slot 4` |
 | UI - Client | `Spellbook Key` · `Show Spell Bar` · `Spell Bar Offset X` · `Spell Bar Offset Y` · `UI Scale` |
-| Inscriptions - Client | `Rune Particles` · `Glow Intensity` (weapons and armor) |
+| Inscriptions - Client | `Rune Particles` · `Item Glow` · `Glow Intensity` (weapons and armor) |
 | 3 - Client | `Debug Logging` |
 
 </details>

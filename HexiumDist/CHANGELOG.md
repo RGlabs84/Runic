@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.2 (unreleased)
+## 0.2.2 (2026-12-06)
 
 Rune tablets and Rune Shards come only from chests the world made. Built for Valheim 1.0.32.
 **The server and every player must update together** (0.2.2 turns away older versions).
