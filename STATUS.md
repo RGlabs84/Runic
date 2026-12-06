@@ -22,9 +22,8 @@
   client runs: `powershell -File toolsunic-autotestun-autotest.ps1 -Only BELM` (B = setup, E weapon look, L armor +
   look shots, M chests; Windows launcher, dry run PASS). Then the owner's look, the `mod-release` gate, fold, upload.
 - **Blocked on:** the lane (a Valheim client was running at 06:21 EST). Chests with no creator (`spawn`) stay uncovered.
-- **Open questions for the owner:** (1) tablets blocked in built chests too? (2) sync floor 0.2.2? (3) is the armor that
-  looked bad class armor or vanilla armor, and should class glyph lines still take the wearer's colour? (4) may the
-  autotest run on this Windows client (it would write to the real saves folder)?
+- **Open questions for the owner:** (1) tablets blocked in built chests too? (2) sync floor 0.2.2? (3) was the armor that
+  looked bad class or vanilla armor, and should class glyph lines still take the wearer's colour?
 - **Files in progress:** none (the 11 .sh/.py "modified" entries are Windows exec-bit loss; never commit them).
 <!-- /CHECKPOINT -->
 
