@@ -4,24 +4,24 @@
 - **Updated:** 2026-12-06.
 - **Current task: 0.2.2**, two owner requests of 2026-12-06, on branch `runic-0.2.2-world-chests-only`, **NOT RELEASED**
   (the owner said "fold and pub to 3", then "wait"). 0.2.1 is what the stores and New Dawn run (main ae1dda3, tag v0.2.1).
-- **1. Chest loot only in chests the world made** (BUILT, commits 807ad0a + f9665bc): player-built = ZDO `creator` != 0
-  (`Features/World/WorldChests.cs`). Vanilla writes the creator AFTER the chest fills (1.0.32 Player.cs:3103 vs 3113),
-  so the roll moved off the fill to the owner's next `CheckForChanges` tick (`ChestTablets`); `ChestLoot` and
-  `HearthShareCompat` check their rolls too. Tablets as well as shards. `RunicSyncFloor` 0.1.0 -> 0.2.2.
-- **2. Item glow off, rune effects kept** (BUILT, commit c843233): the glow lit the whole model (no emission mask on vanilla
-  items; AwayFromHome's "no mask, no glow"). New LOCAL setting `Item Glow` (Inscriptions - Client, default off) gates the
-  surface layers in `InscriptionGlow.cs` (material clones, sheath, light) and all of `ArmorGlow`; rune particles, trail
-  colour, burst spray and set sparks stay. Class armor keeps its crafted glyph lines. README.src.md NEW IN block is 0.2.2.
-- **Checks 2026-12-06 (Windows, both changes, `bin/Runic.dll` 0.2.2 md5 8f375759, stale after any rebuild):** PASS build
-  2 of 2 projects, 0 errors / 0 warnings; PASS refcheck 3 of 3 runs, 0 fatal (Runic on the Steam 1.0.32 client and on
-  `1.0/server`: 23,102 refs, 76 Harmony targets each; RunicAutoTest on the client: 6,548 refs); PASS IL read 8 of 8
-  methods (chest guard order; glow layers behind `ItemGlowOn`, default false); PASS README forge to a scratch folder
-  (exit 0, 35 badges unchecked). NOT ASSESSED: autotest (phases M, E, L3) and server smoke (Linux-only launchers), the
-  owner's eye on the new look, HearthShare hook binding, fold, design check D2w.1-4 + D3c.g1-3, multiplayer.
-- **Next step (owner 2026-12-06: "queue auto tester for changed portion only"):** when the lane is free and no Valheim
-  client runs: `powershell -File toolsunic-autotestun-autotest.ps1 -Only BELM` (B = setup, E weapon look, L armor +
-  look shots, M chests; Windows launcher, dry run PASS). Then the owner's look, the `mod-release` gate, fold, upload.
-- **Blocked on:** the lane (a Valheim client was running at 06:21 EST). Chests with no creator (`spawn`) stay uncovered.
+- **1. Chest loot only in chests the world made** (807ad0a, f9665bc): player-built = ZDO `creator` != 0 (`WorldChests.cs`).
+  Vanilla writes the creator AFTER the chest fills (1.0.32 Player.cs:3103 vs 3113), so the roll moved off the fill to the
+  owner's next `CheckForChanges` tick; HearthShare's rolls are checked too. Tablets too. `RunicSyncFloor` -> 0.2.2.
+- **2. Item glow off, rune effects kept** (c843233): the glow lit the whole model (no emission mask; AwayFromHome's "no
+  mask, no glow"). LOCAL setting `Item Glow` (default off) gates the surface layers in `InscriptionGlow.cs` and all of
+  `ArmorGlow`; rune particles, trail colour, burst spray, set sparks stay. Class armor keeps its crafted glyph lines.
+- **Checks 2026-12-06 (Windows, `bin/Runic.dll` 0.2.2 md5 8f375759, stale after any rebuild):** PASS build 2 of 2;
+  PASS refcheck 3 of 3 (23,102 refs, 76 Harmony targets, 0 fatal); PASS IL read 8 of 8; PASS README forge (badges
+  unchecked). **PASS autotest, 95 pass of 95, 0 fail, 0 error lines** (phases B, E, G, L, M after A and W; single player,
+  Windows Steam client, DwarvenDefender 0.4.0 loaded; `~/valheim-testbed/autotest-runic/results-20261206-063916`): chest
+  phase M 8 of 8; weapon and armor keep their own materials. (A first run without G failed 24 armor checks: L needs G.)
+  NOT ASSESSED: the owner's eye on the look (shots in `media/review/20261206/`), phases C D F I J K H, server smoke, a
+  dedicated server with a client, HearthShare itself, fold.
+- **Seen in the shots:** Paladin T4 plate blooms white in morning sun inscribed AND un-inscribed: the armor's own
+  material, not the inscription glow; this change does not touch it.
+- **Next step:** the owner looks at the shots; then the `mod-release` gate (full autotest, fold), upload on the owner's
+  word only. Windows autotest: `heavy.ps1 8G <label> tools/runic-autotest/run-autotest.ps1 -Only BEGLM` (gate in
+  `~/valheim-testbed/`). **Blocked on:** the owner's look and go-ahead.
 - **Open questions for the owner:** (1) tablets blocked in built chests too? (2) sync floor 0.2.2? (3) was the armor that
   looked bad class or vanilla armor, and should class glyph lines still take the wearer's colour?
 - **Files in progress:** none (the 11 .sh/.py "modified" entries are Windows exec-bit loss; never commit them).
