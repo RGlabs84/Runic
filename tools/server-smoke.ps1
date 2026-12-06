@@ -70,14 +70,22 @@ if ($p.HasExited) { Write-Output "smoke: the server exited by itself (exit code 
 else { Stop-Process -Id $p.Id -Force -Confirm:$false; Start-Sleep -Seconds 3; Write-Output "smoke: server stopped (killed: throwaway world, no shutdown save)" }
 if (Test-Path $bepLog) { Copy-Item -Force -Path $bepLog -Destination (Join-Path $Out "LogOutput.log") }
 
-$runicLines = @(); $errLines = @()
+# The Windows headless server prints 14 [Error] lines of its own on every boot, with or without mods: no GPU, so the
+# engine cannot upload textures or find its video shaders. Measured 2026-12-06 in logs with NO Runic line in them:
+# autotest-wonderland-spawns/results-20261206-064713-* and autotest-letitgrow/results-20261204-100247-v052 (14 each).
+# They are counted and shown apart, never as Runic's errors; anything else still fails the run.
+$engineNoise = "AsyncResourceUpload failed|custom render path shader needs to have at least|Could not find material Hidden/Video|Could not find video decode shader pass"
+$runicLines = @(); $errLines = @(); $engineLines = @()
 if (Test-Path $bepLog) {
     $runicLines = @(Select-String -Path $bepLog -Pattern "Runic|runic")
-    $errLines = @(Select-String -Path $bepLog -Pattern "\[Error|\[Fatal|Exception|Feature Lost|NullReference")
+    $all = @(Select-String -Path $bepLog -Pattern "\[Error|\[Fatal|Exception|Feature Lost|NullReference")
+    $engineLines = @($all | Where-Object { $_.Line -match $engineNoise -and $_.Line -notmatch "Runic|runic" })
+    $errLines = @($all | Where-Object { -not ($_.Line -match $engineNoise -and $_.Line -notmatch "Runic|runic") })
 }
 Write-Output "==== ready=$ready"
 Write-Output "==== Runic lines (BepInEx log), first 40 of $($runicLines.Count)"
 $runicLines | Select-Object -First 40 | ForEach-Object { $_.Line }
+Write-Output "==== engine lines of the headless Windows server itself (not counted): $($engineLines.Count), 14 expected"
 Write-Output "==== errors / exceptions (BepInEx log)"
 $errLines | Select-Object -First 40 | ForEach-Object { "$($_.LineNumber): $($_.Line)" }
 Write-Output "==== server console: key lines"
@@ -91,7 +99,7 @@ elseif ($runicLines.Count -eq 0) { $why = "no Runic line in the log: the plugin 
 $newer = @(Get-ChildItem -Path (Join-Path $Mod "Core"), (Join-Path $Mod "Features") -Recurse -Filter *.cs |
     Where-Object { $_.LastWriteTimeUtc -gt (Get-Item $RunicDll).LastWriteTimeUtc })
 if ($errLines.Count -gt 0) { $verdict = "FAIL" } elseif ($why) { $verdict = "NOT ASSESSED" } else { $verdict = "PASS" }
-Write-Output "==== VERDICT: $verdict  ($($runicLines.Count) Runic lines, $($errLines.Count) error lines in the BepInEx log; ready=$ready)"
+Write-Output "==== VERDICT: $verdict  ($($runicLines.Count) Runic lines, $($errLines.Count) error lines in the BepInEx log, $($engineLines.Count) engine lines set aside; ready=$ready)"
 if ($why) { Write-Output "     not assessed because: $why" }
 if ($newer.Count -gt 0) { Write-Output "     WARNING: source is newer than bin\Runic.dll (e.g. $($newer[0].Name)): this run did not test the current code" }
 switch ($verdict) { "PASS" { exit 0 } "FAIL" { exit 1 } default { exit 4 } }
