@@ -1,29 +1,29 @@
 # Runic: status and handoff
 
 <!-- CHECKPOINT -->
-- **Updated:** 2026-12-02.
-- **REFOLDED 2026-12-02 (docs done): `HexiumDist/Runic-v0.2.1.zip`** (5,080,157 bytes, sha256 b46f2016c7ecd018..., DLL md5
-  adb05292..., same DLL as the first tester zip): store rules 0 failed of 16, 35 badges checked, PDB matches, no home path.
-  README NEW IN 0.2.1 (odds from `readme_gen.chest_odds`), CHANGELOG dated. Upload-ready; NOT uploaded.
-- **Current task: 0.2.1 chest loot, BUILT, not released, nothing committed.** Players with HearthShare (Twigology, per-player
-  loot) never saw tablets: 0.2.0 dropped them into the chest AFTER the fill. Now the tablet roll and a NEW chest shard roll
-  (Shard Chance 0.35, Shard Min 1, Max 2; owner 2026-12-02) ride inside `DropTable.GetDropListItems` for every loot chest's
-  table (`Features/World/ChestLoot.cs`); a soft hook on HearthShare's `Roll(Container, Vector3)` lends the chest position
-  (`HearthShareCompat.cs`); the top-up flag is versioned (1 = tablet, 2 = tablet + shards), so old chests get one shard roll.
-- **Checks 2026-12-02:** build 0 errors / 0 warnings (`bin/Runic.dll` 0.2.1, `-p:RunicSkipDist=true`); refcheck OK on the
-  1.0.32 Windows client AND Linux server (23,023 refs, 76 Harmony targets, 0 fatal); README forge exit 0 (new keys checked).
-  A mod that replaces vanilla's fill without rolling the table gets Runic's loot added directly (ChestLoot fill watch).
-  NOT ASSESSED: server smoke + autotest (Linux-only launchers), design check, clean install, old saves, multiplayer.
-- **0.2.0** stays released and frozen (GitHub/Thunderstore/Hexium, 2026-11-27).
-- **Next step:** STANDING BY for the owner's tester (zip + HearthShare 1.0.2 on server and clients). On a clean report and the
-  owner's go: upload this same zip to Hexium AND Thunderstore (+ GitHub release), commit + tag v0.2.1. Then New Dawn: server,
-  DwarvenDefender whitelist (`Wubarrk-Runic-0.2.1`), profile, before players.
-- **Blocked on:** the tester's report.
-- **Files in progress (uncommitted):** Features/World/{ChestLoot,HearthShareCompat,ChestTablets,WorldFeature,ShardDrops}.cs,
-  Core/RunicIds.cs, Runic.csproj (0.2.1 + the 2026-11-29 PathMap fix), DESIGN.md, FEATURES.md, README.src.md, readme_gen.py,
-  tools/fold.py (-X utf8 for Windows), HexiumDist/{CHANGELOG.md,README.md,manifest.json}.
-- **Open questions for the owner:** HearthShare is not in either local New Dawn Gale profile (2026-12-01 admin log): which
-  server runs it?
+- **Updated:** 2026-12-06.
+- **Current task: 0.2.2, Runic chest loot only in chests the world made** (owner 2026-12-06: mods put the crypt chests in
+  the build menu and every placed chest paid out shards). Code written, **NOT BUILT, NOT RELEASED**; 0.2.1 is what the
+  stores and New Dawn run (GitHub main ae1dda3 / tag v0.2.1, Thunderstore + Hexium 0.2.1, DLL md5 adb05292).
+- **What changed:** new `Features/World/WorldChests.cs` (player-built = ZDO `creator` != 0). Vanilla writes the creator
+  AFTER the chest fills (1.0.32 Player.cs:3103 Instantiate -> Container.Awake fill, :3113 SetCreator), so the roll moved
+  off the fill: `ChestTablets.AddDefaultItems_Postfix` only leaves the marker at 0, `CheckForChanges_Postfix` (owner's
+  next tick) rolls after the creator check. `ChestLoot` skips a live chest's own fill and checks re-rolls;
+  `HearthShareCompat` looks up the chest ZDO at the roll position. Tablets are covered too, not only shards.
+  `RunicVersion` 0.2.2, **`RunicSyncFloor` 0.1.0 -> 0.2.2** (the roll runs on the chest's owner, a 0.2.1 client would
+  still pay out). CHANGELOG 0.2.2 (unreleased), DESIGN.md §2, autotest phase M (`tools/runic-autotest/src/PhaseM.cs`).
+- **Checks 2026-12-06:** build NOT ASSESSED (no build lane yet on the Windows machine); refcheck NOT ASSESSED;
+  autotest phase M + server smoke NOT ASSESSED (Linux-only launchers); design check D2w.1-4 not_assessed. 0 checks run.
+- **Next step:** when the build lane is granted: `dotnet build Runic.csproj -c Release -p:RunicSkipDist=true`, then
+  `dotnet build tools/runic-autotest/RunicAutoTest.csproj -c Release`, refcheck on client + server DLL sets; then the
+  autotest (phase M: `RUNIC_AUTOTEST_ONLY=M`) on a machine that can launch it. Release is the owner's call.
+- **Blocked on:** the build lane (one job at a time across sessions).
+- **Not covered by the fix:** a chest spawned with no creator at all (`spawn` devcommand, a build mod that never calls
+  SetCreator or writes it a frame late); loot already inside chests placed before 0.2.2 stays.
+- **Open questions for the owner:** (1) tablets are blocked in built chests too, OK? (2) sync floor 0.2.2 = everyone must
+  update with the server, OK? (3) README.src.md has no line yet for "built chests hold no Runic loot": add at release?
+- **Files in progress:** none uncommitted except the 11 .sh/.py "modified" entries (Windows exec-bit loss, file mode
+  only, never commit them).
 <!-- /CHECKPOINT -->
 
 **Paused 2026-11-17 (end of day), to be tested by the user at a later date.** The libs-Tools mirror is complete and builds

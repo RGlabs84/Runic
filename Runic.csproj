@@ -17,8 +17,10 @@
          to the build version disconnects every player on every build. Raise it only when an older client
          would get something wrong against a newer server (a synced entry renamed/retyped, a wire or
          m_customData format an older reader cannot skip). -->
-    <RunicVersion>0.2.1</RunicVersion>
-    <RunicSyncFloor>0.1.0</RunicSyncFloor>
+    <!-- 0.2.2 raises the floor to 0.2.2: the chest roll runs on the client that owns the chest, and a 0.2.1 client
+         still rolls Runic loot into a chest a player builds (the exploit 0.2.2 closes). -->
+    <RunicVersion>0.2.2</RunicVersion>
+    <RunicSyncFloor>0.2.2</RunicSyncFloor>
     <!-- Pre-release tag for the MANIFEST only (alpha.N / beta.N / rc.N = Hexium-only); empty = a release, one zip for
          Hexium AND Thunderstore (tools/fold.py, the user's release rule 2026-10-18). The plugin version stays plain. -->
     <RunicPreRelease></RunicPreRelease>   <!-- 0.1.0 released 2026-11-18: the alpha.1 DLL as a plain version (Gale profile files carry only X.Y.Z) -->

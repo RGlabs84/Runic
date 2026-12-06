@@ -56,3 +56,8 @@ D4c.7	not_assessed		needs a run in the Wastes with its heat on	Oasis Bloom: insi
 D4c.8	not_assessed		needs a Wastes sandstorm	Sirocco: double reach while in a Wastes sandstorm
 D4c.9	not_assessed		needs a Wastes day	Sunforge Brand: +50% by day in the Wastes
 D4c.10	not_assessed	Features/World/WorldTiers.cs:54	fix in code; needs a Wastes world to show T7 stones/tablets	The Wastes counts as T7 (was T1: Meadows runes)
+# Runic 0.2.2, DESIGN.md §2 "only chests the world made", written 2026-12-06 (code only: no build, nothing run in game yet)
+D2w.1	not_assessed	Features/World/ChestTablets.cs:89	needs autotest phase M (M2, M3) in game	A chest a player built (creator on its ZDO) gets no Runic tablets or shards
+D2w.2	not_assessed	Features/World/ChestTablets.cs:56	needs autotest phase M (M1) in game	The fill adds no Runic loot; the owner's next tick pays the roll after reading the creator
+D2w.3	not_assessed	Features/World/HearthShareCompat.cs:65	needs autotest phase M (M6); a run with HearthShare itself	HearthShare's personal shares skip a player-built chest (ZDO looked up at the roll's position)
+D2w.4	not_assessed	Features/World/ChestTablets.cs:103	needs autotest phase M (M1, M5) and a dedicated server with a client	World chests roll as before: same odds, same chests, one roll each

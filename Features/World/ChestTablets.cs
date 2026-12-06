@@ -7,26 +7,31 @@ namespace Wub_Runic.Features.World
 {
     /// <summary>
     /// Runic's loot in dungeon and camp chests (DESIGN.md §2 "Tablets in chests", §3 chest shards): which chests, the flag on a
-    /// chest that has had Runic's roll, and the one-time top-up of chests that filled without it.
+    /// chest that has had Runic's roll, and the roll itself for the chest's own inventory.
     ///
-    /// Which chests: a Container with a non-empty m_defaultItems table (world loot chests; player-built chests,
-    /// carts and tombstones have none), not an auto-destroying loot bag/crate.
+    /// Which chests: a Container with a non-empty m_defaultItems table (the world's loot chests; vanilla's own build pieces,
+    /// carts and tombstones have none), not an auto-destroying loot bag/crate, and since 0.2.2 NOT one a player built
+    /// (<see cref="WorldChests"/>: other mods put the loot chest prefabs in the build menu, table and all).
     ///
-    /// 0.2.1: the roll itself (a tablet roll plus a Rune Shard roll) rides INSIDE the chest's loot-table roll, see
-    /// <see cref="ChestLoot"/>, so every roller of the table gets it (vanilla's fill, HearthShare's personal shares). This class
-    /// no longer adds anything at fill time; it only flags the chest.
+    /// The flag (<see cref="RunicIds.ZdoChestToppedUp"/>): 0 = the chest is owed the whole roll (tablet + shards), 1 = owed
+    /// the shards (0.1.x/0.2.0 rolled the tablet), <see cref="ChestLoot.RollVersion"/> = settled.
     ///
-    /// 1. New fills. Container.Awake (1.0.32 Container.cs:93-97) calls AddDefaultItems only on the ZDO OWNER and only while
-    ///    s_addedDefaultItems is false; vanilla's AddDefaultItems rolls m_defaultItems.GetDropListItems, where ChestLoot adds
-    ///    Runic's loot. A postfix here then flags the chest at <see cref="ChestLoot.RollVersion"/>, so the top-up below never
-    ///    adds a second roll. If a mod replaced the fill and the table was never rolled (ChestLoot.BeginFill/EndFill watch),
-    ///    the postfix adds Runic's loot directly, as 0.2.0 did.
-    /// 2. One-time top-up of chests that filled before (no flag: before Runic, or Runic not ready; flag 1: 0.1.x/0.2.0 rolled
-    ///    the tablet only): a postfix on Container.CheckForChanges (InvokeRepeating every second on every instance, right after
-    ///    vanilla's own Load). On the owner only: roll what the chest has not had yet (flag 0: tablet + shards; flag 1: shards
-    ///    only), then the flag = RollVersion, looted or not. libs-Tools/IMPLEMENTATIONS/ContainerInventoryGuard.md ritual:
-    ///    reload when the cached revision is behind the ZDO, skip while a player is browsing, write only as the owner, flag
-    ///    before the add so the add's Save stamps the final revision. A chest nobody has opened yet is left to path 1.
+    /// 1. The fill. Container.Awake (1.0.32 Container.cs:93-97) calls AddDefaultItems only on the ZDO OWNER and only while
+    ///    s_addedDefaultItems is false. Since 0.2.2 Runic adds NOTHING there: a chest a player is placing fills inside
+    ///    Player.PlacePiece's Instantiate, before SetCreator writes who built it (Player.cs:3103 vs 3113). The postfix only
+    ///    makes sure the flag reads 0, so a chest another mod fills a second time is owed a roll again, as before.
+    /// 2. The roll: a postfix on Container.CheckForChanges (InvokeRepeating from 0 s, every second, on every instance, right
+    ///    after vanilla's own Load; an Invoke never runs inside the call that instantiated the chest, so the creator is
+    ///    written by then). On the owner only, for a filled chest that is not player-built: roll what the chest is owed
+    ///    (flag 0: tablet + shards; flag 1: shards only), then the flag = RollVersion, looted or not. This is one path for a
+    ///    chest that filled a moment ago and for one that filled before Runic (the old "top-up"). A chest the server
+    ///    generated for a far zone is destroyed again at once (ghost); its roll is paid by the first owner that loads it.
+    ///    libs-Tools/IMPLEMENTATIONS/ContainerInventoryGuard.md ritual: reload when the cached revision is behind the ZDO,
+    ///    skip while a player is browsing, write only as the owner, flag before the add so the add's Save stamps the final
+    ///    revision. A player-built chest is never flagged and never written to; it is only skipped.
+    ///
+    /// Per-player loot mods (HearthShare) roll the chest PREFAB's table themselves; that roll carries Runic's loot inside
+    /// it (<see cref="ChestLoot"/>), with the same player-built check.
     ///
     /// Insertion (top-up only; ported from MoA, see AddOne): CanAddItem before AddItem, the chest's own size respected.
     /// </summary>
@@ -52,18 +57,15 @@ namespace Wub_Runic.Features.World
         {
             try
             {
-                bool rolled = ChestLoot.EndFill(__instance);   // first, so the watch never outlives this fill
+                ChestLoot.EndFill(__instance);   // first, so the watch never outlives this fill
                 if (!IsLootChest(__instance)) return;
                 ZNetView view = __instance.m_nview;
                 if (view == null || !view.IsValid() || !view.IsOwner()) return;
-                if (!TabletsReady()) return;   // the fill carried no Runic loot: flag stays 0, the top-up rolls once the items exist
-                view.GetZDO().Set(RunicIds.ZdoChestToppedUp, ChestLoot.RollVersion);
-                if (rolled) return;
-
-                // Another mod replaced vanilla's fill without rolling the chest's table: add Runic's loot directly (0.2.0's way).
-                foreach (ItemDrop.ItemData item in ChestLoot.Roll(__instance.transform.position, tablets: true, shards: true,
-                             __instance.name, "fill (direct)"))
-                    if (!AddOne(__instance, item)) break;
+                // No Runic loot at the fill (0.2.2): who built the chest is not on its ZDO yet (see the class comment). A fill
+                // leaves the chest owed one whole roll, paid by CheckForChanges_Postfix. On a first fill the flag is 0 already;
+                // this only matters when another mod fills a settled chest again.
+                ZDO zdo = view.GetZDO();
+                if (zdo.GetInt(RunicIds.ZdoChestToppedUp, 0) != 0) zdo.Set(RunicIds.ZdoChestToppedUp, 0);
             }
             catch (Exception ex)
             {
@@ -83,7 +85,12 @@ namespace Wub_Runic.Features.World
                 ZDO zdo = view.GetZDO();
                 int done = zdo.GetInt(RunicIds.ZdoChestToppedUp, 0);
                 if (done >= ChestLoot.RollVersion) return;
-                if (!zdo.GetBool(ZDOVars.s_addedDefaultItems)) return;   // never filled: path 1 handles it
+                if (!zdo.GetBool(ZDOVars.s_addedDefaultItems)) return;   // never filled: nothing is owed yet
+                if (WorldChests.IsPlayerBuilt(zdo))   // 0.2.2: a chest a player built gets no Runic loot, and no flag
+                {
+                    WorldChests.SaySkipped(__instance, done == 0 ? "top-up" : "top-up (shards)");
+                    return;
+                }
                 if (__instance.IsInUse()) return;   // a player is browsing (owner-side m_inUse)
                 if (!TabletsReady()) return;
 

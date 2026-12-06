@@ -18,6 +18,10 @@ namespace Wub_Runic.Features.World
     /// Runic's tablet and shard rolls, but a prefab has no position, and the position picks the tier (and The Wastes). This
     /// hook lends ChestLoot the position HearthShare passes in, for the duration of that one Roll.
     ///
+    /// 0.2.2: the hook also looks up the chest ZDO standing at that position (the template is a prefab and has no ZDO) and
+    /// tells ChestLoot when a player built it (<see cref="WorldChests"/>); that share then gets no Runic loot. Whether
+    /// HearthShare itself shares a player-built chest is its own business; Runic no longer relies on it.
+    ///
     /// If a HearthShare update renames Roll, the hook is not made (a warning says so) and HearthShare's shares carry no Runic
     /// loot; everything else is unchanged.
     /// </summary>
@@ -56,8 +60,15 @@ namespace Wub_Runic.Features.World
             }
         }
 
-        // Parameter name matches HearthShare's own (Roll(Container template, Vector3 position)).
-        private static void Roll_Prefix(Vector3 position) => ChestLoot.BeginRollAt(position);
+        // "position" matches HearthShare's own parameter name (Roll(Container template, Vector3 position)); the Container is
+        // taken by index (__0), so this prefix binds whatever HearthShare calls it.
+        private static void Roll_Prefix(Container __0, Vector3 position)
+        {
+            bool playerBuilt = false;
+            try { playerBuilt = WorldChests.IsPlayerBuiltAt(__0, position); }
+            catch (Exception ex) { Plugin.Log.LogWarning("Runic: could not check who built a HearthShare chest: " + ex.Message); }
+            ChestLoot.BeginRollAt(position, playerBuilt);   // always pushed: the finalizer always pops
+        }
 
         private static Exception Roll_Finalizer(Exception __exception)
         {

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 (unreleased)
+
+Rune tablets and Rune Shards come only from chests the world made. Built for Valheim 1.0.32.
+**The server and every player must update together** (0.2.2 turns away older versions).
+
+- **A chest a player builds holds no Runic loot.** Some mods put the crypt and camp chests in the build menu, and every
+  chest placed that way rolled tablets and shards. Now only chests the world generated roll them, whoever opens them, and
+  with per-player loot mods such as HearthShare too.
+- Odds and amounts are unchanged, and so is which world chests roll. Loot already inside a chest stays there.
+
 ## 0.2.1 (2026-12-02)
 
 Chests share their runes with per-player loot mods, and now hold Rune Shards too. Built for Valheim 1.0.32.

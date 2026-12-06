@@ -277,6 +277,7 @@ namespace RunicAutoTest
                 ("J", "inscription combat: Runic Charge + bursts through real swings, arrows, blocks", PhaseJ),
                 ("K", "UI layout: Inscribe panel beside/folded at 6 screen sizes, spell bar drag + save", PhaseK),
                 ("L", "0.2.0: catalog, armor runes + charge, glow colour, book without inventory, chest-paid inscribe, look shots", PhaseL),
+                ("M", "0.2.2: chest loot only in world-made chests, none in a chest a player built", PhaseM),
                 ("H", "world save writes <world>.runic.json", PhaseH),
             };
             // RUNIC_AUTOTEST_ONLY=GI (phase letters) runs only those phases after A and W.

@@ -9,8 +9,14 @@ namespace Wub_Runic.Features.World
 {
     /// <summary>
     /// 0.2.1 (DESIGN.md §2 "Tablets in chests", §3 chest shards): Runic's chest loot, a rune tablet roll and a Rune Shard roll,
-    /// rides INSIDE a world chest's own loot-table roll, <c>DropTable.GetDropListItems</c>. Every roller of the table gets it:
-    /// vanilla's fill (Container.AddDefaultItems), HearthShare's personal shares, anything else that rolls the table.
+    /// rides INSIDE a world chest's own loot-table roll, <c>DropTable.GetDropListItems</c>, for every roller of the table
+    /// EXCEPT the chest's own fill: HearthShare's personal shares, anything else that rolls the table.
+    ///
+    /// 0.2.2: only chests the world made (<see cref="WorldChests"/>). The chest's own fill (Container.AddDefaultItems) no
+    /// longer carries Runic's roll: during a player's placement the fill runs before vanilla writes who built the chest, so a
+    /// built chest cannot be told from a world chest there. The fill leaves the chest owing one roll, paid on the owner's next
+    /// tick (<see cref="ChestTablets"/>). Every other roll here is checked: the live chest's ZDO, or for a prefab's table the
+    /// chest ZDO at the roll's position.
     ///
     /// Why: 0.2.0 added the tablet to the chest's inventory AFTER vanilla's fill. HearthShare (Twigology, "personal loot chests")
     /// gives every player their own roll, on the server, from the chest PREFAB's table (HearthShare 1.0.2 Plugin.Roll:
@@ -24,7 +30,8 @@ namespace Wub_Runic.Features.World
     ///
     /// Where (tier, and The Wastes): the roll's position comes from the context set around the roll
     /// (<see cref="HearthShareCompat"/>: the chest position HearthShare passes to its Roll), else the registered instance
-    /// (vanilla's fill). A prefab's table rolled with no context (an unknown mod) adds nothing and says so once per chest type.
+    /// (a mod re-rolling a live chest's table). A prefab's table rolled with no context (an unknown mod) adds nothing and says
+    /// so once per chest type.
     ///
     /// GetDropList (the GameObject list) is not hooked: no chest roller uses it (vanilla's containers and HearthShare both
     /// call GetDropListItems), and it also serves pickables, rocks and trees.
@@ -89,11 +96,19 @@ namespace Wub_Runic.Features.World
 
         // ---- the position context ---------------------------------------------------------------------------------
 
-        private static readonly Stack<Vector3> RollAt = new Stack<Vector3>();
+        private struct RollContext
+        {
+            public Vector3 At;
+            public bool PlayerBuilt;
+        }
 
-        /// <summary>Around a roll whose table is a PREFAB's (no instance, so no position): the chest's world position.
+        private static readonly Stack<RollContext> RollAt = new Stack<RollContext>();
+
+        /// <summary>Around a roll whose table is a PREFAB's (no instance, so no position): the chest's world position, and
+        /// whether the chest standing there was built by a player (then the roll gets no Runic loot).
         /// Always paired with <see cref="EndRollAt"/> (a Harmony finalizer).</summary>
-        internal static void BeginRollAt(Vector3 at) => RollAt.Push(at);
+        internal static void BeginRollAt(Vector3 at, bool playerBuilt = false) =>
+            RollAt.Push(new RollContext { At = at, PlayerBuilt = playerBuilt });
 
         internal static void EndRollAt()
         {
@@ -102,27 +117,16 @@ namespace Wub_Runic.Features.World
 
         // ---- the fill watch ------------------------------------------------------------------------------------------
         //
-        // Did vanilla's fill (Container.AddDefaultItems) actually roll this chest's table? A mod that replaces the fill with
-        // its own roller never calls GetDropListItems, and the chest would be flagged with no Runic loot in it. ChestTablets
-        // brackets AddDefaultItems with BeginFill / EndFill and adds Runic's loot directly (0.2.0's way) when no roll was seen.
+        // The chest whose own fill (Container.AddDefaultItems) is running. A roll of that chest's table during its fill gets
+        // no Runic loot (0.2.2): a chest a player is placing fills before its creator is written (WorldChests), so the fill
+        // cannot tell a built chest from a world chest. ChestTablets brackets AddDefaultItems with BeginFill / EndFill and
+        // pays the roll on the owner's next tick instead.
 
         private static Container _filling;
-        private static bool _fillRolled;
 
-        internal static void BeginFill(Container c)
-        {
-            _filling = c;
-            _fillRolled = false;
-        }
+        internal static void BeginFill(Container c) => _filling = c;
 
-        /// <summary>True when the table of <paramref name="c"/> was rolled (with Runic's loot) since <see cref="BeginFill"/>.</summary>
-        internal static bool EndFill(Container c)
-        {
-            bool rolled = _fillRolled && _filling != null && ReferenceEquals(_filling, c);
-            _filling = null;
-            _fillRolled = false;
-            return rolled;
-        }
+        internal static void EndFill(Container c) => _filling = null;
 
         // ---- the hook -----------------------------------------------------------------------------------------------
 
@@ -137,12 +141,29 @@ namespace Wub_Runic.Features.World
 
                 Vector3 at;
                 string why;
-                if (RollAt.Count > 0) { at = RollAt.Peek(); why = "roll"; }
+                if (RollAt.Count > 0)
+                {
+                    RollContext context = RollAt.Peek();
+                    if (context.PlayerBuilt)
+                    {
+                        WorldChests.SaySkipped(info.Chest, context.At, "roll");
+                        return;
+                    }
+                    at = context.At;
+                    why = "roll";
+                }
                 else if (info.Instance != null)
                 {
+                    // The chest's own fill: no Runic loot here, the owner's next tick pays it (ChestTablets).
+                    if (_filling != null && ReferenceEquals(info.Instance, _filling)) return;
+                    // Another roller of a live chest's table, after its fill: the creator is on the ZDO by now.
+                    if (WorldChests.IsPlayerBuilt(info.Instance))
+                    {
+                        WorldChests.SaySkipped(info.Instance, "re-roll");
+                        return;
+                    }
                     at = info.Instance.transform.position;
-                    why = "fill";
-                    if (_filling != null && ReferenceEquals(info.Instance, _filling)) _fillRolled = true;
+                    why = "re-roll";
                 }
                 else
                 {

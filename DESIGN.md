@@ -88,6 +88,20 @@ Runes come from three sources:
   2 = tablet + shards; an old chest rolls only what it has not had (`Features/World/ChestLoot.cs`, `ChestTablets.cs`,
   `HearthShareCompat.cs`).
 
+- **0.2.2 (owner 2026-12-06): only chests the world made.** Other mods put the crypt and camp chest prefabs in the build
+  menu, loot table and all, and every placed chest paid out a Runic roll. A chest whose ZDO has a `creator`
+  (`Piece.SetCreator`, written by `Player.PlacePiece`) gets no Runic loot, tablets or shards, on any path
+  (`Features/World/WorldChests.cs`).
+  - **The roll moved off the fill.** `Player.PlacePiece` instantiates the chest first; `Container.Awake` fills it inside
+    that call, and the creator is written only afterwards. At the fill a chest being placed reads creator 0, like a world
+    chest. So the fill adds nothing and leaves the chest owed one roll (marker 0); the owner's next
+    `Container.CheckForChanges` tick pays it, after reading the creator. That is the same path as the old top-up.
+  - HearthShare's personal shares still roll inside the prefab's table; the hook looks up the chest ZDO at the roll's
+    position and skips a player-built one.
+  - Not told apart (the ZDO says nothing): a chest spawned with no creator at all (the `spawn` devcommand, a build mod that
+    never sets one). Whoever can do that can spawn shards directly.
+  - `RunicSyncFloor` is 0.2.2, because the roll runs on the client that owns the chest.
+
 **What a stone or tablet holds:**
 - **A random rune of the area's tier or lower,** from any aett, **weighted toward the area's own
   tier** (decided 2026-11-17). Stones and chests share one pool and one weight ("Own Tier Weight").

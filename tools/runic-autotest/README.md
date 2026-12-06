@@ -14,7 +14,7 @@ The plugin does nothing unless `RUNIC_AUTOTEST_OUT` is set, and it never ships. 
 | `RunicAutoTest.csproj` | net48 plugin. It references `../../bin/Runic.dll` (publicized) and the same libs-Tools DLLs as Runic (`assembly_valheim` publicized) |
 | `src/AutoTest.cs` | Plugin entry, results, the Flat runner, watchdog, quit, mute, screenshots, error capture |
 | `src/WorldEntry.cs` | Character, world (seed `RunicTest01`), loading without the menus, the test spot, helpers |
-| `src/PhasesABC.cs`, `src/PhaseD.cs`, `src/PhasesEFGH.cs`, `src/PhaseI.cs`, `src/PhaseJ.cs`, `src/PhaseK.cs` | The phases |
+| `src/PhasesABC.cs`, `src/PhaseD.cs`, `src/PhasesEFGH.cs`, `src/PhaseI.cs`, `src/PhaseJ.cs`, `src/PhaseK.cs`, `src/PhaseL.cs`, `src/PhaseM.cs` (0.2.2: chest loot only in world-made chests) | The phases |
 | `run-autotest.sh` | The launcher |
 
 ## Running it
