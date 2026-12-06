@@ -2,28 +2,27 @@
 
 <!-- CHECKPOINT -->
 - **Updated:** 2026-12-06.
-- **Current task: 0.2.2**, two owner requests of 2026-12-06, on branch `runic-0.2.2-world-chests-only`, **NOT RELEASED**
-  (the owner said "fold and pub to 3", then "wait"). 0.2.1 is what the stores and New Dawn run (main ae1dda3, tag v0.2.1).
-- **1. Chest loot only in chests the world made** (807ad0a, f9665bc): player-built = ZDO `creator` != 0 (`WorldChests.cs`).
-  Vanilla writes the creator AFTER the chest fills (1.0.32 Player.cs:3103 vs 3113), so the roll moved off the fill to the
-  owner's next `CheckForChanges` tick; HearthShare's rolls are checked too. Tablets too. `RunicSyncFloor` -> 0.2.2.
-- **2. Item glow off, rune effects kept** (c843233): the glow lit the whole model (no emission mask; AwayFromHome's "no
-  mask, no glow"). LOCAL setting `Item Glow` (default off) gates the surface layers in `InscriptionGlow.cs` and all of
-  `ArmorGlow`; rune particles, trail colour, burst spray, set sparks stay. Class armor keeps its crafted glyph lines.
-- **Checks 2026-12-06 (Windows, `bin/Runic.dll` 0.2.2 md5 8f375759, stale after any rebuild):** PASS build 2 of 2;
-  PASS refcheck 3 of 3 (23,102 refs, 76 Harmony targets, 0 fatal); PASS IL read 8 of 8; PASS README forge (badges
-  unchecked). **PASS autotest, 95 pass of 95, 0 fail, 0 error lines** (phases B, E, G, L, M after A and W; single player,
-  Windows Steam client, DwarvenDefender 0.4.0 loaded; `~/valheim-testbed/autotest-runic/results-20261206-063916`): chest
-  phase M 8 of 8; weapon and armor keep their own materials. (A first run without G failed 24 armor checks: L needs G.)
-  NOT ASSESSED: the owner's eye on the look (shots in `media/review/20261206/`), phases C D F I J K H, server smoke, a
-  dedicated server with a client, HearthShare itself, fold.
-- **Seen in the shots:** Paladin T4 plate blooms white in morning sun inscribed AND un-inscribed: the armor's own
-  material, not the inscription glow; this change does not touch it.
-- **Next step:** the owner looks at the shots; then the `mod-release` gate (full autotest, fold), upload on the owner's
-  word only. Windows autotest: `heavy.ps1 8G <label> tools/runic-autotest/run-autotest.ps1 -Only BEGLM` (gate in
-  `~/valheim-testbed/`). **Blocked on:** the owner's look and go-ahead.
-- **Open questions for the owner:** (1) tablets blocked in built chests too? (2) sync floor 0.2.2? (3) was the armor that
-  looked bad class or vanilla armor, and should class glyph lines still take the wearer's colour?
+- **RELEASED `Wubarrk-Runic-0.2.2` 2026-12-06, FROZEN** (owner: "Fold and publish", "publish as soon as the smoke test passes"):
+  - **GitHub:** https://github.com/RGlabs84/Runic main e130015, tag v0.2.2, release page with the zip:
+    https://github.com/RGlabs84/Runic/releases/tag/v0.2.2
+  - **Thunderstore:** https://thunderstore.io/package/download/Wubarrk/Runic/0.2.2/ (latest 0.2.2, listing unreviewed),
+    categories copied from the listing; served zip 7 of 7 files identical.
+  - **Hexium:** https://cdn.hexium.gg/upload/3241/0.2.2.zip, 6 of 7 identical (manifest.json rewritten); DLL md5 8f375759 on all.
+  - Zip `HexiumDist/Runic-v0.2.2.zip` (sha256 dd916389): store rules 0 failed of 16, 35 badges checked, PDB matches, no home path.
+- **0.2.2 = two owner requests of 2026-12-06.** (1) Runic chest loot only in chests the world made: player-built = ZDO
+  `creator` != 0 (`Features/World/WorldChests.cs`); vanilla writes the creator AFTER the fill, so the roll moved to the
+  owner's next `CheckForChanges` tick; tablets too; `RunicSyncFloor` 0.2.2. (2) Item glow off by default (LOCAL setting
+  `Item Glow`): the glow lit the whole model ("no mask, no glow"); rune particles, trail colour, spray, sparks stay.
+- **Gate 2026-12-06 (Windows, DLL md5 8f375759): verdict NOT ASSESSED** (nothing failed; some steps did not run). PASS:
+  build 2 of 2; refcheck 3 of 3; server smoke (19 Runic lines, 0 errors; `tools/server-smoke.ps1`); autotest 95 of 95 on
+  phases B E G L M (`tools/runic-autotest/run-autotest.ps1`, DwarvenDefender 0.4.0 loaded); leftovers 0 in 8 files;
+  fold. NOT ASSESSED: autotest phases C D F I J K H, clean install, old saves, multiplayer, HearthShare itself, the
+  owner's eye on the look; design check 15 pass / 48 not assessed of 63.
+- **New Dawn still runs 0.2.1** (server, DwarvenDefender whitelist, pinned profile): NOT deployed. 0.2.2 clients cannot
+  join a 0.2.1 server and the reverse (sync floor), so server + whitelist + profile must move together.
+- **Next step:** the owner decides when New Dawn moves to 0.2.2; watch for chest/glow reports. **Blocked on:** nothing.
+- **Open for the owner:** Paladin T4 plate blooms white in sunlight inscribed or not (the armor's own material; shots in
+  `media/review/20261206/`). Chests with no creator at all (`spawn`) stay uncovered.
 - **Files in progress:** none (the 11 .sh/.py "modified" entries are Windows exec-bit loss; never commit them).
 <!-- /CHECKPOINT -->
 
