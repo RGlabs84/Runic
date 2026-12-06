@@ -3,8 +3,8 @@
 <!-- CHECKPOINT -->
 - **Updated:** 2026-12-06.
 - **Current task: 0.2.2, Runic chest loot only in chests the world made** (owner 2026-12-06: mods put the crypt chests in
-  the build menu and every placed chest paid out shards). Code written, **NOT BUILT, NOT RELEASED**; 0.2.1 is what the
-  stores and New Dawn run (GitHub main ae1dda3 / tag v0.2.1, Thunderstore + Hexium 0.2.1, DLL md5 adb05292).
+  the build menu and every placed chest paid out shards). Built on branch `runic-0.2.2-world-chests-only`, **NOT RUN IN
+  GAME, NOT RELEASED**; 0.2.1 is what the stores and New Dawn run (GitHub main ae1dda3 / tag v0.2.1, DLL md5 adb05292).
 - **What changed:** new `Features/World/WorldChests.cs` (player-built = ZDO `creator` != 0). Vanilla writes the creator
   AFTER the chest fills (1.0.32 Player.cs:3103 Instantiate -> Container.Awake fill, :3113 SetCreator), so the roll moved
   off the fill: `ChestTablets.AddDefaultItems_Postfix` only leaves the marker at 0, `CheckForChanges_Postfix` (owner's
@@ -12,18 +12,20 @@
   `HearthShareCompat` looks up the chest ZDO at the roll position. Tablets are covered too, not only shards.
   `RunicVersion` 0.2.2, **`RunicSyncFloor` 0.1.0 -> 0.2.2** (the roll runs on the chest's owner, a 0.2.1 client would
   still pay out). CHANGELOG 0.2.2 (unreleased), DESIGN.md §2, autotest phase M (`tools/runic-autotest/src/PhaseM.cs`).
-- **Checks 2026-12-06:** build NOT ASSESSED (no build lane yet on the Windows machine); refcheck NOT ASSESSED;
-  autotest phase M + server smoke NOT ASSESSED (Linux-only launchers); design check D2w.1-4 not_assessed. 0 checks run.
-- **Next step:** when the build lane is granted: `dotnet build Runic.csproj -c Release -p:RunicSkipDist=true`, then
-  `dotnet build tools/runic-autotest/RunicAutoTest.csproj -c Release`, refcheck on client + server DLL sets; then the
-  autotest (phase M: `RUNIC_AUTOTEST_ONLY=M`) on a machine that can launch it. Release is the owner's call.
-- **Blocked on:** the build lane (one job at a time across sessions).
-- **Not covered by the fix:** a chest spawned with no creator at all (`spawn` devcommand, a build mod that never calls
-  SetCreator or writes it a frame late); loot already inside chests placed before 0.2.2 stays.
-- **Open questions for the owner:** (1) tablets are blocked in built chests too, OK? (2) sync floor 0.2.2 = everyone must
-  update with the server, OK? (3) README.src.md has no line yet for "built chests hold no Runic loot": add at release?
-- **Files in progress:** none uncommitted except the 11 .sh/.py "modified" entries (Windows exec-bit loss, file mode
-  only, never commit them).
+- **Checks 2026-12-06 (Windows, `bin/Runic.dll` 0.2.2 md5 8e87368a, stale after any rebuild):** PASS build 2 of 2
+  projects, 0 errors / 0 warnings (Runic with `-p:RunicSkipDist=true`, RunicAutoTest); PASS refcheck 3 of 3 runs, 0 fatal
+  (Runic on the Steam 1.0.32 client and on `1.0/server`: 23,099 refs, 76 Harmony targets each; RunicAutoTest on the
+  client: 6,415 refs); PASS IL read of the built DLL, 4 of 4 patch methods (no roll in the fill postfix; creator check
+  before the roll in the tick). NOT ASSESSED: autotest phase M (0 of 8 checks run) and server smoke (Linux-only
+  launchers), HearthShare hook binding (no HearthShare DLL here), design check D2w.1-4, fold, multiplayer.
+- **Next step:** run the autotest with `RUNIC_AUTOTEST_ONLY=M` and the server smoke on a machine that can launch them
+  (or decide on a Windows launcher), then the `mod-release` gate. Release is the owner's call.
+- **Blocked on:** an in-game run (owner or a Linux box).
+- **Not covered:** a chest with no creator at all (`spawn` devcommand, a build mod that never calls SetCreator or
+  writes it a frame late); loot already inside chests placed before 0.2.2 stays.
+- **Open questions for the owner:** (1) tablets blocked in built chests too, OK? (2) sync floor 0.2.2 = everyone updates
+  with the server, OK? (3) add a README.src.md line at release? (4) may the autotest run on this Windows client?
+- **Files in progress:** none (the 11 .sh/.py "modified" entries are Windows exec-bit loss; never commit them).
 <!-- /CHECKPOINT -->
 
 **Paused 2026-11-17 (end of day), to be tested by the user at a later date.** The libs-Tools mirror is complete and builds

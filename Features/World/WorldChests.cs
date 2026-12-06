@@ -78,7 +78,8 @@ namespace Wub_Runic.Features.World
             if (zdo == null) return;
             if (Said.Count > 4096) Said.Clear();
             if (!Said.Add(zdo.m_uid)) return;
-            RunicConfig.LogDebug($"World: chest {global::Utils.GetPrefabName(c.gameObject)} at {c.transform.position:F0} was built by a player " +
+            string chest = global::Utils.GetPrefabName(c.gameObject);   // not inside the braces: "::" reads as a format colon there
+            RunicConfig.LogDebug($"World: chest {chest} at {c.transform.position:F0} was built by a player " +
                                  $"(creator {zdo.GetLong(ZDOVars.s_creator, 0L)}): no Runic loot ({why}).");
         }
 
