@@ -18,9 +18,10 @@
   methods (chest guard order; glow layers behind `ItemGlowOn`, default false); PASS README forge to a scratch folder
   (exit 0, 35 badges unchecked). NOT ASSESSED: autotest (phases M, E, L3) and server smoke (Linux-only launchers), the
   owner's eye on the new look, HearthShare hook binding, fold, design check D2w.1-4 + D3c.g1-3, multiplayer.
-- **Next step:** an in-game look by the owner (inscribed sword + armor) and an autotest run on a machine that can launch
-  it; then the `mod-release` gate, fold and upload, on the owner's word only.
-- **Blocked on:** the owner's look in game and go-ahead. Chests with no creator at all (`spawn`) stay uncovered.
+- **Next step (owner 2026-12-06: "queue auto tester for changed portion only"):** when the lane is free and no Valheim
+  client runs: `powershell -File toolsunic-autotestun-autotest.ps1 -Only BELM` (B = setup, E weapon look, L armor +
+  look shots, M chests; Windows launcher, dry run PASS). Then the owner's look, the `mod-release` gate, fold, upload.
+- **Blocked on:** the lane (a Valheim client was running at 06:21 EST). Chests with no creator (`spawn`) stay uncovered.
 - **Open questions for the owner:** (1) tablets blocked in built chests too? (2) sync floor 0.2.2? (3) is the armor that
   looked bad class armor or vanilla armor, and should class glyph lines still take the wearer's colour? (4) may the
   autotest run on this Windows client (it would write to the real saves folder)?

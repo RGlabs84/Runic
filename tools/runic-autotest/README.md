@@ -15,7 +15,8 @@ The plugin does nothing unless `RUNIC_AUTOTEST_OUT` is set, and it never ships. 
 | `src/AutoTest.cs` | Plugin entry, results, the Flat runner, watchdog, quit, mute, screenshots, error capture |
 | `src/WorldEntry.cs` | Character, world (seed `RunicTest01`), loading without the menus, the test spot, helpers |
 | `src/PhasesABC.cs`, `src/PhaseD.cs`, `src/PhasesEFGH.cs`, `src/PhaseI.cs`, `src/PhaseJ.cs`, `src/PhaseK.cs`, `src/PhaseL.cs`, `src/PhaseM.cs` (0.2.2: chest loot only in world-made chests) | The phases |
-| `run-autotest.sh` | The launcher |
+| `run-autotest.sh` | The launcher (Linux) |
+| `run-autotest.ps1` | The launcher on Windows (2026-12-06). No throwaway HOME there: the test character `runicautotest` and world `RunicAutoTest` go into the REAL saves folder, and the game's registry settings are exported before the run and imported back after it. `-Only BELM` runs chosen phases (E and L need B), `-Dry` starts nothing |
 
 ## Running it
 
