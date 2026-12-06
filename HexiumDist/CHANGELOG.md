@@ -9,6 +9,10 @@ Rune tablets and Rune Shards come only from chests the world made. Built for Val
   chest placed that way rolled tablets and shards. Now only chests the world generated roll them, whoever opens them, and
   with per-player loot mods such as HearthShare too.
 - Odds and amounts are unchanged, and so is which world chests roll. Loot already inside a chest stays there.
+- **Carved gear keeps its own look.** The glow lit the whole weapon or armor piece, not a rune on it, and washed it out.
+  It is now off: a carved item looks as it did before, and its rune shows as the rune particles on the weapon, the colour
+  of its swing trail, the spray of runes on a burst and the sparks round a full class set, all in your chosen colour.
+  The old glow is the local setting "Item Glow" under Inscriptions - Client, for those who want it back.
 
 ## 0.2.1 (2026-12-02)
 

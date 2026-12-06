@@ -61,3 +61,6 @@ D2w.1	not_assessed	Features/World/ChestTablets.cs:89	needs autotest phase M (M2,
 D2w.2	not_assessed	Features/World/ChestTablets.cs:56	needs autotest phase M (M1) in game	The fill adds no Runic loot; the owner's next tick pays the roll after reading the creator
 D2w.3	not_assessed	Features/World/HearthShareCompat.cs:65	needs autotest phase M (M6); a run with HearthShare itself	HearthShare's personal shares skip a player-built chest (ZDO looked up at the roll's position)
 D2w.4	not_assessed	Features/World/ChestTablets.cs:103	needs autotest phase M (M1, M5) and a dedicated server with a client	World chests roll as before: same odds, same chests, one roll each
+D3c.g1	not_assessed	Features/Inscriptions/InscriptionGlow.cs:133	needs autotest phase E + the owner's eye in game	With Item Glow off (default) an inscribed weapon, shield or bow keeps its own materials; rune particles and trail colour stay
+D3c.g2	not_assessed	Features/Inscriptions/InscriptionSync.cs:466	needs autotest phase L (L3) + the owner's eye in game	With Item Glow off (default) inscribed armor keeps its own look; burst spray and class-set sparks stay
+D3c.g3	not_assessed	Features/Inscriptions/InscriptionsFeature.cs:98	needs an in-game flip of the setting	Item Glow on brings the old glow back, live, for that client only

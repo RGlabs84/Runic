@@ -8,7 +8,8 @@ namespace Wub_Runic.Features.Inscriptions
     /// <summary>
     /// Inscriptions (DESIGN.md §3, §3b-3d): the Inscribe panel at the Runic station (cost = vanilla requirements, chests
     /// count when a chest mod is present), Runic Charge from hits/blocks with an inscribed item, the armor charge from hits
-    /// TAKEN, the bursts when they fill, the glow every peer sees (always in the WEARER's chosen colour, never the aett's),
+    /// TAKEN, the bursts when they fill, the rune effects every peer sees (always in the WEARER's chosen colour, never the
+    /// aett's; since 0.2.2 the glow on the item's own surface is off unless the local Item Glow setting is on),
     /// the tooltip and slot badges, and carrying the inscription across forge upgrades (trap 10).
     /// Ported from YggdrasilsReckoning/Runecrafting (Imbues, CombatHooks, ImbueSync, ImbueUi, WeaponDress).
     /// </summary>
@@ -36,8 +37,19 @@ namespace Wub_Runic.Features.Inscriptions
         internal static ConfigEntry<float> BurstSkillXp;
 
         // ---- local (visuals) ----
+        internal static ConfigEntry<bool> ItemGlow;
         internal static ConfigEntry<float> GlowIntensity;
         internal static ConfigEntry<bool> RuneParticles;
+
+        /// <summary>
+        /// 0.2.2 (owner 2026-12-06): OFF by default. The glow lit and tinted the item's own surface (emission on every
+        /// material, a metal tint, vanilla's upgrade sheath recoloured, a point light; on armor the whole piece). Almost no
+        /// vanilla item has an emission mask, so that lit the WHOLE model, not a rune on it, and washed the item out. The
+        /// same lesson as AwayFromHome's Keeper Stone ("no mask, no glow": an unmasked glow reads as an object made of
+        /// light, and dimming it only makes a paler one). Off = an inscribed item looks exactly as it did before it was
+        /// inscribed; the runes show as effects around it (rune particles, swing-trail colour, burst spray, set sparks).
+        /// </summary>
+        internal static bool ItemGlowOn => ItemGlow != null && ItemGlow.Value;
 
         /// <summary>Runes moving on inscribed hand items (Core RuneBlade). The glow tones down while on.</summary>
         internal static bool RuneParticlesOn => RuneParticles == null || RuneParticles.Value;
@@ -75,8 +87,12 @@ namespace Wub_Runic.Features.Inscriptions
             BurstSkillXp = RunicConfig.Synced(section, "Burst Skill XP", 0.1f,
                 "Aett skill experience gained each time an inscription bursts (a trickle; casting is the main source).");
 
+            ItemGlow = RunicConfig.Local("Inscriptions - Client", "Item Glow", false,
+                "Off (default since 0.2.2): an inscribed weapon, shield, bow or armor piece keeps its own look, and its rune shows as " +
+                "rune particles, the swing-trail colour, the burst spray and the class-set sparks. On: the old glow, which lights and " +
+                "tints the item's own surface (yours and other players'); on most items that washes the whole model out.");
             GlowIntensity = RunicConfig.Local("Inscriptions - Client", "Glow Intensity", 1f,
-                "Brightness of the inscription glow on weapons, shields, bows and armor (yours and other players'). 0 = off. " +
+                "Brightness of the item glow while Item Glow is on. 0 also switches off the burst spray and the class-set sparks. " +
                 "The colour is the wearer's own pick in the spellbook.");
             RuneParticles = RunicConfig.Local("Inscriptions - Client", "Rune Particles", true,
                 "Runes dripping, swirling or flying off inscribed weapons, shields and bows in hand (yours and other players'). Each rune moves its own way and grows busier as Runic Charge fills.");

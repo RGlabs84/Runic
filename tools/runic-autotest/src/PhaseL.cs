@@ -62,6 +62,22 @@ namespace RunicAutoTest
 
             // ---- L3 armor charge from hits taken
             yield return LDressSet(RunicClass.Paladin, 1, given);
+            // 0.2.2: with Item Glow off (the default) inscribed armor keeps its own materials (no per-wearer glow clones).
+            VisEquipment vis = p.m_visEquipment;
+            var worn = new List<GameObject>();
+            if (vis != null)
+            {
+                if (vis.m_helmetItemInstance != null) worn.Add(vis.m_helmetItemInstance);
+                if (vis.m_chestItemInstances != null) worn.AddRange(vis.m_chestItemInstances.Where(g => g != null));
+                if (vis.m_legItemInstances != null) worn.AddRange(vis.m_legItemInstances.Where(g => g != null));
+            }
+            int armorLit = worn.Count(g => g.GetComponent<ArmorGlow>() != null);
+            int armorClones = worn.SelectMany(g => g.GetComponentsInChildren<Renderer>(true)).Where(r => r != null && !(r is ParticleSystemRenderer))
+                .SelectMany(r => r.sharedMaterials).Count(m => m != null && (m.name.EndsWith("_Worn", StringComparison.Ordinal) || m.name.EndsWith("_RunicArmor", StringComparison.Ordinal)));
+            bool armorGlowOn = InscriptionsFeature.ItemGlowOn;
+            Check(worn.Count > 0 && (armorGlowOn ? armorLit > 0 : armorLit == 0 && armorClones == 0),
+                armorGlowOn ? "L3 inscribed armor is lit (Item Glow on)" : "L3 inscribed armor keeps its own materials (Item Glow off)",
+                $"Item Glow {(armorGlowOn ? "on" : "off")}; {worn.Count} armor instances, {armorLit} with ArmorGlow, {armorClones} glow material clone(s)");
             yield return LSpawnAttacker();
             int needed = ArmorCharge.HitsNeeded();
             var steps = new List<int>();

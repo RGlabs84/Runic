@@ -7,6 +7,10 @@ using Wub_Runic.Core.Vfx;
 namespace Wub_Runic.Features.Inscriptions
 {
     /// <summary>
+    /// 0.2.2: only while the local Item Glow setting is on (<see cref="InscriptionsFeature.ItemGlowOn"/>, off by default);
+    /// InscriptionDressState.SyncArmor does not dress armor otherwise, so an inscribed piece keeps its own look (a class
+    /// piece keeps the glyph lines it was crafted with).
+    ///
     /// The glow on one worn armor instance (a helmet, or a chest/legs attach instance), on every peer (DESIGN.md §3c).
     /// ALWAYS in the wearer's chosen colour (<see cref="RunicGlowColor.For"/>), brightening with the armor charge and
     /// flaring on the burst. Two looks:

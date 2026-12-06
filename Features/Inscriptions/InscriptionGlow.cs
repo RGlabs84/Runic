@@ -6,6 +6,10 @@ using Wub_Runic.Core;
 namespace Wub_Runic.Features.Inscriptions
 {
     /// <summary>
+    /// 0.2.2: the surface layers below (material clones, sheath, light) are built only while the local Item Glow setting is
+    /// on (<see cref="InscriptionsFeature.ItemGlowOn"/>, off by default: they lit the whole model). The swing-trail colour is
+    /// always applied on a hand item. With the setting off a sheathed item gets nothing at all.
+    ///
     /// The glow on one held or sheathed item instance, on every peer, in the WEARER's chosen colour (0.2.0, DESIGN.md §3c:
     /// <see cref="RunicGlowColor.For"/>, never the aett's colour) (port of the parts of
     /// YR WeaponDress.cs that matter here: own material clones with emission, vanilla's UpgraderGlow
@@ -33,6 +37,7 @@ namespace Wub_Runic.Features.Inscriptions
 
             RuneGlow existing = instance.GetComponent<RuneGlow>();
             if (existing != null) existing.Undress();
+            if (!hand && !InscriptionsFeature.ItemGlowOn) return null;   // nothing to dress: a sheathed item has no trail
 
             RuneGlow g = instance.AddComponent<RuneGlow>();
             g.Tint = colour;
@@ -102,6 +107,8 @@ namespace Wub_Runic.Features.Inscriptions
         internal Color Tint;
         internal bool Hand;
         internal int Quality;
+        /// <summary>True when this dress lit the item's own surface (built with Item Glow on).</summary>
+        internal bool Surface;
 
         private readonly List<Renderer> _renderers = new List<Renderer>();
         private readonly List<Material[]> _originals = new List<Material[]>();
@@ -128,13 +135,16 @@ namespace Wub_Runic.Features.Inscriptions
             _root.transform.SetParent(transform, false);
 
             Color tint = Tint;
-            CloneMaterials(tint);
-            Sheath(tint);
-            if (Hand)
+            // The item's own surface is touched only with Item Glow on (0.2.2). Off, the lists below stay empty and
+            // SetCharge has nothing to drive.
+            Surface = InscriptionsFeature.ItemGlowOn;
+            if (Surface)
             {
-                AddLight(tint);
-                TintTrails(tint);
+                CloneMaterials(tint);
+                Sheath(tint);
+                if (Hand) AddLight(tint);
             }
+            if (Hand) TintTrails(tint);
         }
 
         /// <summary>0..1 Runic Charge. Base glow is always on; it brightens (and washes a little toward white) as the charge

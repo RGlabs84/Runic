@@ -96,6 +96,15 @@ namespace RunicAutoTest
             Check(eq && blade != null && blade._rune == rune.Id, "RuneBlade on the held sword",
                 $"equipped {eq}, right-hand instance {(held != null ? held.name : "none")}, RuneBlade {(blade != null ? "rune " + blade._rune : "MISSING")}, " +
                 $"RuneGlow {(held != null && held.GetComponent<RuneGlow>() != null)}, player ZDO {RunicIds.ZdoInscribed} {PlayerZdo?.GetInt(RunicIds.ZdoInscribed)}");
+            // 0.2.2: with Item Glow off (the default) the inscribed item keeps its own materials; the rune shows as particles.
+            int recoloured = held == null ? -1 : held.GetComponentsInChildren<Renderer>(true)
+                .Where(r => r != null && !(r is ParticleSystemRenderer))
+                .SelectMany(r => r.sharedMaterials).Count(m => m != null && m.name.EndsWith("_RunicInscr", StringComparison.Ordinal));
+            RuneGlow glow = held != null ? held.GetComponent<RuneGlow>() : null;
+            bool glowOn = InscriptionsFeature.ItemGlowOn;
+            Check(held != null && (glowOn ? recoloured > 0 : recoloured == 0 && (glow == null || !glow.Surface)),
+                glowOn ? "inscribed sword is lit (Item Glow on)" : "inscribed sword keeps its own materials (Item Glow off)",
+                $"Item Glow {(glowOn ? "on" : "off")}; {recoloured} recoloured material(s); RuneGlow {(glow == null ? "none" : glow.Surface ? "with surface layers" : "trail colour only")}");
             Face(Fwd);
             yield return Sec(1f);
             yield return Shot("E-inscribed-sword", null);

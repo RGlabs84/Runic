@@ -255,7 +255,8 @@ namespace Wub_Runic.Features.Inscriptions
     /// RuneBlade.Apply only rebuilds its particles when the rune changes (charge is a cheap re-tune).
     /// Rune particles go on HAND items only (weapon, shield, bow/crossbow): a sheathed item keeps just
     /// the dimmed glow. 0.2.0: also the three armor slots, the burst flare (a charge dropping to 0 on any peer) and the
-    /// class set's sparks. Every colour is the wearer's.</summary>
+    /// class set's sparks. Every colour is the wearer's. 0.2.2: the glow on the item's own surface (weapons and armor) is
+    /// built only with the local Item Glow setting on; a slot is re-dressed when that setting flips.</summary>
     public sealed class InscriptionDressState : MonoBehaviour
     {
         private const float FlareSeconds = 0.8f;
@@ -263,6 +264,9 @@ namespace Wub_Runic.Features.Inscriptions
         private readonly RuneDef[] _runes = new RuneDef[4];
         private readonly GameObject[] _instances = new GameObject[4];
         private readonly RuneGlow[] _glows = new RuneGlow[4];
+        // The Item Glow setting each slot was last dressed under: flipping it in the config re-dresses the slot.
+        private readonly bool[] _surface = new bool[4];
+        private readonly bool[] _armorSurface = new bool[3];
         private readonly bool[] _bladed = new bool[4];
         private readonly bool[] _broken = new bool[4];   // threw once on this instance: leave it bare
         private readonly RuneDef[] _bladeRune = new RuneDef[4];
@@ -325,7 +329,8 @@ namespace Wub_Runic.Features.Inscriptions
         internal bool Sync(int slot, RuneDef rune, GameObject instance, bool hand, int quality, float fraction, Color colour, float flare)
         {
             bool sameInstance = _instances[slot] == instance;
-            if (sameInstance && _runes[slot] == rune)
+            bool surface = InscriptionsFeature.ItemGlowOn;
+            if (sameInstance && _runes[slot] == rune && _surface[slot] == surface)
             {
                 if (_glows[slot] != null) _glows[slot].SetCharge(fraction, colour, flare);
                 return Runes(slot, rune, instance, hand, fraction, colour);
@@ -348,6 +353,7 @@ namespace Wub_Runic.Features.Inscriptions
             _broken[slot] = false;
             _instances[slot] = instance;
             _runes[slot] = rune;
+            _surface[slot] = surface;
 
             if (rune != null && instance != null)
             {
@@ -437,7 +443,8 @@ namespace Wub_Runic.Features.Inscriptions
         internal bool SyncArmor(int slot, RuneDef rune, VisEquipment vis, Color colour, float level, float flare)
         {
             List<GameObject> now = InstancesOf(vis, slot);
-            bool same = _armorRunes[slot] == rune && SameInstances(_armorInstances[slot], now);
+            bool surface = InscriptionsFeature.ItemGlowOn;
+            bool same = _armorRunes[slot] == rune && _armorSurface[slot] == surface && SameInstances(_armorInstances[slot], now);
             if (same)
             {
                 foreach (ArmorGlow g in _armorGlows[slot])
@@ -450,10 +457,13 @@ namespace Wub_Runic.Features.Inscriptions
                 if (g != null) { g.Undress(); changed = true; }
             _armorGlows[slot].Clear();
             _armorRunes[slot] = rune;
+            _armorSurface[slot] = surface;
             _armorInstances[slot].Clear();
             _armorInstances[slot].AddRange(now);
 
-            if (rune != null)
+            // 0.2.2: armor is lit only with Item Glow on. Off, the piece keeps its own look; the burst spray and the
+            // class-set sparks (below) are the armor's rune effects.
+            if (rune != null && surface)
                 foreach (GameObject go in now)
                 {
                     ArmorGlow g = ArmorGlow.Dress(go, colour, level, flare);

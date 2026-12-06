@@ -145,7 +145,8 @@ spellbook loadout are never lost.
   fires**, and the charge resets.
   - Bows and crossbows count arrow/bolt hits.
   - Shields count blocks and parries.
-- **The charge level shows as a glow on the item, visible to every player** (§7).
+- **The charge level shows on the item, visible to every player** (§7): the rune particles on a held weapon, shield or bow
+  grow busier as it fills (0.2.2: no longer a glow on the item's surface, see §3c).
 - **Inscription cost** is **Rune Shards** plus vanilla materials from the matching biome.
   - There is one shard per biome tier, e.g. "Black Forest Rune Shard".
   - **The rune's tier sets the shard tier,** whatever the item. Inscribing Sowilo (T8) needs Deep North
@@ -278,6 +279,19 @@ The owner approved all of this on 2026-11-27. The plan page is https://claude.ai
 
 ### 3c. Gear VFX and the one glow colour
 
+- **0.2.2 (owner 2026-12-06): the glow on the item itself is OFF by default.** "After imbuing a weapon and armor the glow
+  isn't working right and it makes the object look like crap; keep the rune effect, lose the glow."
+  - Why it looked bad: almost no vanilla item has an emission mask, so the glow (emission on every material, a metal
+    tint, vanilla's upgrade sheath recoloured, a point light; on armor the whole piece) lit the WHOLE model. AwayFromHome's
+    Keeper Stone hit the same wall: **no mask, no glow** (an unmasked glow reads as an object made of light, and dimming
+    it only makes a paler one).
+  - **Kept, in the wearer's colour:** rune particles on held weapons, shields and bows; the swing-trail colour; the spray
+    of runes on a burst (weapon and armor); the class-set sparks. An inscribed item otherwise looks exactly as it did.
+  - **A class armor piece keeps the glyph lines it was crafted with** (its class colour); inscribing no longer recolours
+    or brightens them.
+  - The old glow is the LOCAL setting "Item Glow" (Inscriptions - Client, default off). The bullets below marked (glow)
+    describe it and apply only while it is on. A slot is re-dressed when the setting flips.
+
 - **One colour per player** for ALL their inscribed gear: armor, weapons, bows and shields. That covers the charge glow, the
   burst flare and the class-set sparks, whatever runes are on the gear. The owner's words: "no blue head with red chest and
   purple pants".
@@ -286,12 +300,12 @@ The owner approved all of this on 2026-11-27. The plan page is https://claude.ai
   Every peer draws the WEARER's colour (`RunicGlowColor.For(character)`).
 - **Aett colours** stay for spell VFX and UI text, but never for gear glow.
 - **Runic class armor** (Mage, SpellSword, Paladin):
-  - The existing glyph lines (their emission maps) light in the chosen colour.
-  - The glow brightens in 5 steps with the armor charge and flares on the burst.
+  - (glow) The existing glyph lines (their emission maps) light in the chosen colour.
+  - (glow) The glow brightens in 5 steps with the armor charge and flares on the burst.
   - A full inscribed class set (helmet, chest and legs of one class) adds slow rune sparks rising while the charge is full.
-- **Vanilla and other armor:** a soft emissive glow in the chosen colour on the piece's own material, plus the same steps
-  and flare. No sparks.
-- **Weapons:** today's glow and charge visuals switch from the aett colour to the chosen colour.
+- **Vanilla and other armor:** (glow) a soft emissive glow in the chosen colour on the piece's own material, plus the same
+  steps and flare. No sparks.
+- **Weapons:** (glow) today's glow and charge visuals switch from the aett colour to the chosen colour.
 - **Visual intensity** stays a local setting.
 - **Everything is read from ZDO values** in `VisEquipment.UpdateEquipmentVisuals`. Nothing is sent every frame.
 - **Look approval:** before release the owner gets screenshots of each class at T1 and T4, in sample colours, at every charge
