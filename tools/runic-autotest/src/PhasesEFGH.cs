@@ -98,7 +98,7 @@ namespace RunicAutoTest
                 $"RuneGlow {(held != null && held.GetComponent<RuneGlow>() != null)}, player ZDO {RunicIds.ZdoInscribed} {PlayerZdo?.GetInt(RunicIds.ZdoInscribed)}");
             // 0.2.2: with Item Glow off (the default) the inscribed item keeps its own materials; the rune shows as particles.
             int recoloured = held == null ? -1 : held.GetComponentsInChildren<Renderer>(true)
-                .Where(r => r != null && !(r is ParticleSystemRenderer))
+                .Where(r => r != null)
                 .SelectMany(r => r.sharedMaterials).Count(m => m != null && m.name.EndsWith("_RunicInscr", StringComparison.Ordinal));
             RuneGlow glow = held != null ? held.GetComponent<RuneGlow>() : null;
             bool glowOn = InscriptionsFeature.ItemGlowOn;

@@ -8,19 +8,19 @@
   (`Features/World/WorldChests.cs`). Vanilla writes the creator AFTER the chest fills (1.0.32 Player.cs:3103 vs 3113),
   so the roll moved off the fill to the owner's next `CheckForChanges` tick (`ChestTablets`); `ChestLoot` and
   `HearthShareCompat` check their rolls too. Tablets as well as shards. `RunicSyncFloor` 0.1.0 -> 0.2.2.
-- **2. Item glow off, rune effects kept** (WRITTEN, NOT BUILT): the glow lit the whole model (no emission mask on vanilla
+- **2. Item glow off, rune effects kept** (BUILT, commit c843233): the glow lit the whole model (no emission mask on vanilla
   items; AwayFromHome's "no mask, no glow"). New LOCAL setting `Item Glow` (Inscriptions - Client, default off) gates the
   surface layers in `InscriptionGlow.cs` (material clones, sheath, light) and all of `ArmorGlow`; rune particles, trail
   colour, burst spray and set sparks stay. Class armor keeps its crafted glyph lines. README.src.md NEW IN block is 0.2.2.
-- **Checks 2026-12-06:** for change 1 only, on `bin/Runic.dll` md5 8e87368a (STALE: change 2 is newer than that DLL):
-  build 2 of 2, refcheck 3 of 3 (23,099 refs, 76 Harmony targets, 0 fatal), IL read 4 of 4, all PASS. Change 2: README
-  forge to a scratch folder PASS (exit 0, 35 badges unchecked); build, refcheck NOT ASSESSED (needs the build lane).
-  Both: autotest (phases M, E, L3) and server smoke NOT ASSESSED (Linux-only launchers); the owner's eye on the new
-  look NOT ASSESSED; HearthShare hook binding NOT ASSESSED; design check D2w.1-4, D3c.g1-3 not_assessed.
-- **Next step:** with the build lane: `dotnet build Runic.csproj -c Release -p:RunicSkipDist=true`, then
-  `dotnet build tools/runic-autotest/RunicAutoTest.csproj -c Release`, refcheck client + server. Then an in-game look by
-  the owner (inscribed sword + armor) before the `mod-release` gate, fold and upload.
-- **Blocked on:** the build lane; then the owner's look in game. Chests with no creator at all (`spawn`) stay uncovered.
+- **Checks 2026-12-06 (Windows, both changes, `bin/Runic.dll` 0.2.2 md5 8f375759, stale after any rebuild):** PASS build
+  2 of 2 projects, 0 errors / 0 warnings; PASS refcheck 3 of 3 runs, 0 fatal (Runic on the Steam 1.0.32 client and on
+  `1.0/server`: 23,102 refs, 76 Harmony targets each; RunicAutoTest on the client: 6,548 refs); PASS IL read 8 of 8
+  methods (chest guard order; glow layers behind `ItemGlowOn`, default false); PASS README forge to a scratch folder
+  (exit 0, 35 badges unchecked). NOT ASSESSED: autotest (phases M, E, L3) and server smoke (Linux-only launchers), the
+  owner's eye on the new look, HearthShare hook binding, fold, design check D2w.1-4 + D3c.g1-3, multiplayer.
+- **Next step:** an in-game look by the owner (inscribed sword + armor) and an autotest run on a machine that can launch
+  it; then the `mod-release` gate, fold and upload, on the owner's word only.
+- **Blocked on:** the owner's look in game and go-ahead. Chests with no creator at all (`spawn`) stay uncovered.
 - **Open questions for the owner:** (1) tablets blocked in built chests too? (2) sync floor 0.2.2? (3) is the armor that
   looked bad class armor or vanilla armor, and should class glyph lines still take the wearer's colour? (4) may the
   autotest run on this Windows client (it would write to the real saves folder)?

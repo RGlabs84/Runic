@@ -72,7 +72,7 @@ namespace RunicAutoTest
                 if (vis.m_legItemInstances != null) worn.AddRange(vis.m_legItemInstances.Where(g => g != null));
             }
             int armorLit = worn.Count(g => g.GetComponent<ArmorGlow>() != null);
-            int armorClones = worn.SelectMany(g => g.GetComponentsInChildren<Renderer>(true)).Where(r => r != null && !(r is ParticleSystemRenderer))
+            int armorClones = worn.SelectMany(g => g.GetComponentsInChildren<Renderer>(true)).Where(r => r != null)
                 .SelectMany(r => r.sharedMaterials).Count(m => m != null && (m.name.EndsWith("_Worn", StringComparison.Ordinal) || m.name.EndsWith("_RunicArmor", StringComparison.Ordinal)));
             bool armorGlowOn = InscriptionsFeature.ItemGlowOn;
             Check(worn.Count > 0 && (armorGlowOn ? armorLit > 0 : armorLit == 0 && armorClones == 0),
