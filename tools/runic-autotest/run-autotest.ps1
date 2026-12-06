@@ -14,7 +14,8 @@
 #     the window size there, so the key is exported before the run and imported back after it.
 #   - One heavy job at a time on this machine (no heavy.sh here): run it only when no build, server or other client runs.
 #
-# -Only: phase letters to run after A (boot) and W (world), e.g. BELM. Phases E and L need B (it grants the runes).
+# -Only: phase letters to run after A (boot) and W (world), e.g. BEGLM. Phases E and L need B (it grants the runes), and
+#        L also needs G (the station's extensions: armor runes need station level 6). Found the hard way, 2026-12-06.
 # -WaitForIdleSeconds: queue behind other heavy jobs. Wait up to this long until no Valheim client or server and no
 #        dotnet build/test has been running for a full minute, then start. Without it a running client is refused at once.
 # -ExtraPlugins: other mods to load with Runic (a compat run, or one run that exercises two mods): plugin folders or
@@ -212,9 +213,12 @@ if ($strays.Count -gt 0 -and -not (Test-Path $doneFile)) {
 
 # ---- put the settings back, collect, report
 if ($prefsSaved) {
-    & reg.exe import $prefsFile | Out-Null   # no stderr redirect: reg prints its success line there, and PS 5.1 would throw
-    if ($LASTEXITCODE -eq 0) { "settings put back from prefs-before.reg" | Tee-Object -FilePath (Join-Path $Out "prefs-check.txt") }
-    else { "SETTINGS NOT PUT BACK: reg import failed; the saved copy is $prefsFile" | Tee-Object -FilePath (Join-Path $Out "prefs-check.txt") }
+    # Through cmd with its own redirect: reg prints its success line on stderr, and PowerShell 5.1 turns a native
+    # program's stderr into an error record whenever the caller redirects this script's output.
+    & cmd.exe /c "reg.exe import `"$prefsFile`" >nul 2>&1"
+    $prefsNote = if ($LASTEXITCODE -eq 0) { "settings put back from prefs-before.reg" } else { "SETTINGS NOT PUT BACK: reg import failed; the saved copy is $prefsFile" }
+    Write-Output $prefsNote
+    $prefsNote | Out-File -Encoding utf8 -FilePath (Join-Path $Out "prefs-check.txt")
 }
 foreach ($pair in @(
         @((Join-Path $ProfileDir "BepInEx\LogOutput.log"), "LogOutput.log"),
