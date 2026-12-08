@@ -6,12 +6,12 @@
   Built: `Core/NinefallCompat.cs`, `WorldTiers.TierOf` step 2, `BossDrops.BossTier` fallback, version 0.2.3 with
   `RunicSyncFloor` 0.2.3, DESIGN-CHECK D4d.1-5, CHANGELOG 0.2.3 (unreleased), autotest phase N, `tools/ninefall-link-test`,
   `server-smoke.ps1 -ExtraPlugins`.
-- **Tests 2026-12-08 (Windows):** build 0 warnings / 0 errors; refcheck client + server OK (23129 refs, 76 Harmony
-  targets); link test PASS 8 of 8 with Ninefall.Core (4 of 4 stub checks without); server smoke PASS without and with
-  Ninefall.Core (0 errors, no link warning; the link is lazy, so an empty server never links). Autotest driver builds
-  0 / 0. NOT ASSESSED: the client autotest (full run and phase N): it takes over the screen and waits for the owner's go.
-- **Next step:** on the owner's go, `heavy.ps1 6G runic-client toolsunic-autotestun-autotest.ps1` without, then with
-  `-ExtraPlugins <Ninefall.Core.dll>`; record N1-N6 in DESIGN-CHECK; release through `mod-release` only on the owner's word.
+- **Tests 2026-12-08 (Windows, DLL md5 0b8e39d8):** build 0 warnings / 0 errors; refcheck client + server OK (23151
+  refs, 76 Harmony targets); link test PASS 10 of 10 with Ninefall.Core (S1-S4 guard, W1/W2 call sites, R1-R4 real API);
+  server smoke PASS alone and with Ninefall.Core (0 errors, no link warning; an empty server never links, so that proves
+  a clean start only). Autotest driver with phase N builds 0 / 0. NOT ASSESSED: the client autotest (needs the owner's go).
+- **Next step:** on the owner's go, `heavy.ps1 6G runic-client tools/runic-autotest/run-autotest.ps1` without, then with
+  `-ExtraPlugins <Ninefall.Core.dll>`; record N0-N7 in DESIGN-CHECK; release through `mod-release` only on the owner's word.
 - **Open for the owner:** (a) an off switch "Ninefall Link" (synced, server-locked, 9L) or none (built: none); (b) ship as
   0.2.3 alone or with the next feature release (built: 0.2.3). Earlier: Paladin T4 plate blooms white in sunlight; chests
   with no creator (`spawn`) stay uncovered.

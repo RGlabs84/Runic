@@ -7,7 +7,11 @@
 //                      N4 every "prefab=tier" pair in NinefallApi.BossPrefabs(): BossDrops.BossTier gives that tier
 //                      N5 a kill of each of those bosses that exists as a prefab: one set of its tier's tablets    (D4d.3)
 //                         (a boss not built yet stays NOT ASSESSED)
+//                         Only kill drops that appear during the kill are counted or removed. OnDeath also sets the
+//                         boss's vanilla defeat key in the test world; that world is the autotest's own.
 //   Both:              N6 a stub type whose ApiVersion is 2 is refused, nothing bound                               (D4d.4)
+//                      N7 a stub bound into NinefallCompat: TierOf and BossTier reach it for ids only the stub knows
+//                         (proves the fallback paths, which Ninefall's own data may not reach)        (D4d.2/3 wiring)
 // Partner ids and boss names are read from Ninefall at run time and never written into results (Runic is public).
 using System;
 using System.Collections;
@@ -17,6 +21,17 @@ using System.Reflection;
 using UnityEngine;
 using Wub_Runic.Core;
 using Wub_Runic.Features.World;
+
+namespace NinefallStubV1ForAutotest
+{
+    public static class NinefallApi
+    {
+        public const int ApiVersion = 1;
+        public const int PartnerBit = 1 << 20;
+        public static int RealmTier(Heightmap.Biome b) => (int)b == PartnerBit ? 6 : 0;
+        public static int BossTierByHash(int h) => h == 42 ? 3 : 0;
+    }
+}
 
 namespace NinefallStubV2ForAutotest
 {
@@ -40,9 +55,7 @@ namespace RunicAutoTest
 
         static int NBossTier(int prefabHash)
         {
-            var zdo = new ZDO();
-            zdo.m_prefab = prefabHash;
-            return BossDrops.BossTier(zdo);
+            return BossDrops.BossTier(prefabHash);
         }
 
         IEnumerator PhaseN()
@@ -111,6 +124,36 @@ namespace RunicAutoTest
 
             bool linked = NinefallCompat.Link(typeof(NinefallStubV2ForAutotest.NinefallApi), out var rt, out var bt);
             Check(!linked && rt == null && bt == null, "N6 a stub with ApiVersion 2 is refused, nothing bound", $"linked={linked}");
+
+            // N7: put the real link aside, bind the V1 stub as a successful link would, go through the real call sites, put it back.
+            bool? wasInstalled = NinefallCompat._installed;
+            bool wasTried = NinefallCompat._linkTried;
+            var wasRt = NinefallCompat._realmTier;
+            var wasBt = NinefallCompat._bossTierByHash;
+            try
+            {
+                bool ok1 = NinefallCompat.Link(typeof(NinefallStubV1ForAutotest.NinefallApi), out var srt, out var sbt);
+                NinefallCompat._installed = true;
+                NinefallCompat._linkTried = true;
+                NinefallCompat._realmTier = srt;
+                NinefallCompat._bossTierByHash = sbt;
+                var partnerBiome = (Heightmap.Biome)NinefallStubV1ForAutotest.NinefallApi.PartnerBit;
+                int partner = WastesCompat.IsWastes(partnerBiome) ? -1 : WorldTiers.TierOf(partnerBiome);
+                int meadows = WorldTiers.TierOf(Heightmap.Biome.Meadows);
+                int viaFallback = NBossTier(42);
+                int vanillaBoss = NBossTier("Eikthyr".GetStableHashCode());
+                Check(ok1 && (partner == 6 || partner == -1) && meadows == 1 && viaFallback == 3 && vanillaBoss == 1,
+                    "N7 TierOf and BossTier reach a linked API",
+                    $"stub linked={ok1}; stub partner id -> {(partner == -1 ? "skipped (that id is The Wastes here)" : partner.ToString())} (want 6), Meadows -> {meadows}, " +
+                    $"stub-only boss hash -> {viaFallback} (want 3), Eikthyr -> {vanillaBoss}");
+            }
+            finally
+            {
+                NinefallCompat._installed = wasInstalled;
+                NinefallCompat._linkTried = wasTried;
+                NinefallCompat._realmTier = wasRt;
+                NinefallCompat._bossTierByHash = wasBt;
+            }
             yield break;
         }
 
@@ -119,6 +162,7 @@ namespace RunicAutoTest
             Player p = Player.m_localPlayer;
             var expected = new HashSet<string>(RuneCatalog.All.Where(r => r.Tier == tier && !r.WastesOnly).Select(r => RunicIds.Tablet(r.Id)));
             Vector3 at = p.transform.position + p.transform.forward * 12f + Vector3.up;
+            var before = new HashSet<int>(UnityEngine.Object.FindObjectsByType<ItemDrop>(FindObjectsSortMode.None).Where(d => d != null).Select(d => d.GetInstanceID()));
             GameObject boss = Instantiate(prefab, at, Quaternion.identity);
             yield return new WaitForSeconds(1f);
             Character ch = boss != null ? boss.GetComponent<Character>() : null;
@@ -126,7 +170,7 @@ namespace RunicAutoTest
             ch.OnDeath();
             yield return new WaitForSeconds(2f);
             var dropped = UnityEngine.Object.FindObjectsByType<ItemDrop>(FindObjectsSortMode.None)
-                .Where(d => d != null && Vector3.Distance(d.transform.position, at) < 15f)
+                .Where(d => d != null && !before.Contains(d.GetInstanceID()) && Vector3.Distance(d.transform.position, at) < 15f)
                 .ToList();
             var names = dropped.Select(d => Utils.GetPrefabName(d.gameObject)).Where(nm => nm.StartsWith("Runic_Tablet_", StringComparison.Ordinal)).ToList();
             int right = names.Count(expected.Contains);

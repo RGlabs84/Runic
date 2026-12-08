@@ -4,6 +4,10 @@
 //   S2 a stub with no ApiVersion field: refused with one warning
 //   S3 no API type at all: refused with one warning
 //   S4 a stub whose ApiVersion is 1 (control): bound, and the delegates answer the stub's values
+//   W1 with the V1 stub bound into NinefallCompat: WorldTiers.TierOf gives the stub's tier for a non-vanilla id, and
+//      still the vanilla number for a vanilla biome the stub does not know                                 (D4d.2 wiring)
+//   W2 likewise BossDrops.BossTier: a hash only the stub knows gets the stub's tier (the fallback is reached), and a
+//      vanilla boss keeps the vanilla table's tier                                                         (D4d.3 wiring)
 //   R1 the real Ninefall.Core: bound, no warning                                                        (D4d.2/3 inputs)
 //   R2 every vanilla biome: Ninefall's tier equals Runic's vanilla number (so step 2 of TierOf changes no vanilla biome)
 //   R3 every other single-bit biome id Ninefall knows: reported with its tier (read from Ninefall, never hard-coded)
@@ -22,7 +26,7 @@ using Wub_Runic.Core;
 
 namespace NinefallStubV2 { public static class NinefallApi { public const int ApiVersion = 2; public static int RealmTier(Heightmap.Biome b) => 5; public static int BossTierByHash(int h) => 5; } }
 namespace NinefallStubNoVersion { public static class NinefallApi { public static int RealmTier(Heightmap.Biome b) => 5; public static int BossTierByHash(int h) => 5; } }
-namespace NinefallStubV1 { public static class NinefallApi { public const int ApiVersion = 1; public static int RealmTier(Heightmap.Biome b) => (int)b == 2 ? 6 : 0; public static int BossTierByHash(int h) => h == 42 ? 3 : 0; } }
+namespace NinefallStubV1 { public static class NinefallApi { public const int ApiVersion = 1; public const int PartnerBit = 1 << 20; public static int RealmTier(Heightmap.Biome b) => (int)b == PartnerBit ? 6 : 0; public static int BossTierByHash(int h) => h == 42 ? 3 : 0; } }
 
 namespace NinefallLinkTest
 {
@@ -47,7 +51,9 @@ namespace NinefallLinkTest
             AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
             {
                 string file = new AssemblyName(e.Name).Name + ".dll";
-                foreach (string dir in new[] { libs, runicDir, args.Length > 1 ? Path.GetDirectoryName(Path.GetFullPath(args[1])) : null })
+                // The game's own Managed folder last: libs-Tools does not carry every Unity module (SharedInternalsModule).
+                string managed = Environment.GetEnvironmentVariable("VALHEIM_MANAGED") ?? @"C:\Program Files (x86)\Steam\steamapps\common\Valheim\valheim_Data\Managed";
+                foreach (string dir in new[] { libs, runicDir, args.Length > 1 ? Path.GetDirectoryName(Path.GetFullPath(args[1])) : null, managed })
                     if (dir != null && File.Exists(Path.Combine(dir, file))) return Assembly.LoadFrom(Path.Combine(dir, file));
                 return null;
             };
@@ -75,8 +81,10 @@ namespace NinefallLinkTest
 
             warnings.Clear();
             ok = NinefallCompat.Link(typeof(NinefallStubV1.NinefallApi), out rt, out bt);
-            Check(ok && warnings.Count == 0 && rt != null && bt != null && rt((Heightmap.Biome)2) == 6 && rt(Heightmap.Biome.Meadows) == 0 && bt(42) == 3 && bt(7) == 0,
+            Check(ok && warnings.Count == 0 && rt != null && bt != null && rt((Heightmap.Biome)NinefallStubV1.NinefallApi.PartnerBit) == 6 && rt(Heightmap.Biome.Meadows) == 0 && bt(42) == 3 && bt(7) == 0,
                 "S4 ApiVersion 1 stub links (control)", $"linked={ok}, warnings={warnings.Count}");
+
+            RunWiring(rt, bt);
 
             if (args.Length < 2)
             {
@@ -87,6 +95,39 @@ namespace NinefallLinkTest
 
             SysConsole.WriteLine($"VERDICT: {(fail > 0 ? "FAIL" : notAssessed > 0 ? "NOT ASSESSED" : "PASS")}  ({pass} pass of {pass + fail} checks run, {notAssessed} not assessed)");
             return fail > 0 ? 1 : notAssessed > 0 ? 4 : 0;
+        }
+
+        /// <summary>W1/W2: bind the V1 stub straight into NinefallCompat (as a successful link would) and go through the real
+        /// call sites. The Wastes is not installed here, and WastesCompat is told so.</summary>
+        static void RunWiring(Func<Heightmap.Biome, int> rt, Func<int, int> bt)
+        {
+            WastesCompat._installed = false;   // not installed here; set so BepInEx's Chainloader (which needs a game) is not touched
+            NinefallCompat._installed = true;
+            NinefallCompat._linkTried = true;
+            NinefallCompat._realmTier = rt;
+            NinefallCompat._bossTierByHash = bt;
+            try
+            {
+                int partner = Wub_Runic.Features.World.WorldTiers.TierOf((Heightmap.Biome)NinefallStubV1.NinefallApi.PartnerBit);
+                int meadows = Wub_Runic.Features.World.WorldTiers.TierOf(Heightmap.Biome.Meadows);
+                int mistlands = Wub_Runic.Features.World.WorldTiers.TierOf(Heightmap.Biome.Mistlands);
+                Check(partner == 6 && meadows == 1 && mistlands == 6, "W1 TierOf reaches Ninefall's tier",
+                    $"stub partner id -> {partner} (want 6; 1 without the link), Meadows -> {meadows}, Mistlands -> {mistlands}");
+
+                int viaFallback = Wub_Runic.Features.World.BossDrops.BossTier(42);
+                int unknown = Wub_Runic.Features.World.BossDrops.BossTier(7);
+                int vanilla = Wub_Runic.Features.World.BossDrops.BossTier("Eikthyr".GetStableHashCode());
+                Check(viaFallback == 3 && unknown == 0 && vanilla == 1, "W2 BossTier reaches Ninefall's boss tier",
+                    $"stub-only hash -> {viaFallback} (want 3; 0 without the fallback), unknown -> {unknown}, Eikthyr -> {vanilla}");
+            }
+            finally
+            {
+                WastesCompat._installed = null;
+                NinefallCompat._installed = null;
+                NinefallCompat._linkTried = false;
+                NinefallCompat._realmTier = null;
+                NinefallCompat._bossTierByHash = null;
+            }
         }
 
         static void RunReal(string dll)

@@ -90,7 +90,7 @@ if (Test-Path $bepLog) {
     $engineLines = @($all | Where-Object { $_.Line -match $engineNoise -and $_.Line -notmatch "Runic|runic" })
     $errLines = @($all | Where-Object { -not ($_.Line -match $engineNoise -and $_.Line -notmatch "Runic|runic") })
     # A refused or broken Ninefall link is a warning, not an error: count it as one (DESIGN.md 4d).
-    $errLines += @(Select-String -Path $bepLog -Pattern "Runic: .*Ninefall.*(not found|not the supported|missing|could not link)")
+    $errLines += @(Select-String -Path $bepLog -Pattern "Runic: (.*Ninefall.*(not found|not the supported|missing)|could not link to Ninefall)")
 }
 Write-Output "==== ready=$ready"
 Write-Output "==== Runic lines (BepInEx log), first 40 of $($runicLines.Count)"

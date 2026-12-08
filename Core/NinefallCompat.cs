@@ -64,6 +64,9 @@ namespace Wub_Runic.Core
         private static void EnsureLinked()
         {
             if (_linkTried) return;
+            // Only once the world exists (the same rule as Installed): by then every plugin has loaded and has its instance,
+            // so a miss is real. Before that, answer 0 and try again on a later call.
+            if (ZNet.instance == null && ObjectDB.instance == null) return;
             _linkTried = true;
             if (Link(FindApiType(), out _realmTier, out _bossTierByHash))
                 Plugin.Log.LogInfo($"Runic: linked to Ninefall's API v{SupportedApi} (realm tiers and realm bosses).");
