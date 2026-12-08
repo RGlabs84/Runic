@@ -44,7 +44,7 @@ namespace Wub_Runic.Features.Inscriptions
                 __result +=
                     $"\n\n<color=#{hex}>{(armor ? "$runic_inscr_tooltip_armor" : "$runic_inscr_tooltip")}: {rune.Label} ({rune.NameToken})</color>" +
                     $"\n{InscriptionsFeature.AettName(rune.Aett)} · T{rune.Tier}" +
-                    $"\n{(armor ? "$runic_inscr_burst_armor" : "$runic_inscr_burst")}: <color=#{hex}>{rune.BurstText}</color>" +
+                    $"\n{(armor ? "$runic_inscr_burst_armor" : "$runic_inscr_burst")}: <color=#{hex}>{rune.BurstTextToken}</color>" +
                     $"\n<color=orange>{needed}</color> {charge}" +
                     (armor ? "\n$runic_inscr_armor_note" : "") +
                     spellBound;

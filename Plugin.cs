@@ -42,6 +42,7 @@ namespace Wub_Runic
             var patchTypes = new List<Type>(CorePatchTypes);
             patchTypes.AddRange(LoadFeatures());
             ApplyPatches(patchTypes);
+            RunicWords.Setup();   // 9L: the features' English is in; load the languages, log them, write the template
 
             Log.LogInfo($"{Name} {RunicBuild.Version} loaded ({Features.Count} features: {string.Join(", ", Features.Select(f => f.Name))}).");
         }

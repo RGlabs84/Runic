@@ -134,6 +134,14 @@ namespace RunicAutoTest
         {
             Player p = Player.m_localPlayer;
             foreach (var it in p.GetInventory().GetAllItems().Where(i => i.m_equipped && ItemRunes.IsArmor(i)).ToList()) p.UnequipItem(it, false);
+            // The previous set this phase gave goes back now, not at the end: in a full run (phases C to K before L) the 32-slot
+            // inventory filled up after a few sets, and the next pieces and their inscription materials could not be given
+            // (2026-12-08, results-20261208-100156-full: "could not be given", "You lack the materials").
+            foreach (var it in given.Where(i => i != null && ItemRunes.IsArmor(i) && !i.m_equipped && p.GetInventory().ContainsItem(i)).ToList())
+            {
+                p.GetInventory().RemoveItem(it);
+                given.Remove(it);
+            }
             foreach (var (slot, rune) in LArmorRunes)
             {
                 ItemDrop.ItemData piece = Give(RunicIds.Armor(cls, tier, slot), 1);

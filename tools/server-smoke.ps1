@@ -45,6 +45,12 @@ foreach ($x in $extras) {
     Copy-Item -Recurse -Force -Path $x -Destination (Join-Path $Prof "BepInEx\plugins")
     Write-Output "smoke: extra plugin $x"
 }
+# 9L (0.3.0): a test override (a language Runic does not ship, one key) and a broken file beside it. The override must
+# load and count as an 11th language; the broken file must be skipped with a warning, never an error.
+$trDir = Join-Path $Prof "BepInEx\config\Runic\Translations\Swedish"
+New-Item -ItemType Directory -Force -Path $trDir | Out-Null
+[System.IO.File]::WriteAllText((Join-Path $trDir "smoke-override.json"), "{`n  ""runic_spellbook"": ""Runisk trollbok""`n}`n", (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText((Join-Path $trDir "smoke-broken.json"), "{ ""runic_spellbook"": ", (New-Object System.Text.UTF8Encoding($false)))
 
 $used = @(Get-NetUDPEndpoint -ErrorAction SilentlyContinue | ForEach-Object LocalPort)
 $Port = @(2530, 2532, 2534, 2536) | Where-Object { $used -notcontains $_ -and $used -notcontains ($_ + 1) } | Select-Object -First 1
@@ -106,9 +112,22 @@ $why = ""
 if (-not (Test-Path $bepLog)) { $why = "no BepInEx log: BepInEx never started" }
 elseif (-not $ready) { $why = "the world never came up within $WaitSeconds s" }
 elseif ($runicLines.Count -eq 0) { $why = "no Runic line in the log: the plugin never loaded" }
+# 9L lines (0.3.0): the language count, the override, the broken file, and the template for translators.
+$locLine = if (Test-Path $bepLog) { @(Select-String -Path $bepLog -Pattern "Localization: \d+ languages") | Select-Object -First 1 } else { $null }
+$template = Join-Path $Prof "BepInEx\config\Runic\Translations\TEMPLATE-English.json"
+$l10n = @(
+    @{ ok = ($locLine -ne $null -and $locLine.Line -match "Localization: 11 languages"); what = "log says 11 languages (English, 9 built in, the test override): $(if ($locLine) { $locLine.Line.Trim() } else { 'no Localization line' })" },
+    @{ ok = (Test-Path $bepLog) -and [bool](Select-String -Path $bepLog -Pattern "translation override loaded: Swedish/smoke-override.json" -Quiet); what = "the test override loaded" },
+    @{ ok = (Test-Path $bepLog) -and [bool](Select-String -Path $bepLog -Pattern "\[Warning.*translation override .*smoke-broken.json skipped" -Quiet); what = "the broken file skipped with a warning" },
+    @{ ok = (Test-Path $template); what = "TEMPLATE-English.json written ($template)" }
+)
+$l10nFail = @($l10n | Where-Object { -not $_.ok })
+Write-Output "==== 9L: $($l10n.Count - $l10nFail.Count) of $($l10n.Count) pass"
+$l10n | ForEach-Object { Write-Output "     $(if ($_.ok) { 'PASS' } else { 'FAIL' })  $($_.what)" }
+if (Test-Path $template) { Copy-Item -Force -Path $template -Destination (Join-Path $Out "TEMPLATE-English.json") }
 $newer = @(Get-ChildItem -Path (Join-Path $Mod "Core"), (Join-Path $Mod "Features") -Recurse -Filter *.cs |
     Where-Object { $_.LastWriteTimeUtc -gt (Get-Item $RunicDll).LastWriteTimeUtc })
-if ($errLines.Count -gt 0) { $verdict = "FAIL" } elseif ($why) { $verdict = "NOT ASSESSED" } else { $verdict = "PASS" }
+if ($errLines.Count -gt 0 -or ($ready -and $l10nFail.Count -gt 0)) { $verdict = "FAIL" } elseif ($why) { $verdict = "NOT ASSESSED" } else { $verdict = "PASS" }
 Write-Output "==== VERDICT: $verdict  ($($runicLines.Count) Runic lines, $($errLines.Count) error lines in the BepInEx log, $($engineLines.Count) engine lines set aside; ready=$ready)"
 if ($why) { Write-Output "     not assessed because: $why" }
 if ($newer.Count -gt 0) { Write-Output "     WARNING: source is newer than bin\Runic.dll (e.g. $($newer[0].Name)): this run did not test the current code" }

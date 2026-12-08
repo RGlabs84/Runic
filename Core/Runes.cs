@@ -48,6 +48,18 @@ namespace Wub_Runic.Core
 
         /// <summary>Localization token for the spell name, e.g. "$runic_spell_thurisaz".</summary>
         public string NameToken => "$runic_spell_" + Id.ToLowerInvariant();
+        /// <summary>The spell line in the player's language (9L): <see cref="SpellText"/> is its English.</summary>
+        public string SpellTextToken => NameToken + "_desc";
+        /// <summary>The burst line in the player's language (9L): <see cref="BurstText"/> is its English.</summary>
+        public string BurstTextToken => NameToken + "_burst";
+        /// <summary>Valheim's own biome word for this rune's tier ("$biome_" + Heightmap.Biome lower-cased, as
+        /// BiomeSector.GetBiomeName builds it, assembly_valheim.decompiled.cs:94760); "$runic_ui_wastes" for a Wastes spell.</summary>
+        public string BiomeToken => WastesOnly ? "$runic_ui_wastes" : "$biome_" + TierBiomeEnum[Tier < 1 ? 1 : Tier > 8 ? 8 : Tier].ToString().ToLowerInvariant();
+        private static readonly Heightmap.Biome[] TierBiomeEnum =
+        {
+            Heightmap.Biome.Meadows, Heightmap.Biome.Meadows, Heightmap.Biome.BlackForest, Heightmap.Biome.Swamp, Heightmap.Biome.Mountain,
+            Heightmap.Biome.Plains, Heightmap.Biome.Mistlands, Heightmap.Biome.AshLands, Heightmap.Biome.DeepNorth,
+        };
     }
 
     /// <summary>The 24-rune roster from DESIGN.md §4 (tiers kept as drafted, decided 2026-11-17), then the 12

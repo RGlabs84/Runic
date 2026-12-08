@@ -21,12 +21,20 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 
 ---
 
-![ᛞ NEW IN 0.2.2 · THE WORLD'S CHESTS, AND GEAR THAT KEEPS ITS LOOK](https://img.shields.io/badge/NEW_IN_0.2.2-THE_WORLD%27S_CHESTS%2C_AND_GEAR_THAT_KEEPS_ITS_LOOK-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.2.2 · RUNIC SPEAKS YOUR LANGUAGE](https://img.shields.io/badge/NEW_IN_0.2.2-RUNIC_SPEAKS_YOUR_LANGUAGE-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Runic loot only from chests the world made, and carved gear that looks like itself.**
+**Every rune, spell, window and message in your game's language.**
 
 | You | It |
 |---|---|
+| **play Valheim in German, French, Spanish, Brazilian Portuguese, Russian, Polish, Chinese, Korean or Japanese** | Runic's spell names, tablets, shards, armor, the spellbook, the Inscribe panel and every message follow the game's language. Change it in the game's settings and Runic follows |
+| **spot a clumsy word** | the nine translations are machine-made and await native speakers: fix any word for yourself in a minute, with no rebuild (see *Fix a word, or add your language* below), and send it to us if you like |
+| **run a server** | nothing to set: each player sees their own language. Setting names and descriptions stay English |
+| **play on a server** | everyone updates together: this version turns away older ones |
+
+🔹 0.2.2 kept Runic's loot to the world's own chests and gave carved gear its own look back: below and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
+
+---|---|
 | **build a crypt or camp chest** with a mod that puts them in the build menu | it holds no rune tablets and no Rune Shards. Only chests the world generated roll them. Each of those: **25%** a rune tablet · **35%** 1–2 Rune Shards |
 | **carve a rune** into a weapon, shield, bow or armor piece | the item keeps its own look. Its rune shows as runes moving on the weapon, the colour of its swing and a spray of runes when it bursts, all in your colour |
 | **liked the old glow** on the item itself | turn `Item Glow` on. It is yours alone |
@@ -309,6 +317,13 @@ Open your inventory and drag the bar where you want it: the place is saved (`Spe
 <summary>🛠️ <b>Make runes rarer or more common</b></summary>
 
 `Tablet Chance` sets how often a chest holds a tablet, and `Shard Chance` how often it holds Rune Shards (`Shard Min` to `Shard Max`); `Stones Per Dungeon` and `Stones Per Camp` set how many stones a new location gets; `Own Tier Weight` sets how strongly stones and chests favour the land's own runes (1 makes every eligible rune equally likely).
+
+</details>
+
+<details>
+<summary>🛠️ <b>Fix a word, or add your language</b></summary>
+
+Runic writes every English word it uses to `BepInEx/config/Runic/Translations/TEMPLATE-English.json`. Copy the lines you want into a file of your own, say `BepInEx/config/Runic/Translations/German/my-words.json`, and change the text after the colon. The folder name is the game's own name for the language (`German`, `Portuguese_Brazilian`, `Chinese`, ...): a new folder adds a new language. Keep `$1` and `$2` where they are (they are the values) and do not rename the keys. Your file wins over the built-in words, key by key, the next time the game starts; a broken file is skipped with a warning in the log, and the built-in words stay.
 
 </details>
 

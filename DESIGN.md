@@ -424,6 +424,24 @@ details of Ninefall's realms stay in Ninefall's own design and are not repeated 
   vanilla biome ids, and none of its names clash with `Runic_*` or `runic_`.
 - **README:** a Ninefall row goes into the compatibility table once Ninefall is public.
 
+### 4e. Languages (9L, release 0.3.0)
+
+The studio's 9L schema (`libs-Tools/IMPLEMENTATIONS/9L-LOCALIZATION.md`), in the no-Jotunn shape of Njord 2.1.2.
+- **Every player-visible word is a `$runic_` token** (or a vanilla one, such as `$biome_*`). Features add the English from
+  Init through `RunicWords.Add`; much of it is built from the rune catalog, so the code is the English source.
+- **`Core/RunicWords.cs`:** a `Localization.SetupLanguage` postfix writes every Runic key into Valheim's own dictionary,
+  English first and the language on top, then flushes the LRU cache. A key a language lacks stays English.
+  - The nine languages are embedded as `Runic.Translations.<Language>.json` (from `Translations/<Language>/runic.json`).
+  - Player overrides: `BepInEx/config/Runic/Translations/<Language>/*.json`, later wins key by key; a broken file is a
+    warning, never an error. `TEMPLATE-English.json` sits at the folder's top level, rewritten when the English changes.
+  - `FlatJson` (copied from Njord) reads and writes the files: no JSON library.
+- **Values in messages** use `$1`, `$2` (`Localization.Localize(token, words...)`), so each language orders them freely.
+- **Stays English** (9L rule 6): config names and descriptions, the console, the log and admin command text.
+- **Nothing travels as text between peers:** every message Runic shows is built on the machine that shows it.
+- **Gate:** `tools/check_translations.py` (0 failed of N, against the template a server smoke writes), the server smoke's
+  9L lines (11 languages with a test override, the broken file skipped), autotest phase T (every token in every language,
+  spellbook pictures in German, Russian, Chinese, Japanese and Korean).
+
 ---
 
 ## 5. Class armor sets

@@ -2,8 +2,15 @@
 
 ## 0.3.0 (unreleased)
 
-Ready for Ninefall. Built for Valheim 1.0.32.
+Runic speaks your language, and is ready for Ninefall. Built for Valheim 1.0.32.
 **The server and every player must update together** (0.3.0 turns away older versions).
+
+- **Ten languages.** Spell names, tablets, shards, armor, the spellbook, the Inscribe panel and every message follow the
+  game's language: English, German, French, Spanish, Brazilian Portuguese, Russian, Polish, Chinese (Simplified), Korean
+  and Japanese. The nine translations are machine-made and await native speakers.
+- **Fix a word yourself:** put a file in `BepInEx/config/Runic/Translations/<Language>/`; Runic writes the English it uses
+  to `TEMPLATE-English.json` beside it. A new folder adds a new language. A broken file is skipped with a warning.
+- Setting names and descriptions, the console and the log stay English.
 
 - **Runic now knows Ninefall's realms.** With Ninefall installed, a realm that is a partner mod's own biome rolls the runes of
   its own tier in stones, chests and shards, instead of Meadows runes.

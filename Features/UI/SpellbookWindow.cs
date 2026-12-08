@@ -580,13 +580,13 @@ namespace Wub_Runic.Features.UI
             }
             GiltFrameTheme.DrawRule(new Rect(rect.x, rect.y - GiltFrameTheme.S(2f), rect.width, 1f));
             string cd = r.Cooldown == CooldownClass.Short ? "S" : r.Cooldown == CooldownClass.Medium ? "M" : "L";
-            string biome = r.WastesOnly ? "The Wastes" : RuneCatalog.TierBiome[Mathf.Clamp(r.Tier, 1, 8)];
+            string biome = L(r.BiomeToken);
             string extra = (r.ArmorOk ? "  " + L("$runic_ui_armor_ok") : "");
             GUI.Label(rect,
                 $"<color={Hex(UIFeature.AettColor(r.Aett))}><b>{r.Label}</b></color> — {L(r.NameToken)}  " +
                 $"<color={GiltFrameTheme.HexMuted}>T{r.Tier} · {biome} · {cd}{extra}</color>\n" +
-                $"{L("$runic_ui_spell")}: {r.SpellText}\n" +
-                $"{L("$runic_ui_burst")}: {r.BurstText}",
+                $"{L("$runic_ui_spell")}: {L(r.SpellTextToken)}\n" +
+                $"{L("$runic_ui_burst")}: {L(r.BurstTextToken)}",
                 _detail);
         }
 

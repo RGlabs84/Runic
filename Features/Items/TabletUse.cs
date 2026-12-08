@@ -79,7 +79,7 @@ namespace Wub_Runic.Features.Items
                     if (!ConsumeTablet(player, inv, item, tabletPrefab))
                         Plugin.Log.LogWarning($"Runic: learned {rune.Id} from a tablet that left the inventory before the server answered.");
                     player.Message(MessageHud.MessageType.Center,
-                        Localization.instance.Localize("$runic_msg_tablet_learned", rune.Label, rune.SpellName));
+                        Localization.instance.Localize("$runic_msg_tablet_learned", rune.Label, Localization.instance.Localize(rune.NameToken)));
                     return;
 
                 case LearnOutcome.AlreadyKnown:
