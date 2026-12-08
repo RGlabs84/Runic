@@ -2,21 +2,21 @@
 
 <!-- CHECKPOINT -->
 - **Updated:** 2026-12-08.
-- **Current task:** the Ninefall link, PR https://github.com/RGlabs84/Runic/pull/1 (branch `feat/ninefall-compat`), DESIGN §4d,
-  ready for review. Owner 2026-12-08: add the switch, ship as 0.3.0. Built: `Core/NinefallCompat.cs`, `WorldTiers.TierOf`
-  step 2, `BossDrops.BossTier` fallback, synced server-locked "Ninefall Link" (World - Compatibility, default on; English
-  only by 9L rule 6), version and `RunicSyncFloor` 0.3.0, DESIGN-CHECK D4d.1-6, CHANGELOG 0.3.0 (unreleased), autotest
-  phase N (N0-N8), `tools/ninefall-link-test`, `server-smoke.ps1 -ExtraPlugins`.
-- **Tests 2026-12-08 (Windows, DLL md5 5e44391a):** build 0 warnings / 0 errors; refcheck client + server OK (23154 refs,
-  76 Harmony targets); link test PASS 11 of 11 with Ninefall.Core (W3 flips the switch); server smoke PASS alone and with Ninefall.Core (0
-  errors, no link warning; the switch is written to the server's cfg). Driver with phase N builds 0 / 0.
-  NOT ASSESSED: the client autotest (needs the owner's go), multiplayer (D4d.5, the switch's push to a client).
-- **Next step:** on the owner's go, `heavy.ps1 6G runic-client tools/runic-autotest/run-autotest.ps1` without, then with
-  `-ExtraPlugins <Ninefall.Core.dll>`; record N0-N8 in DESIGN-CHECK. 0.3.0 ships with the next feature release, through
-  `mod-release`, on the owner's word.
-- **Open for the owner:** Paladin T4 plate blooms white in sunlight; chests with no creator (`spawn`) stay uncovered.
-- **Released:** 0.2.2 on 2026-12-06 (tag v0.2.2; Thunderstore and Hexium, DLL md5 8f375759). New Dawn still runs 0.2.1.
-- **Blocked on:** the owner's go for the client autotest.
+- **Current task:** Runic 0.3.0 on PR https://github.com/RGlabs84/Runic/pull/1 (branch `feat/ninefall-compat`), ready for review:
+  the Ninefall link (DESIGN 4d, synced "Ninefall Link" switch) and 9L (DESIGN 4e: 478 tokens x 9 languages, machine-made).
+- **Tests (Windows, DLL md5 c8e3ecd9):** build 0/0; refcheck client + server OK (23259 refs, 77 Harmony targets);
+  check_translations 0 failed of 22486; link test 11 of 11; server smoke PASS alone and with Ninefall.Core (9L 4 of 4 each);
+  autotest phase N with Ninefall.Core 20 of 20; full autotest FAIL 355 of 394 (A W B C D E F G I K M N T H all pass; T 32 of 32).
+- **Open: the full autotest's J and L sections fail** (shield blocks never start; the station loses extensions mid-run).
+  Both passed on the 9L code at 10:38 and B+J alone passes 93 of 93 on this DLL: the rig leans on state kept between runs
+  (the test character and world persist). Found so far: leftovers made the character encumbered (fixed: unequipped
+  leftovers removed); stations stacked on one spot (fixed: earlier runs' station pieces removed). Not found yet: why J's
+  shield and L's extensions fail after the cleanup. Next: a deterministic start (fresh character and world per run).
+- **Review page for the owner:** https://claude.ai/artifact/AMq3U5mjaVo95GjZ2gQbCw (5 spellbook pictures, verdicts to `picks`).
+- **Next step:** read the page's verdicts back (db_list picks); fix the rig's start state; release 0.3.0 through `mod-release`
+  on the owner's word, with the next feature release.
+- **Released:** 0.2.2 on 2026-12-06 (tag v0.2.2). New Dawn still runs 0.2.1.
+- **Blocked on:** the owner's verdicts on the review page.
 - **Files in progress:** none outside the PR (the 11 .sh/.py "modified" entries in the main checkout are Windows exec-bit
   loss; never commit them).
 <!-- /CHECKPOINT -->

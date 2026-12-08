@@ -272,7 +272,8 @@ namespace RunicAutoTest
             p.m_noPlacementCost = noCost;
             jOk = sent && done && ok && ItemRunes.GetInscription(item)?.Id == runeId;
             Check(jOk, label, sent ? $"server verdict {(done ? (ok ? "approved" : "refused") : "none in 10 s")}: {Localize(msg)}; ItemRunes.GetInscription = {ItemRunes.GetInscription(item)?.Id ?? "none"}"
-                                   : "not sent: " + Localize(why));
+                                   : "not sent: " + Localize(why) +
+                                     $" [station level {cs.GetLevel()}, extensions {cs.m_attachedExtensions?.Count ?? -1}, current {(p.GetCurrentCraftingStation() == cs ? "this" : p.GetCurrentCraftingStation() == null ? "none" : "another")}, {Vector3.Distance(p.transform.position, cs.transform.position):0.0} m]");
             yield return Sec(0.3f);
         }
 
