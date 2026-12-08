@@ -288,6 +288,8 @@ Turn {{key Rune Particles}} off. If you liked the old glow on the item itself, t
 
 {{rune ᛚ | SETTINGS | CONFIGURATION MANAGER · F1 | b8860b}}
 
+Setting names and descriptions are in English only: they are the config file's own keys (renaming them would lose every server's settings), and Configuration Manager cannot translate them.
+
 <details>
 <summary>🔒 <b>Server-synced</b> — set on the server, locked to admins</summary>
 
