@@ -113,7 +113,7 @@ if (-not (Test-Path $bepLog)) { $why = "no BepInEx log: BepInEx never started" }
 elseif (-not $ready) { $why = "the world never came up within $WaitSeconds s" }
 elseif ($runicLines.Count -eq 0) { $why = "no Runic line in the log: the plugin never loaded" }
 # 9L lines (0.3.0): the language count, the override, the broken file, and the template for translators.
-$locLine = if (Test-Path $bepLog) { @(Select-String -Path $bepLog -Pattern "Localization: \d+ languages") | Select-Object -First 1 } else { $null }
+$locLine = if (Test-Path $bepLog) { @(Select-String -Path $bepLog -Pattern ":\s+Runic\] Localization: \d+ languages") | Select-Object -First 1 } else { $null }
 $template = Join-Path $Prof "BepInEx\config\Runic\Translations\TEMPLATE-English.json"
 $l10n = @(
     @{ ok = ($locLine -ne $null -and $locLine.Line -match "Localization: 11 languages"); what = "log says 11 languages (English, 9 built in, the test override): $(if ($locLine) { $locLine.Line.Trim() } else { 'no Localization line' })" },
