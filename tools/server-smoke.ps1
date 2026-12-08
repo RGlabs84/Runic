@@ -1,4 +1,4 @@
-# server-smoke.ps1 [-WaitSeconds <s>]
+# server-smoke.ps1 [-WaitSeconds <s>] [-ExtraPlugins <dll or folder;...>]
 #
 # The Windows twin of server-smoke.sh (2026-12-06): boot a headless dedicated server with Runic alone, wait for the world
 # to come up, stop it, and judge the BepInEx log. Run it through the heavy-job gate:
@@ -9,8 +9,10 @@
 # (the pattern of autotest-wonderland-spawns\run.ps1). The world and saves live in the run's own folder (-savedir).
 # Different from Linux: Windows has no SIGTERM for a windowless process, so the server is killed and the throwaway
 # world's shutdown save is not seen.
+# -ExtraPlugins: other mods to load beside Runic (a compat smoke, e.g. Ninefall.Core.dll), separated by ';'. Copied, never linked.
+#   Any Runic warning about the Ninefall link fails the run (DESIGN.md 4d).
 # Exit: 0 PASS, 1 FAIL, 4 NOT ASSESSED, 2 a prerequisite is missing.
-param([int]$WaitSeconds = 240)
+param([int]$WaitSeconds = 240, [string]$ExtraPlugins = $env:RUNIC_SMOKE_EXTRA)
 $ErrorActionPreference = "Stop"
 
 $Mod = (Resolve-Path (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "..")).Path
@@ -37,6 +39,12 @@ foreach ($d in @("BepInEx\plugins\Wubarrk-Runic", "BepInEx\config", "BepInEx\pat
 Copy-Item -Recurse -Path $packCore -Destination (Join-Path $Prof "BepInEx")
 Copy-Item -Path (Join-Path $Pack "BepInExPack_Valheim\BepInEx\config\BepInEx.cfg") -Destination (Join-Path $Prof "BepInEx\config")
 Copy-Item -Path $RunicDll -Destination (Join-Path $Prof "BepInEx\plugins\Wubarrk-Runic")
+$extras = @(); if ($ExtraPlugins) { $extras = @($ExtraPlugins -split ';' | Where-Object { $_ } | ForEach-Object { $_.Trim() }) }
+foreach ($x in $extras) {
+    if (-not (Test-Path $x)) { Write-Output "smoke: missing extra plugin $x"; exit 2 }
+    Copy-Item -Recurse -Force -Path $x -Destination (Join-Path $Prof "BepInEx\plugins")
+    Write-Output "smoke: extra plugin $x"
+}
 
 $used = @(Get-NetUDPEndpoint -ErrorAction SilentlyContinue | ForEach-Object LocalPort)
 $Port = @(2530, 2532, 2534, 2536) | Where-Object { $used -notcontains $_ -and $used -notcontains ($_ + 1) } | Select-Object -First 1
@@ -81,6 +89,8 @@ if (Test-Path $bepLog) {
     $all = @(Select-String -Path $bepLog -Pattern "\[Error|\[Fatal|Exception|Feature Lost|NullReference")
     $engineLines = @($all | Where-Object { $_.Line -match $engineNoise -and $_.Line -notmatch "Runic|runic" })
     $errLines = @($all | Where-Object { -not ($_.Line -match $engineNoise -and $_.Line -notmatch "Runic|runic") })
+    # A refused or broken Ninefall link is a warning, not an error: count it as one (DESIGN.md 4d).
+    $errLines += @(Select-String -Path $bepLog -Pattern "Runic: .*Ninefall.*(not found|not the supported|missing|could not link)")
 }
 Write-Output "==== ready=$ready"
 Write-Output "==== Runic lines (BepInEx log), first 40 of $($runicLines.Count)"

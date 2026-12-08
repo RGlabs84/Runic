@@ -14,7 +14,7 @@ The plugin does nothing unless `RUNIC_AUTOTEST_OUT` is set, and it never ships. 
 | `RunicAutoTest.csproj` | net48 plugin. It references `../../bin/Runic.dll` (publicized) and the same libs-Tools DLLs as Runic (`assembly_valheim` publicized) |
 | `src/AutoTest.cs` | Plugin entry, results, the Flat runner, watchdog, quit, mute, screenshots, error capture |
 | `src/WorldEntry.cs` | Character, world (seed `RunicTest01`), loading without the menus, the test spot, helpers |
-| `src/PhasesABC.cs`, `src/PhaseD.cs`, `src/PhasesEFGH.cs`, `src/PhaseI.cs`, `src/PhaseJ.cs`, `src/PhaseK.cs`, `src/PhaseL.cs`, `src/PhaseM.cs` (0.2.2: chest loot only in world-made chests) | The phases |
+| `src/PhasesABC.cs`, `src/PhaseD.cs`, `src/PhasesEFGH.cs`, `src/PhaseI.cs`, `src/PhaseJ.cs`, `src/PhaseK.cs`, `src/PhaseL.cs`, `src/PhaseM.cs` (0.2.2: chest loot only in world-made chests), `src/PhaseN.cs` (0.2.3: the Ninefall link; with `-ExtraPlugins <Ninefall.Core.dll>` it checks the linked tiers and boss tablets, without it only that nothing changes) | The phases |
 | `run-autotest.sh` | The launcher (Linux) |
 | `run-autotest.ps1` | The launcher on Windows (2026-12-06). No throwaway HOME there: the test character `runicautotest` and world `RunicAutoTest` go into the REAL saves folder, and the game's registry settings are exported before the run and imported back after it. `-Only BELM` runs chosen phases (E and L need B), `-Dry` starts nothing |
 
@@ -186,6 +186,11 @@ ends with a line that counts the error lines logged during it: lines that mentio
   - Screenshots: `J-hud-charge-3of5` (HUD on), `J-burst-Thurisaz-sword`, `J-burst-Tiwaz-mace`, `J-burst-Thurisaz-spellsword`,
     `J-burst-Thurisaz-shield`, `J-burst-Isa-bow`.
   - The charge ZDO int is reset to 0 between sub-tests (setup only). Debug Logging is on for the phase only.
+- **N. Ninefall link** (0.2.3, DESIGN §4d; runs before H)
+  - Without `Ninefall.Core.dll` in the profile: `NinefallCompat.Installed` is false, every answer is 0, and `WorldTiers.TierOf` still gives the eight vanilla numbers. The checks that need Ninefall are reported `SKIP` (not assessed).
+  - With it (`run-autotest.ps1 -ExtraPlugins <path>\Ninefall.Core.dll`): linked with no warning; vanilla tiers unchanged; every non-vanilla biome id Ninefall answers for gets Ninefall's tier from `TierOf`; `BossDrops.BossTier` agrees with every pair in `NinefallApi.BossPrefabs()`; each of those bosses that exists as a prefab is spawned, `OnDeath` is called, and its tablets are counted (a boss not built yet is `SKIP`). Partner ids and boss names are read from Ninefall at run time and never written into the results.
+  - Always: a stub type whose `ApiVersion` is 2 is refused by `NinefallCompat.Link` and nothing is bound.
+  - The same guard without a game is `tools/ninefall-link-test` (a net8.0 console app: S1 to S4 on stubs, R1 to R4 on a real `Ninefall.Core.dll`).
 - **H. Save**
   - Runs `save` and waits for `ZNet.IsSaving()` to go false.
   - Checks that `<worlds_local>/RunicAutoTest.runic.json` exists and was written by this save.

@@ -1,29 +1,24 @@
 # Runic: status and handoff
 
 <!-- CHECKPOINT -->
-- **Updated:** 2026-12-06.
-- **RELEASED `Wubarrk-Runic-0.2.2` 2026-12-06, FROZEN** (owner: "Fold and publish", "publish as soon as the smoke test passes"):
-  - **GitHub:** https://github.com/RGlabs84/Runic main e130015, tag v0.2.2, release page with the zip:
-    https://github.com/RGlabs84/Runic/releases/tag/v0.2.2
-  - **Thunderstore:** https://thunderstore.io/package/download/Wubarrk/Runic/0.2.2/ (latest 0.2.2, listing unreviewed),
-    categories copied from the listing; served zip 7 of 7 files identical.
-  - **Hexium:** https://cdn.hexium.gg/upload/3241/0.2.2.zip, 6 of 7 identical (manifest.json rewritten); DLL md5 8f375759 on all.
-  - Zip `HexiumDist/Runic-v0.2.2.zip` (sha256 dd916389): store rules 0 failed of 16, 35 badges checked, PDB matches, no home path.
-- **0.2.2 = two owner requests of 2026-12-06.** (1) Runic chest loot only in chests the world made: player-built = ZDO
-  `creator` != 0 (`Features/World/WorldChests.cs`); vanilla writes the creator AFTER the fill, so the roll moved to the
-  owner's next `CheckForChanges` tick; tablets too; `RunicSyncFloor` 0.2.2. (2) Item glow off by default (LOCAL setting
-  `Item Glow`): the glow lit the whole model ("no mask, no glow"); rune particles, trail colour, spray, sparks stay.
-- **Gate 2026-12-06 (Windows, DLL md5 8f375759): verdict NOT ASSESSED** (nothing failed; some steps did not run). PASS:
-  build 2 of 2; refcheck 3 of 3; server smoke (19 Runic lines, 0 errors; `tools/server-smoke.ps1`); autotest 95 of 95 on
-  phases B E G L M (`tools/runic-autotest/run-autotest.ps1`, DwarvenDefender 0.4.0 loaded); leftovers 0 in 8 files;
-  fold. NOT ASSESSED: autotest phases C D F I J K H, clean install, old saves, multiplayer, HearthShare itself, the
-  owner's eye on the look; design check 15 pass / 48 not assessed of 63.
-- **New Dawn still runs 0.2.1** (server, DwarvenDefender whitelist, pinned profile): NOT deployed. 0.2.2 clients cannot
-  join a 0.2.1 server and the reverse (sync floor), so server + whitelist + profile must move together.
-- **Next step:** the owner decides when New Dawn moves to 0.2.2; watch for chest/glow reports. **Blocked on:** nothing.
-- **Open for the owner:** Paladin T4 plate blooms white in sunlight inscribed or not (the armor's own material; shots in
-  `media/review/20261206/`). Chests with no creator at all (`spawn`) stay uncovered.
-- **Files in progress:** none (the 11 .sh/.py "modified" entries are Windows exec-bit loss; never commit them).
+- **Updated:** 2026-12-08.
+- **Current task:** the Ninefall link, PR https://github.com/RGlabs84/Runic/pull/1 (branch `feat/ninefall-compat`), DESIGN §4d.
+  Built: `Core/NinefallCompat.cs`, `WorldTiers.TierOf` step 2, `BossDrops.BossTier` fallback, version 0.2.3 with
+  `RunicSyncFloor` 0.2.3, DESIGN-CHECK D4d.1-5, CHANGELOG 0.2.3 (unreleased), autotest phase N, `tools/ninefall-link-test`,
+  `server-smoke.ps1 -ExtraPlugins`.
+- **Tests 2026-12-08 (Windows):** build 0 warnings / 0 errors; refcheck client + server OK (23129 refs, 76 Harmony
+  targets); link test PASS 8 of 8 with Ninefall.Core (4 of 4 stub checks without); server smoke PASS without and with
+  Ninefall.Core (0 errors, no link warning; the link is lazy, so an empty server never links). Autotest driver builds
+  0 / 0. NOT ASSESSED: the client autotest (full run and phase N): it takes over the screen and waits for the owner's go.
+- **Next step:** on the owner's go, `heavy.ps1 6G runic-client toolsunic-autotestun-autotest.ps1` without, then with
+  `-ExtraPlugins <Ninefall.Core.dll>`; record N1-N6 in DESIGN-CHECK; release through `mod-release` only on the owner's word.
+- **Open for the owner:** (a) an off switch "Ninefall Link" (synced, server-locked, 9L) or none (built: none); (b) ship as
+  0.2.3 alone or with the next feature release (built: 0.2.3). Earlier: Paladin T4 plate blooms white in sunlight; chests
+  with no creator (`spawn`) stay uncovered.
+- **Released:** 0.2.2 on 2026-12-06 (tag v0.2.2; Thunderstore and Hexium, DLL md5 8f375759). New Dawn still runs 0.2.1.
+- **Blocked on:** the owner's two answers and the go for the client autotest.
+- **Files in progress:** none outside the PR (the 11 .sh/.py "modified" entries in the main checkout are Windows exec-bit
+  loss; never commit them).
 <!-- /CHECKPOINT -->
 
 **Paused 2026-11-17 (end of day), to be tested by the user at a later date.** The libs-Tools mirror is complete and builds
