@@ -78,6 +78,14 @@ namespace RunicAutoTest
             p.SetGhostMode(true);   // ...and the test creatures leave it alone
             Check(ZNet.instance.IsServer(), "host is the server", "single player: Runic's server authority runs in this process");
 
+            // The test character is kept between runs, inventory and all: leftovers of earlier runs piled up until it was
+            // over its carry weight, and Humanoid.IsBlocking refuses while encumbered (assembly_valheim.decompiled.cs:8733),
+            // so phase J's Paladin shield blocks failed (2026-12-08, results-*-103810-full and -BJT). Every run starts empty.
+            int leftover = p.GetInventory().NrOfItems();
+            p.UnequipAllItems();
+            p.GetInventory().RemoveAll();
+            Result("INFO", "inventory emptied", $"{leftover} stack(s) left from earlier runs removed; weight now {p.GetInventory().GetTotalWeight():0.#}");
+
             yield return FindSpot();
             inWorld = Player.m_localPlayer != null;
         }

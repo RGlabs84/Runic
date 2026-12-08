@@ -278,7 +278,7 @@ namespace Wub_Runic.Features.UI
 
             if (repaint)
             {
-                GUI.Label(slotsHeader, L("$runic_ui_slots"), _header);
+                LabelFit(slotsHeader, L("$runic_ui_slots"), _header);
                 DrawSlots(e, loadout);
                 DrawColumns(e, player, learned, loadout, visibleRows, maxRows);
             }
@@ -295,6 +295,24 @@ namespace Wub_Runic.Features.UI
                         .Replace("{1}", string.Join(", ", RunicKeys.SlotLabels)),
                     GiltFrameTheme.Footer);
             }
+        }
+
+        private static GUIStyle _fitStyle;
+
+        /// <summary>9L trap 8 for IMGUI: a one-line label that its language makes longer than its rect is drawn smaller, down
+        /// to 10 px, instead of running past the frame (Russian ran past the slots line, 2026-12-08 phase T).</summary>
+        private static void LabelFit(Rect rect, string text, GUIStyle style)
+        {
+            var content = new GUIContent(text);
+            if (style.CalcSize(content).x <= rect.width) { GUI.Label(rect, content, style); return; }
+            if (_fitStyle == null || _fitStyle.font != style.font) _fitStyle = new GUIStyle(style);
+            _fitStyle.normal.textColor = style.normal.textColor;
+            _fitStyle.richText = style.richText;
+            _fitStyle.alignment = style.alignment;
+            int size = style.fontSize > 0 ? style.fontSize : 14;
+            _fitStyle.fontSize = size;
+            while (_fitStyle.fontSize > 10 && _fitStyle.CalcSize(content).x > rect.width) _fitStyle.fontSize--;
+            GUI.Label(rect, content, _fitStyle);
         }
 
         // ---- layout (pure: the same rects for every event) ----------------------------------------------------
@@ -649,7 +667,11 @@ namespace Wub_Runic.Features.UI
                 }
                 GiltFrameTheme.DrawFill(_glowPreview, current);
                 GiltFrameTheme.DrawOutline(_glowPreview, GiltFrameTheme.Metal(0.9f), 1f * s);
-                _resetStyle.Draw(_resetRect, new GUIContent(L("$runic_ui_reset")), _resetRect.Contains(Event.current.mousePosition), false, false, false);
+                // 9L trap 8: the word is as long as its language makes it ("Zurücksetzen" ran past a fixed 80 px), so the button
+                // grows to fit it; the click test reads the same rect.
+                var resetText = new GUIContent(L("$runic_ui_reset"));
+                _resetRect.width = Mathf.Max(GiltFrameTheme.S(80f), _resetStyle.CalcSize(resetText).x + GiltFrameTheme.S(16f));
+                _resetStyle.Draw(_resetRect, resetText, _resetRect.Contains(Event.current.mousePosition), false, false, false);
             }
 
             // The hex box: any valid #RRGGBB applies at once (RunicGlowColor.Set saves it with the character and publishes it

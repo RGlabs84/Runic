@@ -46,8 +46,9 @@ namespace RunicAutoTest
                     if (shipped != null && shipped.ContainsKey(kv.Key)) translated++;
                     string got = loc.Localize("$" + kv.Key);
                     if (TMissing.IsMatch(got)) missing++;
-                    // A word Runic ships is compared after Valheim's own Localize of it (a word may name a vanilla token).
-                    if (got != loc.Localize(want)) { wrong++; if (firstWrong == null) firstWrong = $"{kv.Key}: got '{got}', want '{want}'"; }
+                    // Compared as written: Runic's words hold no other token (tools/check_translations.py), and running a word with
+                    // $1/$2 through Localize again would rewrite the placeholders (the first run of T, 2026-12-08: 3 of 478 per language).
+                    if (got != want) { wrong++; if (firstWrong == null) firstWrong = $"{kv.Key}: got '{got}', want '{want}'"; }
                 }
                 Check(wrong == 0 && missing == 0 && (lang == "English" || translated > 0), $"T1 {lang}: every Runic token in {lang}",
                     $"{RunicWords.English.Count - wrong} of {RunicWords.English.Count} right, {translated} translated, {missing} showing as [token]" +
