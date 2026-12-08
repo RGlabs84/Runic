@@ -54,8 +54,8 @@ namespace Wub_Runic.Features.World
         {
             if (WastesCompat.IsWastes(biome)) return RuneCatalog.WastesTier;
             // Ninefall (DESIGN §4d): its answer for a partner realm's own biome id. Vanilla ids keep their vanilla numbers there,
-            // and 0 (not installed, not linked, unknown) falls through to the vanilla switch.
-            int realm = NinefallCompat.RealmTier(biome);
+            // and 0 (not installed, not linked, unknown, or the server's "Ninefall Link" off) falls through to the vanilla switch.
+            int realm = WorldConfig.NinefallLinkOn ? NinefallCompat.RealmTier(biome) : 0;
             if (realm > 0) return realm;
             switch (biome)
             {

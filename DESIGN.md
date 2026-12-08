@@ -382,7 +382,7 @@ The total is 36 runes. Cooldown seconds and magnitudes are set in the balance pa
 - **Bug fixed in this release:** `WorldTiers.TierOf` returned T1 for the Wastes biome (id 1024 via EWD), so Wastes
   tombs and chests rolled Meadows runes. The Wastes now counts as T7, and its pool adds the Wastes spells.
 
-### 4d. Ninefall (release 0.2.3)
+### 4d. Ninefall (release 0.3.0)
 
 Ninefall is an upcoming Valheim overhaul from the same studio. It adds no player magic of its own: Runic is its magic system.
 Ninefall publishes a small read-only API, `Ninefall.Core.NinefallApi` (API version 1), and Runic asks it two questions. The
@@ -397,7 +397,7 @@ details of Ninefall's realms stay in Ninefall's own design and are not repeated 
 
 - **Soft link only** (`Core/NinefallCompat.cs`, shaped like `WastesCompat`): no reference to Ninefall's assembly and no Jotunn.
   Runic finds it by GUID `wubarrk.ninefall.core`.
-  - Linking happens once, on the first call after the world exists: `Type.GetType("Ninefall.Core.NinefallApi, Ninefall.Core")`,
+  - Linking happens once, on the first call after the world exists (an earlier call answers 0 and does not use up the try): `Type.GetType("Ninefall.Core.NinefallApi, Ninefall.Core")`,
     then `ApiVersion` read with `GetRawConstantValue()`. Anything but 1 logs one warning, links nothing and answers 0 (the version
     goes up only when a signature changes). `RealmTier(Heightmap.Biome)` and `BossTierByHash(int)` are bound with
     `Delegate.CreateDelegate`, so no later call goes through reflection. A missing type or method logs one warning.
@@ -411,9 +411,14 @@ details of Ninefall's realms stay in Ninefall's own design and are not repeated 
   bosses register as they are built). Who drops, where and when are unchanged: the boss's owner, inside vanilla's own gate.
 - **Server authority (§7b):** unchanged. Tiers come from static data that every peer agrees on, with nothing sent over the network
   and nothing for a client to claim.
-- **ServerSync:** no new config entry; the link turns on by itself when Ninefall is installed, like The Wastes link.
-  `RunicSyncFloor` is 0.2.3: a boss's owner can be a client, and an older client that owns a Ninefall boss would drop nothing.
-- **Menus v2 / 9L:** no new window and no new player text, only log lines.
+- **ServerSync:** one synced, server-locked bool, **"Ninefall Link"** (section `World - Compatibility`, default on; owner
+  2026-12-08). On, the link works by itself when Ninefall is installed. Off, `TierOf` and `BossTier` skip Ninefall's
+  answers, and Runic behaves as without Ninefall. It is read at each call, so a change applies at once, with nothing to
+  reload. Stones and loot already placed keep what they rolled. The server's value reaches every peer, so whoever owns the
+  stone, chest or kill uses the same rule. `RunicSyncFloor` is 0.3.0: a boss's owner can be a client, an older client that
+  owns a Ninefall boss would drop nothing, and every peer must know the switch.
+- **Menus v2 / 9L:** no new window and no new player text, only log lines. The switch's name and description stay English
+  (9L rule 6: config keys are file keys, and ConfigurationManager has no localization).
 - **Not covered:** a boss that belongs to a partner mod (not to Ninefall) needs Runic's own soft link to that mod, like the
   Ragnaros line; each is its own change. Nothing else in Runic is affected: Ninefall keeps the vanilla `Crystal` prefab and the
   vanilla biome ids, and none of its names clash with `Runic_*` or `runic_`.

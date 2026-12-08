@@ -95,7 +95,7 @@ namespace Wub_Runic.Features.World
             if (_tierByPrefabHash.TryGetValue(hash, out int tier)) return tier;
             // A Ninefall realm boss (DESIGN §4d). Misses are not cached: Ninefall's bosses register one by one as they are
             // built, and the call is a delegate over static data.
-            int realmBoss = NinefallCompat.BossTierByHash(hash);
+            int realmBoss = WorldConfig.NinefallLinkOn ? NinefallCompat.BossTierByHash(hash) : 0;
             return realmBoss > 0 ? realmBoss : 0;
         }
 

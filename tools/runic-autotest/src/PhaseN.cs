@@ -1,4 +1,4 @@
-// Phase N (0.2.3): the Ninefall link (DESIGN.md §4d). Runs in every autotest; what it checks depends on whether
+// Phase N (0.3.0): the Ninefall link (DESIGN.md §4d). Runs in every autotest; what it checks depends on whether
 // Ninefall.Core.dll is in the profile (run-autotest.ps1 -ExtraPlugins <path to Ninefall.Core.dll>).
 //   Without Ninefall:  N0 NinefallCompat.Installed is false and every answer is 0; vanilla tiers unchanged     (D4d.1)
 //   With Ninefall:     N1 Installed and linked, with no link warning in the log
@@ -12,6 +12,8 @@
 //   Both:              N6 a stub type whose ApiVersion is 2 is refused, nothing bound                               (D4d.4)
 //                      N7 a stub bound into NinefallCompat: TierOf and BossTier reach it for ids only the stub knows
 //                         (proves the fallback paths, which Ninefall's own data may not reach)        (D4d.2/3 wiring)
+//                      N8 with the stub still bound, the synced "Ninefall Link" off: both answer as without Ninefall
+//                         (this single-player client is the server, so it may set the synced value), then back on (D4d.6)
 // Partner ids and boss names are read from Ninefall at run time and never written into results (Runic is public).
 using System;
 using System.Collections;
@@ -146,6 +148,18 @@ namespace RunicAutoTest
                     "N7 TierOf and BossTier reach a linked API",
                     $"stub linked={ok1}; stub partner id -> {(partner == -1 ? "skipped (that id is The Wastes here)" : partner.ToString())} (want 6), Meadows -> {meadows}, " +
                     $"stub-only boss hash -> {viaFallback} (want 3), Eikthyr -> {vanillaBoss}");
+
+                bool wasOn = WorldConfig.NinefallLink.Value;
+                try
+                {
+                    WorldConfig.NinefallLink.Value = false;
+                    int offPartner = partner == -1 ? -1 : WorldTiers.TierOf(partnerBiome);
+                    int offBoss = NBossTier(42);
+                    Check((offPartner == 1 || offPartner == -1) && offBoss == 0 && NBossTier("Eikthyr".GetStableHashCode()) == 1,
+                        "N8 Ninefall Link off: the link is ignored",
+                        $"stub partner id -> {(offPartner == -1 ? "skipped" : offPartner.ToString())} (want 1), stub-only boss hash -> {offBoss} (want 0)");
+                }
+                finally { WorldConfig.NinefallLink.Value = wasOn; }
             }
             finally
             {

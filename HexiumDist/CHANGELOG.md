@@ -1,14 +1,15 @@
 # Changelog
 
-## 0.2.3 (unreleased)
+## 0.3.0 (unreleased)
 
 Ready for Ninefall. Built for Valheim 1.0.32.
-**The server and every player must update together** (0.2.3 turns away older versions).
+**The server and every player must update together** (0.3.0 turns away older versions).
 
 - **Runic now knows Ninefall's realms.** With Ninefall installed, a realm that is a partner mod's own biome rolls the runes of
   its own tier in stones, chests and shards, instead of Meadows runes.
 - **Ninefall's realm bosses drop rune tablets,** the same set as the vanilla boss of their tier.
-- Without Ninefall nothing changes. The link turns on by itself; there is no setting.
+- Without Ninefall nothing changes. With it, the link turns on by itself. The server can turn it off with "Ninefall Link"
+  under World - Compatibility, which makes Runic treat those realms and bosses as it would without Ninefall.
 
 ## 0.2.2 (2026-12-06)
 

@@ -186,10 +186,10 @@ ends with a line that counts the error lines logged during it: lines that mentio
   - Screenshots: `J-hud-charge-3of5` (HUD on), `J-burst-Thurisaz-sword`, `J-burst-Tiwaz-mace`, `J-burst-Thurisaz-spellsword`,
     `J-burst-Thurisaz-shield`, `J-burst-Isa-bow`.
   - The charge ZDO int is reset to 0 between sub-tests (setup only). Debug Logging is on for the phase only.
-- **N. Ninefall link** (0.2.3, DESIGN §4d; runs before H)
+- **N. Ninefall link** (0.3.0, DESIGN §4d; runs before H)
   - Without `Ninefall.Core.dll` in the profile: `NinefallCompat.Installed` is false, every answer is 0, and `WorldTiers.TierOf` still gives the eight vanilla numbers. The checks that need Ninefall are reported `SKIP` (not assessed).
   - With it (`run-autotest.ps1 -ExtraPlugins <path>\Ninefall.Core.dll`): linked with no warning; vanilla tiers unchanged; every non-vanilla biome id Ninefall answers for gets Ninefall's tier from `TierOf`; `BossDrops.BossTier` agrees with every pair in `NinefallApi.BossPrefabs()`; each of those bosses that exists as a prefab is spawned, `OnDeath` is called, and its tablets are counted (a boss not built yet is `SKIP`). Partner ids and boss names are read from Ninefall at run time and never written into the results.
-  - Always: a stub type whose `ApiVersion` is 2 is refused by `NinefallCompat.Link` and nothing is bound.
+  - Always: a stub type whose `ApiVersion` is 2 is refused by `NinefallCompat.Link` and nothing is bound (N6). A v1 stub bound into `NinefallCompat` is reached by `TierOf` and `BossTier` (N7), and ignored by both while the synced `Ninefall Link` is off (N8).
   - The same guard without a game is `tools/ninefall-link-test` (a net8.0 console app: S1 to S4 on stubs, R1 to R4 on a real `Ninefall.Core.dll`).
 - **H. Save**
   - Runs `save` and waits for `ZNet.IsSaving()` to go false.
