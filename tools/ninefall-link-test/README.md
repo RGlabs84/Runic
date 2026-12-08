@@ -10,6 +10,8 @@ Offline test of Runic's Ninefall link (`Core/NinefallCompat.cs`, DESIGN.md §4d)
 | S2 | A stub with no `ApiVersion`: refused with one warning |
 | S3 | No API type: refused with one warning |
 | S4 | A stub whose `ApiVersion` is 1 (the control): bound, and the delegates answer the stub's values |
+| W1, W2 | A v1 stub bound into `NinefallCompat` is reached through `WorldTiers.TierOf` and `BossDrops.BossTier` (the fallback path) |
+| W3 | The synced `Ninefall Link` entry (a real BepInEx ConfigEntry in a throwaway folder) off: both answer as without Ninefall; on again: back at once |
 | R1 | The real `Ninefall.Core.dll`: bound, no warning |
 | R2 | The eight vanilla biomes: Ninefall's tier is 0 or the vanilla number |
 | R3 | Every other single-bit biome id Ninefall answers for gets a tier from 1 to 8 (counts only; ids are never printed) |

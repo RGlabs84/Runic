@@ -8,7 +8,7 @@
   only by 9L rule 6), version and `RunicSyncFloor` 0.3.0, DESIGN-CHECK D4d.1-6, CHANGELOG 0.3.0 (unreleased), autotest
   phase N (N0-N8), `tools/ninefall-link-test`, `server-smoke.ps1 -ExtraPlugins`.
 - **Tests 2026-12-08 (Windows, DLL md5 5e44391a):** build 0 warnings / 0 errors; refcheck client + server OK (23154 refs,
-  76 Harmony targets); link test PASS 10 of 10 with Ninefall.Core; server smoke PASS alone and with Ninefall.Core (0
+  76 Harmony targets); link test PASS 11 of 11 with Ninefall.Core (W3 flips the switch); server smoke PASS alone and with Ninefall.Core (0
   errors, no link warning; the switch is written to the server's cfg). Driver with phase N builds 0 / 0.
   NOT ASSESSED: the client autotest (needs the owner's go), multiplayer (D4d.5, the switch's push to a client).
 - **Next step:** on the owner's go, `heavy.ps1 6G runic-client tools/runic-autotest/run-autotest.ps1` without, then with

@@ -8,6 +8,8 @@
 //      still the vanilla number for a vanilla biome the stub does not know                                 (D4d.2 wiring)
 //   W2 likewise BossDrops.BossTier: a hash only the stub knows gets the stub's tier (the fallback is reached), and a
 //      vanilla boss keeps the vanilla table's tier                                                         (D4d.3 wiring)
+//   W3 the synced "Ninefall Link" entry (a real BepInEx ConfigEntry in a throwaway config folder) off: TierOf and BossTier
+//      answer as without Ninefall; on again: the stub's answers come back at once, with nothing reloaded           (D4d.6)
 //   R1 the real Ninefall.Core: bound, no warning                                                        (D4d.2/3 inputs)
 //   R2 every vanilla biome: Ninefall's tier equals Runic's vanilla number (so step 2 of TierOf changes no vanilla biome)
 //   R3 every other single-bit biome id Ninefall knows: reported with its tier (read from Ninefall, never hard-coded)
@@ -119,6 +121,8 @@ namespace NinefallLinkTest
                 int vanilla = Wub_Runic.Features.World.BossDrops.BossTier("Eikthyr".GetStableHashCode());
                 Check(viaFallback == 3 && unknown == 0 && vanilla == 1, "W2 BossTier reaches Ninefall's boss tier",
                     $"stub-only hash -> {viaFallback} (want 3; 0 without the fallback), unknown -> {unknown}, Eikthyr -> {vanilla}");
+
+                RunSwitch();
             }
             finally
             {
@@ -127,6 +131,41 @@ namespace NinefallLinkTest
                 NinefallCompat._linkTried = false;
                 NinefallCompat._realmTier = null;
                 NinefallCompat._bossTierByHash = null;
+            }
+        }
+
+        /// <summary>W3: bind a real "Ninefall Link" entry (BepInEx's paths pointed at a throwaway folder first, because
+        /// ConfigFile's static setup needs them) and flip it. The stub is still bound by RunWiring.</summary>
+        static void RunSwitch()
+        {
+            string root = Path.Combine(Path.GetTempPath(), "runic-linktest-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                Directory.CreateDirectory(Path.Combine(root, "BepInEx", "config"));
+                typeof(BepInEx.Paths).GetMethod("SetExecutablePath", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { Path.Combine(root, "game.exe"), Path.Combine(root, "BepInEx"), null, null });
+                var cfg = new BepInEx.Configuration.ConfigFile(Path.Combine(root, "BepInEx", "config", "linktest.cfg"), false);
+                Wub_Runic.Features.World.WorldConfig.NinefallLink = cfg.Bind("World - Compatibility", "Ninefall Link", true, "test");
+                var partner = (Heightmap.Biome)NinefallStubV1.NinefallApi.PartnerBit;
+                int onTier = Wub_Runic.Features.World.WorldTiers.TierOf(partner), onBoss = Wub_Runic.Features.World.BossDrops.BossTier(42);
+                Wub_Runic.Features.World.WorldConfig.NinefallLink.Value = false;
+                int offTier = Wub_Runic.Features.World.WorldTiers.TierOf(partner), offBoss = Wub_Runic.Features.World.BossDrops.BossTier(42);
+                int offEik = Wub_Runic.Features.World.BossDrops.BossTier("Eikthyr".GetStableHashCode());
+                Wub_Runic.Features.World.WorldConfig.NinefallLink.Value = true;
+                int backTier = Wub_Runic.Features.World.WorldTiers.TierOf(partner), backBoss = Wub_Runic.Features.World.BossDrops.BossTier(42);
+                Check(onTier == 6 && onBoss == 3 && offTier == 1 && offBoss == 0 && offEik == 1 && backTier == 6 && backBoss == 3,
+                    "W3 Ninefall Link off ignores the link, on restores it",
+                    $"on: tier {onTier}, boss {onBoss}; off: tier {offTier} (want 1), boss {offBoss} (want 0), Eikthyr {offEik}; on again: tier {backTier}, boss {backBoss}");
+            }
+            catch (Exception ex)
+            {
+                notAssessed++;
+                SysConsole.WriteLine("SKIP  W3: could not bind a config entry outside the game (NOT ASSESSED): " + ex.GetBaseException().Message);
+            }
+            finally
+            {
+                Wub_Runic.Features.World.WorldConfig.NinefallLink = null;
+                try { Directory.Delete(root, true); } catch { }
             }
         }
 
