@@ -14,7 +14,7 @@ Offline test of Runic's Ninefall link (`Core/NinefallCompat.cs`, DESIGN.md §4d)
 | W3 | The synced `Ninefall Link` entry (a real BepInEx ConfigEntry in a throwaway folder) off: both answer as without Ninefall; on again: back at once |
 | R1 | The real `Ninefall.Core.dll`: bound, no warning |
 | R2 | The eight vanilla biomes: Ninefall's tier is 0 or the vanilla number |
-| R3 | Every other single-bit biome id Ninefall answers for gets a tier from 1 to 8 (counts only; ids are never printed) |
+| R3 | Every other single-bit biome id Ninefall answers for gets a tier from 1 to 8 (counts only; ids are never printed). NOT ASSESSED when Ninefall answers for none: since Ninefall 63656c8 a partner id is answered only when the game registered that partner biome (Expand World Data and the partner installed) |
 | R4 | Every pair in `NinefallApi.BossPrefabs()`: `BossTierByHash` gives that tier (counts only) |
 
 Build Runic first, then run both through the RAM gate:

@@ -227,7 +227,10 @@ namespace RunicAutoTest
         {
             if (!Chainloader.PluginInfos.ContainsKey("com.monkeymagicman.qolololol"))
             {
-                Result("SKIP", "L6 inscribe paid from a chest", "QoLoLoL (CraftyBoxes) is not loaded: run with RUNIC_AUTOTEST_EXTRA");
+                // L6 is a compat check: it belongs to the run with QoLoLoL in the profile (run-autotest.ps1 -Only BEGL
+                // -ExtraPlugins <QoLoLoL folder>), reported there. The full run is kept without QoLoLoL: its TweakStamina
+                // module changes block stamina and would fail phase J's guard checks (2026-12-08, results-*-v22-full).
+                Result("INFO", "L6 inscribe paid from a chest", "this run has no QoLoLoL: L6 runs in the compat run (-Only BEGL -ExtraPlugins <QoLoLoL>)");
                 yield break;
             }
             CraftingStation cs = EnsureStation();

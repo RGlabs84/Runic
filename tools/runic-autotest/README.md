@@ -14,11 +14,58 @@ The plugin does nothing unless `RUNIC_AUTOTEST_OUT` is set, and it never ships. 
 | `RunicAutoTest.csproj` | net48 plugin. It references `../../bin/Runic.dll` (publicized) and the same libs-Tools DLLs as Runic (`assembly_valheim` publicized) |
 | `src/AutoTest.cs` | Plugin entry, results, the Flat runner, watchdog, quit, mute, screenshots, error capture |
 | `src/WorldEntry.cs` | Character, world (seed `RunicTest01`), loading without the menus, the test spot, helpers |
-| `src/PhasesABC.cs`, `src/PhaseD.cs`, `src/PhasesEFGH.cs`, `src/PhaseI.cs`, `src/PhaseJ.cs`, `src/PhaseK.cs`, `src/PhaseL.cs`, `src/PhaseM.cs` (0.2.2: chest loot only in world-made chests), `src/PhaseN.cs` (0.2.3: the Ninefall link; with `-ExtraPlugins <Ninefall.Core.dll>` it checks the linked tiers and boss tablets, without it only that nothing changes) | The phases |
+| `src/PhasesABC.cs`, `src/PhaseD.cs`, `src/PhasesEFGH.cs`, `src/PhaseI.cs`, `src/PhaseJ.cs`, `src/PhaseK.cs`, `src/PhaseL.cs`, `src/PhaseM.cs` (0.2.2: chest loot only in world-made chests), `src/PhaseN.cs` (0.3.0: the Ninefall link), `src/PhaseT.cs` (0.3.0: every word in ten languages) | The phases |
+| `src/Multiplayer.cs` | The two-party test's two roles (0.3.0): the server role answers `RunicMP_Cmd`; the client joins by address and runs phase M |
 | `run-autotest.sh` | The launcher (Linux) |
-| `run-autotest.ps1` | The launcher on Windows (2026-12-06). No throwaway HOME there: the driver sends every character and world to `<out>\saves` (`RUNIC_AUTOTEST_SAVEDIR`, `Utils.SetSaveDataPath`, Autotester Standard v2 rule 3) and refuses to run otherwise, so each run starts with a fresh character and world and the real saves are never touched; the game's registry settings are exported before the run and imported back after it. (Until 2026-12-08 the test character and world were kept in the real saves folder; their leftovers made runs depend on earlier runs, and phases J and L failed on an encumbered character and stacked stations.) `-Only BELM` runs chosen phases (E and L need B), `-Dry` starts nothing |
+| `run-autotest.ps1` | The launcher on Windows, to the Autotester Standard v2.2 (rebuilt 2026-12-08 on AwayFromHome's rig) |
+| `run-mp.ps1` | The two-party test on Windows (2026-12-08, copied from Njord's rig) |
 
-## Running it
+## Running it on Windows (Autotester Standard v2.2)
+
+Every build and test goes through the RAM gate. A client run takes over the screen: only on the owner's go.
+
+```powershell
+heavy.ps1 4G  runic-build  dotnet build Runic.csproj -c Release
+heavy.ps1 4G  runic-driver dotnet build tools\runic-autotest\RunicAutoTest.csproj -c Release
+heavy.ps1 8G  runic-client powershell -NoProfile -ExecutionPolicy Bypass -File tools\runic-autotest\run-autotest.ps1
+heavy.ps1 8G  runic-qol    powershell -NoProfile -ExecutionPolicy Bypass -File tools\runic-autotest\run-autotest.ps1 -Only BEGL -ExtraPlugins <QoLoLoL folder>
+heavy.ps1 8G  runic-n      powershell -NoProfile -ExecutionPolicy Bypass -File tools\runic-autotest\run-autotest.ps1 -Only N -ExtraPlugins <Ninefall.Core.dll>
+heavy.ps1 12G runic-mp     powershell -NoProfile -ExecutionPolicy Bypass -File tools\runic-autotest\run-mp.ps1 -Ninefall <Ninefall.Core.dll>
+```
+
+(`heavy.ps1` stands for `powershell -NoProfile -ExecutionPolicy Bypass -File %USERPROFILE%\valheim-testbed\heavy.ps1`.)
+
+- **The four runs together are the client evidence for a release.** The full run is kept free of other mods. Its two
+  compat checks say where they run instead (INFO lines, not skips):
+  - L6, inscribing paid from a chest, needs QoLoLoL. QoLoLoL's TweakStamina module changes block stamina and would fail
+    phase J's guard checks, so L6 has its own run with `-Only BEGL`.
+  - N1–N5 need Ninefall.Core: `-Only N`.
+- **The rules every run keeps (the standard's section 2):**
+  - the client is mirrored to `%USERPROFILE%\valheim-testbed\autotest-runic\client-game`, and BepInEx goes only there;
+  - every character and world goes to `<run>\saves` (`RUNIC_AUTOTEST_SAVEDIR`), and the driver refuses to run otherwise, so
+    each run starts fresh;
+  - the registry `HKCU\Software\IronGate` is put back and compared (R92), and every file under
+    `AppData\LocalLow\IronGate` and Steam's `userdata\*\892970` is hashed before and after (R90);
+  - preflight (`-Dry`): missing files, the DLL or the driver older than its source, Steam, a running Valheim, RAM;
+  - the window is 1920 x 1080;
+  - one verdict with its count: any SKIP makes it NOT ASSESSED.
+- **Why the saves rule matters here:** until 2026-12-08 the test character and world were kept in the real saves folder
+  between runs. Their leftovers made runs depend on earlier ones, and phases J and L failed on a good build: an encumbered
+  character could not block, and stations stacked on one spot split their extensions.
+  See `libs-Tools/VALHEIM-CLIENT-TEST-DRIVER-FACTS.md`, addendum 2026-12-08.
+- **`run-mp.ps1`:**
+  - a throwaway dedicated server (port 2730, not public, `-savedir` in the run folder, mirrored to
+    `autotest-runic-mp\server-game`) runs Runic, Ninefall.Core and the driver in its server role;
+  - the real client joins it once, with an empty admin list, so it meets the lock a normal player meets;
+  - phase M: M1 linked on both sides; M2 the same tiers and boss tiers on both sides (D4d.5); M3–M5 the server's synced
+    "Ninefall Link" off reaches the client, a non-admin client cannot turn it on (read-only in its menu, refused at the
+    server), and on again reaches it (D4d.6);
+  - the server is stopped with a save through `stop-request.txt`.
+- **What the two-party run cannot do:** two real clients at once, a second player with its own input, or a second human's
+  judgement. A client can always change its own process (M4 reports that as INFO): ServerSync refuses the change at the
+  server, which keeps every other peer on the server's value.
+
+## Running it on Linux
 
 Build Runic first, then the driver. Run every build and test through the RAM gate, from the mod folder:
 

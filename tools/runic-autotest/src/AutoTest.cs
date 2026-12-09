@@ -91,6 +91,14 @@ namespace RunicAutoTest
             }) { IsBackground = true, Name = "RunicAutoTest backstop" };
             backstop.Start();
 
+            // The dedicated server's half of the two-party test (Multiplayer.cs): no menus, no player; its saves go to -savedir.
+            if (MpRole == "server")
+            {
+                mainRoutine = StartCoroutine(MpServerMain());
+                StartCoroutine(Watchdog());
+                return;
+            }
+
             // Nothing that touches the engine runs here (DDPlaytest: setting engine state from Awake crashed the
             // graphics thread). Main waits for FejdStartup first.
             mainRoutine = StartCoroutine(Main());
@@ -291,6 +299,14 @@ namespace RunicAutoTest
             Log($"saves go to {savePath} (fresh character and world for this run)");
 
             yield return RunPhase("A", "boot", PhaseA);
+            if (!string.IsNullOrEmpty(MpTarget))
+            {
+                yield return MpClientMain();
+                phase = "end";
+                ReportErrors(0, "log over the whole run");
+                yield return Quit();
+                yield break;
+            }
             yield return RunPhase("W", "into a single-player world", EnterWorld);
 
             var phases = new (string, string, Func<IEnumerator>)[]

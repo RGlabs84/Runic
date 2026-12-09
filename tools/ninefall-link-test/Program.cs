@@ -197,7 +197,10 @@ namespace NinefallLinkTest
                 partners++;
                 if (t < 1 || t > 8) bad++;
             }
-            Check(partners > 0 && bad == 0, "R3 partner biome ids get a tier from Ninefall", $"{partners} non-vanilla biome ids answered, {bad} outside 1-8");
+            // Since Ninefall main 63656c8 a partner id gets a tier only when the game gave that partner biome an id (Expand World
+            // Data and the partner installed); with neither, Ninefall answers for none, and R3 has nothing to judge.
+            if (partners == 0) { notAssessed++; SysConsole.WriteLine("SKIP  R3: Ninefall answers for no non-vanilla biome id (no partner biome registered here) (NOT ASSESSED)"); }
+            else Check(bad == 0, "R3 partner biome ids get a tier from Ninefall", $"{partners} non-vanilla biome ids answered, {bad} outside 1-8");
 
             string[] pairs = (string[])api.GetMethod("BossPrefabs").Invoke(null, null);
             int bossOk = 0;

@@ -70,7 +70,9 @@ namespace RunicAutoTest
                 Check(NinefallCompat.RealmTier(Heightmap.Biome.Meadows) == 0 && NinefallCompat.BossTierByHash(0) == 0 && !NinefallCompat.Linked && wrongVanilla.Count == 0,
                     "N0 without Ninefall: no link, every answer 0, vanilla tiers unchanged",
                     $"linked={NinefallCompat.Linked}; {NVanilla.Count - wrongVanilla.Count} of {NVanilla.Count} vanilla tiers right{(wrongVanilla.Count > 0 ? ": " + string.Join(", ", wrongVanilla) : "")}");
-                Result("SKIP", "N1-N5 with Ninefall", "NOT ASSESSED: Ninefall.Core.dll is not in the profile (run-autotest.ps1 -ExtraPlugins)");
+                // This is the without-Ninefall run: N0 is its claim. N1-N5 belong to the run with Ninefall.Core in the profile
+                // (run-autotest.ps1 -ExtraPlugins <Ninefall.Core.dll>), reported there; not a skipped check here.
+                Result("INFO", "N1-N5 with Ninefall", "this run has no Ninefall.Core: N1-N5 run in the with-Ninefall run (-ExtraPlugins)");
             }
             else
             {
