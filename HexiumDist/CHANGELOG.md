@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-09)
 
 Runic speaks your language, and is ready for Ninefall. Built for Valheim 1.0.32.
 **The server and every player must update together** (0.3.0 turns away older versions).

@@ -338,7 +338,7 @@ Setting names and descriptions are in English only: they are the config file's o
 
 {{rune ᛟ | CREDITS | THANK YOU | 1b1b1b | c9a227 | 1b1b1b}}
 
-**Needs:** BepInExPack for Valheim · JsonDotNET · **Carries:** ServerSync by blaxxun · **Built on the shoulders of** *Wings of the Valkyrie*, *Mists of Avalor*, *Yggdrasil's Reckoning*, *TerroritySmellatory*, *BlightedWorldHeart*, *VikingOS* and *BetterWorlds* · **Works with** *The Wastes* by MonkeyMagicMan (optional) · *Made by Wubarrk.* · **License:** MIT
+**Needs:** BepInExPack for Valheim · JsonDotNET · **Carries:** ServerSync by blaxxun · **Built on the shoulders of** *Wings of the Valkyrie*, *Mists of Avalor*, *Yggdrasil's Reckoning*, *TerroritySmellatory*, *BlightedWorldHeart*, *Njord* (the language loader), *VikingOS* and *BetterWorlds* · **Works with** *The Wastes* by MonkeyMagicMan (optional) · *Made by Wubarrk.* · **License:** MIT
 
 <details>
 <summary>ᛟ <b>The runes on this page</b> — every banner is sealed with one</summary>

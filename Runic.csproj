@@ -167,7 +167,7 @@
   <!-- Fold after every build (ported from TerroritySmellatory's TSFold target): stage the DLL, stamp the manifest,
        validate both stores' rules and pack HexiumDist/Runic-v<ver>[-hexium].zip. Never fails the build. -->
   <Target Name="RunicFold" AfterTargets="Build" Condition="'$(RunicSkipDist)' != 'true'">
-    <Exec Command="python3 -I &quot;$(MSBuildProjectDirectory)/tools/fold.py&quot; --version $(RunicVersion) --prerelease &quot;$(RunicPreRelease)&quot; --dist &quot;$(MSBuildProjectDirectory)/HexiumDist&quot; --dll &quot;$(MSBuildProjectDirectory)/$(OutputPath)$(AssemblyName).dll&quot;" ContinueOnError="true" />
+    <Exec Command="python -X utf8 -I &quot;$(MSBuildProjectDirectory)/tools/fold.py&quot; --version $(RunicVersion) --prerelease &quot;$(RunicPreRelease)&quot; --dist &quot;$(MSBuildProjectDirectory)/HexiumDist&quot; --dll &quot;$(MSBuildProjectDirectory)/$(OutputPath)$(AssemblyName).dll&quot;" ContinueOnError="true" />
   </Target>
 
 </Project>

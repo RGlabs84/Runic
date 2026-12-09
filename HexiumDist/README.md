@@ -3,7 +3,7 @@
 # ᚨ Runic
 
 ![ᚨ RUNIC · THE ELDER FUTHARK, AWAKE](https://img.shields.io/badge/RUNIC-THE_ELDER_FUTHARK%2C_AWAKE-2c5a63?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgMUw4IDVNMyA1TDggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGFhNGE5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.2.2](https://img.shields.io/badge/VERSION-0.2.2-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.3.0](https://img.shields.io/badge/VERSION-0.3.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![STATUS · ALPHA](https://img.shields.io/badge/STATUS-ALPHA-b8860b?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · SERVER-AUTHORITATIVE](https://img.shields.io/badge/CLIENT_%2B_SERVER-SERVER--AUTHORITATIVE-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
@@ -21,7 +21,7 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 
 ---
 
-![ᛞ NEW IN 0.2.2 · RUNIC SPEAKS YOUR LANGUAGE](https://img.shields.io/badge/NEW_IN_0.2.2-RUNIC_SPEAKS_YOUR_LANGUAGE-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.3.0 · RUNIC SPEAKS YOUR LANGUAGE](https://img.shields.io/badge/NEW_IN_0.3.0-RUNIC_SPEAKS_YOUR_LANGUAGE-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
 **Every rune, spell, window and message in your game's language.**
 
@@ -401,7 +401,7 @@ Setting names and descriptions are in English only: they are the config file's o
 
 ![ᛟ CREDITS · THANK YOU](https://img.shields.io/badge/CREDITS-THANK_YOU-1b1b1b?style=for-the-badge&labelColor=c9a227&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMiAxM0w4IDZMNSAyTDIgNkw4IDEzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYjFiMWIiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
 
-**Needs:** BepInExPack for Valheim · JsonDotNET · **Carries:** ServerSync by blaxxun · **Built on the shoulders of** *Wings of the Valkyrie*, *Mists of Avalor*, *Yggdrasil's Reckoning*, *TerroritySmellatory*, *BlightedWorldHeart*, *VikingOS* and *BetterWorlds* · **Works with** *The Wastes* by MonkeyMagicMan (optional) · *Made by Wubarrk.* · **License:** MIT
+**Needs:** BepInExPack for Valheim · JsonDotNET · **Carries:** ServerSync by blaxxun · **Built on the shoulders of** *Wings of the Valkyrie*, *Mists of Avalor*, *Yggdrasil's Reckoning*, *TerroritySmellatory*, *BlightedWorldHeart*, *Njord* (the language loader), *VikingOS* and *BetterWorlds* · **Works with** *The Wastes* by MonkeyMagicMan (optional) · *Made by Wubarrk.* · **License:** MIT
 
 <details>
 <summary>ᛟ <b>The runes on this page</b> — every banner is sealed with one</summary>
