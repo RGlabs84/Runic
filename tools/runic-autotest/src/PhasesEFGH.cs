@@ -23,20 +23,7 @@ namespace RunicAutoTest
         static CraftingStation EnsureStation()
         {
             if (station != null) return station;
-            // The test world is kept between runs, and every run placed its station on the same spot: stations piled up
-            // there, and each extension attaches to the nearest one, so this run's station got only some of them (phase L
-            // "Needs station level 6" with 4 extensions attached, 2026-12-08 diag-BEGL). Earlier runs' Runic pieces go first.
             Vector3 spot = Origin + Fwd * 4f;
-            int cleared = 0;
-            foreach (Piece old in UnityEngine.Object.FindObjectsByType<Piece>(FindObjectsSortMode.None))
-            {
-                if (old == null || Vector3.Distance(old.transform.position, spot) > 12f) continue;
-                string n = Utils.GetPrefabName(old.gameObject);
-                if (n != RunicIds.Station && !n.StartsWith("Runic_Station_Ext", StringComparison.Ordinal)) continue;
-                ZNetView v = old.GetComponent<ZNetView>();
-                if (v != null && v.IsValid()) { v.ClaimOwnership(); v.Destroy(); cleared++; }
-            }
-            if (cleared > 0) Result("INFO", "earlier runs' station pieces removed", $"{cleared} Runic station piece(s) within 12 m of the spot");
             GameObject go = PlacePiece(RunicIds.Station, spot, Quaternion.LookRotation(-Fwd));
             station = go != null ? go.GetComponent<CraftingStation>() : null;
             return station;

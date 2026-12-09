@@ -40,6 +40,8 @@ namespace RunicAutoTest
         static DateTime startedUtc;
         static Coroutine mainRoutine;
 
+        static string saveDir, saveRefusal;
+
         const string WorldName = "RunicAutoTest";
         const string WorldSeed = "RunicTest01";
         const string CharacterFile = "runicautotest";
@@ -60,6 +62,20 @@ namespace RunicAutoTest
             Directory.CreateDirectory(Img);
             if (float.TryParse(Environment.GetEnvironmentVariable("RUNIC_AUTOTEST_TIMEOUT") ?? "", NumberStyles.Float, IC, out float t) && t > 60f)
                 timeoutSeconds = t;
+
+            // Every character and world this run makes goes to the run's own save folder (BlightedHeart's bh-autotest pattern,
+            // libs-Tools VALHEIM-CLIENT-TEST-DRIVER-FACTS.md): a fresh character and world each run, and the owner's real saves
+            // are never touched. Utils.SetSaveDataPath is what the dedicated server's -savedir calls; the client never parses
+            // -savedir, so the driver sets it. The kept test character and world leaked state between runs (2026-12-08: leftover
+            // items made the character encumbered, stations stacked on one spot, J and L failed); refuse to run without it.
+            saveDir = Environment.GetEnvironmentVariable("RUNIC_AUTOTEST_SAVEDIR");
+            if (!string.IsNullOrEmpty(saveDir))
+            {
+                Directory.CreateDirectory(saveDir);
+                Utils.SetSaveDataPath(saveDir);
+            }
+            else
+                saveRefusal = "RUNIC_AUTOTEST_SAVEDIR is not set: the run would use the owner's real saves and a character kept from earlier runs";
 
             ErrorWatch.Install();
             H = new Harmony("wubarrk.runicautotest");
@@ -261,6 +277,18 @@ namespace RunicAutoTest
             }
             StartCoroutine(Mute());
             yield return new WaitForSecondsRealtime(4f);
+
+            string savePath = Utils.GetSaveDataPath(FileHelpers.FileSource.Local);
+            if (saveRefusal == null && !Path.GetFullPath(savePath).StartsWith(Path.GetFullPath(saveDir), StringComparison.OrdinalIgnoreCase))
+                saveRefusal = $"the save path is {savePath}, not the run's {saveDir}";
+            if (saveRefusal != null)
+            {
+                phase = "safety";
+                Result("FAIL", "saves in the run's own folder", saveRefusal + ": nothing run");
+                yield return Quit("safety refusal");
+                yield break;
+            }
+            Log($"saves go to {savePath} (fresh character and world for this run)");
 
             yield return RunPhase("A", "boot", PhaseA);
             yield return RunPhase("W", "into a single-player world", EnterWorld);

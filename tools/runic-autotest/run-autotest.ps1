@@ -6,10 +6,11 @@
 # command line, the way Gale starts a profile.
 #
 # WHAT IS DIFFERENT FROM LINUX, read before running:
-#   - There is no throwaway HOME on Windows. The test character ("runicautotest") and world ("RunicAutoTest") are written
-#     to the REAL saves folder (%USERPROFILE%\AppData\LocalLow\IronGate\Valheim, characters_local / worlds_local). They
-#     are test saves under their own names; nothing else there is read, changed or deleted, and they are kept for the
-#     next run.
+#   - There is no throwaway HOME on Windows. Instead the driver sends every character and world to <out>\saves
+#     (RUNIC_AUTOTEST_SAVEDIR, Utils.SetSaveDataPath; BlightedHeart's bh-autotest pattern) and refuses to run otherwise:
+#     each run starts with a fresh test character and world, and the owner's real saves are never read or written.
+#     (Until 2026-12-08 the test character and world were kept in the real saves folder between runs; their leftovers
+#     made runs depend on earlier runs: an encumbered character, stations stacked on one spot. See README.)
 #   - The game's settings live in the registry (HKCU\Software\IronGate\Valheim). Starting windowed at 1280 x 720 writes
 #     the window size there, so the key is exported before the run and imported back after it.
 #   - One heavy job at a time on this machine (no heavy.sh here): run it only when no build, server or other client runs.
@@ -68,7 +69,7 @@ $onlyText = if ($Only) { $Only } else { "(all phases)" }
 
 Write-Output "run-autotest.ps1: Runic $(Get-Md5Short $RunicDll) ($RunicDll), driver $(Get-Md5Short $DriverDll) ($DriverDll)"
 Write-Output "  out $Out; profile $ProfileDir (fresh); phases $onlyText; time limit $TimeoutSeconds s"
-Write-Output "  saves: the REAL folder $Saves (test character 'runicautotest', test world 'RunicAutoTest' only)"
+Write-Output "  saves: the run's own folder $Out\saves (a fresh test character and world; the real saves are not touched)"
 
 $missing = @()
 foreach ($f in @($RunicDll, $DriverDll, $PackZip, $GameExe, (Join-Path $Game "winhttp.dll"))) {
@@ -91,8 +92,6 @@ if ($Dry) {
         Where-Object { (Test-Path $RunicDll) -and $_.LastWriteTimeUtc -gt (Get-Item $RunicDll).LastWriteTimeUtc })
     if ($newer.Count -gt 0) { Write-Output "  WARNING: $($newer.Count) source file(s) newer than Runic.dll (e.g. $($newer[0].Name)): rebuild first" }
     else { Write-Output "  Runic.dll is newer than every source file" }
-    $have = @("characters_local\runicautotest.fch", "worlds_local\RunicAutoTest.fwl") | Where-Object { Test-Path (Join-Path $Saves $_) }
-    if ($have.Count -gt 0) { Write-Output "  test saves already there: $($have -join ', ')" } else { Write-Output "  no test saves yet: the run creates them (a new world generates on its first load)" }
     Write-Output "(-Dry: nothing started)"
     exit 0
 }
@@ -174,6 +173,7 @@ $doneFile = Join-Path $Out "done.txt"
 if (Test-Path $doneFile) { Remove-Item -Force -Path $doneFile -Confirm:$false }   # a stale flag would end the wait at once
 $env:RUNIC_AUTOTEST_OUT = $Out
 $env:RUNIC_AUTOTEST_TIMEOUT = "$TimeoutSeconds"
+$env:RUNIC_AUTOTEST_SAVEDIR = Join-Path $Out "saves"
 if ($Only) { $env:RUNIC_AUTOTEST_ONLY = $Only } else { Remove-Item Env:\RUNIC_AUTOTEST_ONLY -ErrorAction SilentlyContinue }
 $env:SteamAppId = "892970"
 # Doorstop 4 names first, the doorstop 3 names after them: whichever proxy the game folder holds reads its own.
@@ -223,7 +223,7 @@ if ($prefsSaved) {
 foreach ($pair in @(
         @((Join-Path $ProfileDir "BepInEx\LogOutput.log"), "LogOutput.log"),
         @((Join-Path $Saves "Player.log"), "Player.log"),
-        @((Join-Path $Saves "worlds_local\RunicAutoTest.runic.json"), "RunicAutoTest.runic.json"))) {
+        @((Join-Path $Out "saves\worlds_local\RunicAutoTest.runic.json"), "RunicAutoTest.runic.json"))) {
     if (Test-Path $pair[0]) { Copy-Item -Force -Path $pair[0] -Destination (Join-Path $Out $pair[1]) }
 }
 
@@ -249,7 +249,8 @@ $errLines | Select-Object -First 60 | ForEach-Object { "$($_.LineNumber): $($_.L
 Write-Output ""
 $shots = if (Test-Path (Join-Path $Out "img")) { @(Get-ChildItem (Join-Path $Out "img")).Count } else { 0 }
 Write-Output "screenshots: $shots in $Out\img"
-Write-Output "test saves kept in ${Saves}: characters_local\runicautotest.*, worlds_local\RunicAutoTest.*"
+Write-Output "this run's test character and world: $Out\saves (thrown away with the run; the real saves were not touched)"
+Remove-Item Env:\RUNIC_AUTOTEST_SAVEDIR -ErrorAction SilentlyContinue
 
 # ---- the verdict: PASS, FAIL or NOT ASSESSED, never a silent pass. Ranked FAIL > NOT ASSESSED > PASS.
 $nPass = 0; $nFail = 0

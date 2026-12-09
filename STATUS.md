@@ -6,17 +6,15 @@
   the Ninefall link (DESIGN 4d, synced "Ninefall Link" switch) and 9L (DESIGN 4e: 478 tokens x 9 languages, machine-made).
 - **Tests (Windows, DLL md5 c8e3ecd9):** build 0/0; refcheck client + server OK (23259 refs, 77 Harmony targets);
   check_translations 0 failed of 22486; link test 11 of 11; server smoke PASS alone and with Ninefall.Core (9L 4 of 4 each);
-  autotest phase N with Ninefall.Core 20 of 20; full autotest FAIL 355 of 394 (A W B C D E F G I K M N T H all pass; T 32 of 32).
-- **Open: the full autotest's J and L sections fail** (shield blocks never start; the station loses extensions mid-run).
-  Both passed on the 9L code at 10:38 and B+J alone passes 93 of 93 on this DLL: the rig leans on state kept between runs
-  (the test character and world persist). Found so far: leftovers made the character encumbered (fixed: unequipped
-  leftovers removed); stations stacked on one spot (fixed: earlier runs' station pieces removed). Not found yet: why J's
-  shield and L's extensions fail after the cleanup. Next: a deterministic start (fresh character and world per run).
-- **Review page for the owner:** https://claude.ai/artifact/AMq3U5mjaVo95GjZ2gQbCw (5 spellbook pictures, verdicts to `picks`).
-- **Next step:** read the page's verdicts back (db_list picks); fix the rig's start state; release 0.3.0 through `mod-release`
-  on the owner's word, with the next feature release.
+  full client autotest PASS 396 of 396 (2 skipped by design); phase N with Ninefall.Core PASS 20 of 20.
+- **Rig fixed 2026-12-08:** the autotest sends every save to `<run>\saves` (Autotester Standard v2 rule 3, BlightedHeart's
+  pattern) and refuses otherwise: fresh character and world each run, real saves untouched. The kept test character and
+  world had made J and L fail (encumbrance, stacked stations). Lesson written to libs-Tools.
+- **Owner 2026-12-08:** does not read the nine languages, so the picture review of them is waived (D4e.4 stays not
+  assessed; the review page https://claude.ai/artifact/AMq3U5mjaVo95GjZ2gQbCw can be ignored).
+- **Next step:** release 0.3.0 through `mod-release` on the owner's word, with the next feature release.
 - **Released:** 0.2.2 on 2026-12-06 (tag v0.2.2). New Dawn still runs 0.2.1.
-- **Blocked on:** the owner's verdicts on the review page.
+- **Blocked on:** nothing.
 - **Files in progress:** none outside the PR (the 11 .sh/.py "modified" entries in the main checkout are Windows exec-bit
   loss; never commit them).
 <!-- /CHECKPOINT -->
