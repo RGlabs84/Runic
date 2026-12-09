@@ -1,17 +1,17 @@
 # Runic: status and handoff
 
 <!-- CHECKPOINT -->
-- **Updated:** 2026-12-08.
+- **Updated:** 2026-12-09.
 - **Current task:** Runic 0.3.0 on PR https://github.com/RGlabs84/Runic/pull/1 (branch `feat/ninefall-compat`), ready for review:
   the Ninefall link (DESIGN 4d, synced "Ninefall Link" switch) and 9L (DESIGN 4e: 478 tokens x 9 languages, machine-made).
-- **Tests (Windows, DLL md5 c8e3ecd9):** build 0/0; refcheck client + server OK (23259 refs, 77 Harmony targets);
-  check_translations 0 failed of 22486; link test 11 of 11; server smoke PASS alone and with Ninefall.Core (9L 4 of 4 each);
-  full client autotest PASS 396 of 396 (2 skipped by design); phase N with Ninefall.Core PASS 20 of 20.
-- **Rig fixed 2026-12-08:** the autotest sends every save to `<run>\saves` (Autotester Standard v2 rule 3, BlightedHeart's
-  pattern) and refuses otherwise: fresh character and world each run, real saves untouched. The kept test character and
-  world had made J and L fail (encumbrance, stacked stations). Lesson written to libs-Tools.
-- **Owner 2026-12-08:** does not read the nine languages, so the picture review of them is waived (D4e.4 stays not
-  assessed; the review page https://claude.ai/artifact/AMq3U5mjaVo95GjZ2gQbCw can be ignored).
+- **Tests (Windows, DLL md5 c8e3ecd9):** build 0/0; refcheck client + server OK; check_translations 0 failed of 22486; server
+  smoke PASS alone and with Ninefall.Core (9L 4 of 4 each). Rig at Autotester Standard v2.2 (private copy, fresh saves,
+  1920 x 1080, R90 + R92, any SKIP = NOT ASSESSED): full client run PASS 398 of 398; QoLoLoL compat (BEGL) PASS 90 of 90;
+  two-party test 19 of 20 (M1-M5 pass; M2b NOT ASSESSED). Link test 10 of 10 run (R3 NOT ASSESSED).
+- **Not assessed, and why:** partner-realm ids against Ninefall main (link test R3, autotest N3, two-party M2b): Ninefall now
+  asks Expand World Data at run time and no test profile registers the partner biomes yet (Ninefall's phase P, theirs to set
+  up). With the 2026-12-07 Ninefall build they passed (N3 2 of 2, M2 2 partner ids on both sides). D4e.4: the owner waived
+  the picture review of the nine languages (does not read them).
 - **Next step:** release 0.3.0 through `mod-release` on the owner's word, with the next feature release.
 - **Released:** 0.2.2 on 2026-12-06 (tag v0.2.2). New Dawn still runs 0.2.1.
 - **Blocked on:** nothing.
