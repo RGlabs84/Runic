@@ -47,6 +47,7 @@ namespace Wub_Runic.Features.World
         private const string StonesSection = "World - Rune Stones";
         private const string ChestsSection = "World - Chests";
         private const string DropsSection = "World - Drops";
+        private const string CompatSection = "World - Compatibility";
 
         internal static ConfigEntry<int> StonesPerDungeon;
         internal static ConfigEntry<int> StonesPerCamp;
@@ -62,6 +63,10 @@ namespace Wub_Runic.Features.World
         internal static ConfigEntry<bool> BossOnePerPlayer;
         internal static ConfigEntry<float> ShardChanceOneStar;
         internal static ConfigEntry<float> ShardChanceTwoStar;
+        internal static ConfigEntry<bool> NinefallLink;
+
+        /// <summary>The Ninefall link is on (DESIGN §4d). On when the entry is not bound yet: the default.</summary>
+        internal static bool NinefallLinkOn => NinefallLink == null || NinefallLink.Value;
 
         internal static void Bind()
         {
@@ -108,6 +113,9 @@ namespace Wub_Runic.Features.World
             ShardChanceTwoStar = RunicConfig.Synced(RunicConfig.File, DropsSection, "Shard Chance 2 Star", 0.35f,
                 new ConfigDescription("Chance a 2-star (or higher) monster drops one Rune Shard of the tier of the biome it died in.",
                     new AcceptableValueRange<float>(0f, 1f)));
+
+            NinefallLink = RunicConfig.Synced(CompatSection, "Ninefall Link", true,
+                "Only matters with Ninefall installed. On: a partner realm's own biome rolls the runes of its Ninefall tier in stones, chests and shards, and Ninefall's realm bosses drop their tier's tablets. Off: those realms count as tier 1 and those bosses drop no tablets, as without Ninefall.");
         }
     }
 

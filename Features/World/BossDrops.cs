@@ -80,7 +80,10 @@ namespace Wub_Runic.Features.World
 
         private static readonly HashSet<string> Warned = new HashSet<string>();
 
-        private static int BossTier(ZDO zdo)
+        private static int BossTier(ZDO zdo) => BossTier(zdo.GetPrefab());
+
+        /// <summary>The boss tier of a prefab hash: the vanilla eight and Ragnaros, then Ninefall's realm bosses; 0 for none.</summary>
+        private static int BossTier(int hash)
         {
             if (_tierByPrefabHash == null)
             {
@@ -89,7 +92,11 @@ namespace Wub_Runic.Features.World
                 map[RagnarosPrefab.GetStableHashCode()] = WastesBoss;
                 _tierByPrefabHash = map;
             }
-            return _tierByPrefabHash.TryGetValue(zdo.GetPrefab(), out int tier) ? tier : 0;
+            if (_tierByPrefabHash.TryGetValue(hash, out int tier)) return tier;
+            // A Ninefall realm boss (DESIGN §4d). Misses are not cached: Ninefall's bosses register one by one as they are
+            // built, and the call is a delegate over static data.
+            int realmBoss = WorldConfig.NinefallLinkOn ? NinefallCompat.BossTierByHash(hash) : 0;
+            return realmBoss > 0 ? realmBoss : 0;
         }
 
         // Priority.Last + __runOriginal: if another mod's prefix cancels the death, no tablets either.

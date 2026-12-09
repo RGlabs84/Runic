@@ -24,12 +24,20 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 
 ---
 
-{{rune ᛞ | NEW IN {{version}} | THE WORLD'S CHESTS, AND GEAR THAT KEEPS ITS LOOK | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | RUNIC SPEAKS YOUR LANGUAGE | 8b1e1e}}
 
-**Runic loot only from chests the world made, and carved gear that looks like itself.**
+**Every rune, spell, window and message in your game's language.**
 
 | You | It |
 |---|---|
+| **play Valheim in German, French, Spanish, Brazilian Portuguese, Russian, Polish, Chinese, Korean or Japanese** | Runic's spell names, tablets, shards, armor, the spellbook, the Inscribe panel and every message follow the game's language. Change it in the game's settings and Runic follows |
+| **spot a clumsy word** | the nine translations are machine-made and await native speakers: fix any word for yourself in a minute, with no rebuild (see *Fix a word, or add your language* below), and send it to us if you like |
+| **run a server** | nothing to set: each player sees their own language. Setting names and descriptions stay English |
+| **play on a server** | everyone updates together: this version turns away older ones |
+
+🔹 0.2.2 kept Runic's loot to the world's own chests and gave carved gear its own look back: below and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
+
+---|---|
 | **build a crypt or camp chest** with a mod that puts them in the build menu | it holds no rune tablets and no Rune Shards. Only chests the world generated roll them. Each of those: {{gen chest_odds}} |
 | **carve a rune** into a weapon, shield, bow or armor piece | the item keeps its own look. Its rune shows as runes moving on the weapon, the colour of its swing and a spray of runes when it bursts, all in your colour |
 | **liked the old glow** on the item itself | turn {{key Item Glow}} on. It is yours alone |
@@ -250,6 +258,13 @@ Open your inventory and drag the bar where you want it: the place is saved ({{ke
 </details>
 
 <details>
+<summary>🛠️ <b>Fix a word, or add your language</b></summary>
+
+Runic writes every English word it uses to `BepInEx/config/Runic/Translations/TEMPLATE-English.json`. Copy the lines you want into a file of your own, say `BepInEx/config/Runic/Translations/German/my-words.json`, and change the text after the colon. The folder name is the game's own name for the language (`German`, `Portuguese_Brazilian`, `Chinese`, ...): a new folder adds a new language. Keep `$1` and `$2` where they are (they are the values) and do not rename the keys. Your file wins over the built-in words, key by key, the next time the game starts; a broken file is skipped with a warning in the log, and the built-in words stay.
+
+</details>
+
+<details>
 <summary>🛠️ <b>Too many runes on your weapon?</b></summary>
 
 Turn {{key Rune Particles}} off. If you liked the old glow on the item itself, turn {{key Item Glow}} on and set {{key Glow Intensity}}. These are yours alone and never synced.
@@ -288,6 +303,8 @@ Turn {{key Rune Particles}} off. If you liked the old glow on the item itself, t
 
 {{rune ᛚ | SETTINGS | CONFIGURATION MANAGER · F1 | b8860b}}
 
+Setting names and descriptions are in English only: they are the config file's own keys (renaming them would lose every server's settings), and Configuration Manager cannot translate them.
+
 <details>
 <summary>🔒 <b>Server-synced</b> — set on the server, locked to admins</summary>
 
@@ -321,7 +338,7 @@ Turn {{key Rune Particles}} off. If you liked the old glow on the item itself, t
 
 {{rune ᛟ | CREDITS | THANK YOU | 1b1b1b | c9a227 | 1b1b1b}}
 
-**Needs:** BepInExPack for Valheim · JsonDotNET · **Carries:** ServerSync by blaxxun · **Built on the shoulders of** *Wings of the Valkyrie*, *Mists of Avalor*, *Yggdrasil's Reckoning*, *TerroritySmellatory*, *BlightedWorldHeart*, *VikingOS* and *BetterWorlds* · **Works with** *The Wastes* by MonkeyMagicMan (optional) · *Made by Wubarrk.* · **License:** MIT
+**Needs:** BepInExPack for Valheim · JsonDotNET · **Carries:** ServerSync by blaxxun · **Built on the shoulders of** *Wings of the Valkyrie*, *Mists of Avalor*, *Yggdrasil's Reckoning*, *TerroritySmellatory*, *BlightedWorldHeart*, *Njord* (the language loader), *VikingOS* and *BetterWorlds* · **Works with** *The Wastes* by MonkeyMagicMan (optional) · *Made by Wubarrk.* · **License:** MIT
 
 <details>
 <summary>ᛟ <b>The runes on this page</b> — every banner is sealed with one</summary>

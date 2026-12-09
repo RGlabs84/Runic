@@ -330,7 +330,7 @@ namespace Wub_Runic.Features.Inscriptions
             if (_item == null) { GUILayout.Label(L("$runic_inscr_pick_item"), _hint); return; }
             if (_rune == null) { GUILayout.Label(L("$runic_inscr_pick_rune"), _hint); return; }
 
-            GUILayout.Label($"{L(ItemRunes.IsArmor(_item) ? "$runic_inscr_burst_armor" : "$runic_inscr_burst")}: {_rune.BurstText}", _detail);
+            GUILayout.Label($"{L(ItemRunes.IsArmor(_item) ? "$runic_inscr_burst_armor" : "$runic_inscr_burst")}: {L(_rune.BurstTextToken)}", _detail);
             if (ItemRunes.IsArmor(_item))
                 GUILayout.Label($"<color={GiltFrameTheme.HexMuted}>{InscriptionsFeature.ArmorHitsToBurst.Value} {L("$runic_inscr_charge_taken")}</color>", _detail);
             GUILayout.Label(L("$runic_inscr_cost"), GiltFrameTheme.Header);

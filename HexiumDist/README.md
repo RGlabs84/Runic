@@ -3,7 +3,7 @@
 # ᚨ Runic
 
 ![ᚨ RUNIC · THE ELDER FUTHARK, AWAKE](https://img.shields.io/badge/RUNIC-THE_ELDER_FUTHARK%2C_AWAKE-2c5a63?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgMUw4IDVNMyA1TDggOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGFhNGE5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
-![VERSION · 0.2.2](https://img.shields.io/badge/VERSION-0.2.2-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.3.0](https://img.shields.io/badge/VERSION-0.3.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![STATUS · ALPHA](https://img.shields.io/badge/STATUS-ALPHA-b8860b?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · SERVER-AUTHORITATIVE](https://img.shields.io/badge/CLIENT_%2B_SERVER-SERVER--AUTHORITATIVE-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
@@ -21,12 +21,20 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 
 ---
 
-![ᛞ NEW IN 0.2.2 · THE WORLD'S CHESTS, AND GEAR THAT KEEPS ITS LOOK](https://img.shields.io/badge/NEW_IN_0.2.2-THE_WORLD%27S_CHESTS%2C_AND_GEAR_THAT_KEEPS_ITS_LOOK-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.3.0 · RUNIC SPEAKS YOUR LANGUAGE](https://img.shields.io/badge/NEW_IN_0.3.0-RUNIC_SPEAKS_YOUR_LANGUAGE-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**Runic loot only from chests the world made, and carved gear that looks like itself.**
+**Every rune, spell, window and message in your game's language.**
 
 | You | It |
 |---|---|
+| **play Valheim in German, French, Spanish, Brazilian Portuguese, Russian, Polish, Chinese, Korean or Japanese** | Runic's spell names, tablets, shards, armor, the spellbook, the Inscribe panel and every message follow the game's language. Change it in the game's settings and Runic follows |
+| **spot a clumsy word** | the nine translations are machine-made and await native speakers: fix any word for yourself in a minute, with no rebuild (see *Fix a word, or add your language* below), and send it to us if you like |
+| **run a server** | nothing to set: each player sees their own language. Setting names and descriptions stay English |
+| **play on a server** | everyone updates together: this version turns away older ones |
+
+🔹 0.2.2 kept Runic's loot to the world's own chests and gave carved gear its own look back: below and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
+
+---|---|
 | **build a crypt or camp chest** with a mod that puts them in the build menu | it holds no rune tablets and no Rune Shards. Only chests the world generated roll them. Each of those: **25%** a rune tablet · **35%** 1–2 Rune Shards |
 | **carve a rune** into a weapon, shield, bow or armor piece | the item keeps its own look. Its rune shows as runes moving on the weapon, the colour of its swing and a spray of runes when it bursts, all in your colour |
 | **liked the old glow** on the item itself | turn `Item Glow` on. It is yours alone |
@@ -313,6 +321,13 @@ Open your inventory and drag the bar where you want it: the place is saved (`Spe
 </details>
 
 <details>
+<summary>🛠️ <b>Fix a word, or add your language</b></summary>
+
+Runic writes every English word it uses to `BepInEx/config/Runic/Translations/TEMPLATE-English.json`. Copy the lines you want into a file of your own, say `BepInEx/config/Runic/Translations/German/my-words.json`, and change the text after the colon. The folder name is the game's own name for the language (`German`, `Portuguese_Brazilian`, `Chinese`, ...): a new folder adds a new language. Keep `$1` and `$2` where they are (they are the values) and do not rename the keys. Your file wins over the built-in words, key by key, the next time the game starts; a broken file is skipped with a warning in the log, and the built-in words stay.
+
+</details>
+
+<details>
 <summary>🛠️ <b>Too many runes on your weapon?</b></summary>
 
 Turn `Rune Particles` off. If you liked the old glow on the item itself, turn `Item Glow` on and set `Glow Intensity`. These are yours alone and never synced.
@@ -351,6 +366,8 @@ Turn `Rune Particles` off. If you liked the old glow on the item itself, turn `I
 
 ![ᛚ SETTINGS · CONFIGURATION MANAGER · F1](https://img.shields.io/badge/SETTINGS-CONFIGURATION_MANAGER_%C2%B7_F1-b8860b?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDdiYzc4IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
 
+Setting names and descriptions are in English only: they are the config file's own keys (renaming them would lose every server's settings), and Configuration Manager cannot translate them.
+
 <details>
 <summary>🔒 <b>Server-synced</b> — set on the server, locked to admins</summary>
 
@@ -384,7 +401,7 @@ Turn `Rune Particles` off. If you liked the old glow on the item itself, turn `I
 
 ![ᛟ CREDITS · THANK YOU](https://img.shields.io/badge/CREDITS-THANK_YOU-1b1b1b?style=for-the-badge&labelColor=c9a227&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMiAxM0w4IDZMNSAyTDIgNkw4IDEzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYjFiMWIiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
 
-**Needs:** BepInExPack for Valheim · JsonDotNET · **Carries:** ServerSync by blaxxun · **Built on the shoulders of** *Wings of the Valkyrie*, *Mists of Avalor*, *Yggdrasil's Reckoning*, *TerroritySmellatory*, *BlightedWorldHeart*, *VikingOS* and *BetterWorlds* · **Works with** *The Wastes* by MonkeyMagicMan (optional) · *Made by Wubarrk.* · **License:** MIT
+**Needs:** BepInExPack for Valheim · JsonDotNET · **Carries:** ServerSync by blaxxun · **Built on the shoulders of** *Wings of the Valkyrie*, *Mists of Avalor*, *Yggdrasil's Reckoning*, *TerroritySmellatory*, *BlightedWorldHeart*, *Njord* (the language loader), *VikingOS* and *BetterWorlds* · **Works with** *The Wastes* by MonkeyMagicMan (optional) · *Made by Wubarrk.* · **License:** MIT
 
 <details>
 <summary>ᛟ <b>The runes on this page</b> — every banner is sealed with one</summary>

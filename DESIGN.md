@@ -382,6 +382,66 @@ The total is 36 runes. Cooldown seconds and magnitudes are set in the balance pa
 - **Bug fixed in this release:** `WorldTiers.TierOf` returned T1 for the Wastes biome (id 1024 via EWD), so Wastes
   tombs and chests rolled Meadows runes. The Wastes now counts as T7, and its pool adds the Wastes spells.
 
+### 4d. Ninefall (release 0.3.0)
+
+Ninefall is an upcoming Valheim overhaul from the same studio. It adds no player magic of its own: Runic is its magic system.
+Ninefall publishes a small read-only API, `Ninefall.Core.NinefallApi` (API version 1), and Runic asks it two questions. The
+details of Ninefall's realms stay in Ninefall's own design and are not repeated here.
+
+**What it fixes on a Ninefall world:**
+
+| # | Where in Runic | What Ninefall changes | Without the link |
+|---|---|---|---|
+| R1 | `BossDrops.BossTier`: the vanilla eight by prefab hash | Some realm bosses are new prefabs | Those bosses drop no tablets |
+| R2 | `WorldTiers.TierOf`: unknown biomes fall to `return 1` | A realm can be a partner mod's own Expand World Data biome | Its stones, chests and shards roll Meadows-tier runes |
+
+- **Soft link only** (`Core/NinefallCompat.cs`, shaped like `WastesCompat`): no reference to Ninefall's assembly and no Jotunn.
+  Runic finds it by GUID `wubarrk.ninefall.core`.
+  - Linking happens once, on the first call after the world exists (an earlier call answers 0 and does not use up the try): `Type.GetType("Ninefall.Core.NinefallApi, Ninefall.Core")`,
+    then `ApiVersion` read with `GetRawConstantValue()`. Anything but 1 logs one warning, links nothing and answers 0 (the version
+    goes up only when a signature changes). `RealmTier(Heightmap.Biome)` and `BossTierByHash(int)` are bound with
+    `Delegate.CreateDelegate`, so no later call goes through reflection. A missing type or method logs one warning.
+  - Every call is wrapped in try/catch and answers 0 on any error; Runic then behaves as it does without Ninefall.
+- **`WorldTiers.TierOf`** checks, in order: `WastesCompat.IsWastes` → `RuneCatalog.WastesTier` (stays first: it also picks the
+  Wastes pool through `IsWastesSpot`); then `NinefallCompat.RealmTier(biome)` when above 0; then the vanilla switch. Ninefall keeps
+  every vanilla id at its vanilla number, so only partner-realm biomes change. The ocean never reaches `TierOf` (`TierAt` walks to
+  land first). `TierAt` feeds stones, chests and shards, so this one line covers all three.
+- **`BossDrops.BossTier`:** after the vanilla and Ragnaros lookup misses, `NinefallCompat.BossTierByHash(zdo.GetPrefab())`; a tier
+  above 0 drops every ordinary rune of that tier, the same set as the vanilla boss of that tier. Misses are not cached (Ninefall's
+  bosses register as they are built). Who drops, where and when are unchanged: the boss's owner, inside vanilla's own gate.
+- **Server authority (§7b):** unchanged. Tiers come from static data that every peer agrees on, with nothing sent over the network
+  and nothing for a client to claim.
+- **ServerSync:** one synced, server-locked bool, **"Ninefall Link"** (section `World - Compatibility`, default on; owner
+  2026-12-08). On, the link works by itself when Ninefall is installed. Off, `TierOf` and `BossTier` skip Ninefall's
+  answers, and Runic behaves as without Ninefall. It is read at each call, so a change applies at once, with nothing to
+  reload. Stones and loot already placed keep what they rolled. The server's value reaches every peer, so whoever owns the
+  stone, chest or kill uses the same rule. `RunicSyncFloor` is 0.3.0: a boss's owner can be a client, an older client that
+  owns a Ninefall boss would drop nothing, and every peer must know the switch.
+- **Menus v2 / 9L:** no new window and no new player text, only log lines. The switch's name and description stay English
+  (9L rule 6: config keys are file keys, and ConfigurationManager has no localization).
+- **Not covered:** a boss that belongs to a partner mod (not to Ninefall) needs Runic's own soft link to that mod, like the
+  Ragnaros line; each is its own change. Nothing else in Runic is affected: Ninefall keeps the vanilla `Crystal` prefab and the
+  vanilla biome ids, and none of its names clash with `Runic_*` or `runic_`.
+- **README:** a Ninefall row goes into the compatibility table once Ninefall is public.
+
+### 4e. Languages (9L, release 0.3.0)
+
+The studio's 9L schema (`libs-Tools/IMPLEMENTATIONS/9L-LOCALIZATION.md`), in the no-Jotunn shape of Njord 2.1.2.
+- **Every player-visible word is a `$runic_` token** (or a vanilla one, such as `$biome_*`). Features add the English from
+  Init through `RunicWords.Add`; much of it is built from the rune catalog, so the code is the English source.
+- **`Core/RunicWords.cs`:** a `Localization.SetupLanguage` postfix writes every Runic key into Valheim's own dictionary,
+  English first and the language on top, then flushes the LRU cache. A key a language lacks stays English.
+  - The nine languages are embedded as `Runic.Translations.<Language>.json` (from `Translations/<Language>/runic.json`).
+  - Player overrides: `BepInEx/config/Runic/Translations/<Language>/*.json`, later wins key by key; a broken file is a
+    warning, never an error. `TEMPLATE-English.json` sits at the folder's top level, rewritten when the English changes.
+  - `FlatJson` (copied from Njord) reads and writes the files: no JSON library.
+- **Values in messages** use `$1`, `$2` (`Localization.Localize(token, words...)`), so each language orders them freely.
+- **Stays English** (9L rule 6): config names and descriptions, the console, the log and admin command text.
+- **Nothing travels as text between peers:** every message Runic shows is built on the machine that shows it.
+- **Gate:** `tools/check_translations.py` (0 failed of N, against the template a server smoke writes), the server smoke's
+  9L lines (11 languages with a test override, the broken file skipped), autotest phase T (every token in every language,
+  spellbook pictures in German, Russian, Chinese, Japanese and Korean).
+
 ---
 
 ## 5. Class armor sets
@@ -597,6 +657,7 @@ build. Their behaviour descriptions still hold; re-find the lines in the 1.0.21 
 | `Core/PrefabCloner.cs`, `Core/RunicHash.cs` | `PAUSED/Runic/Core/` | Jotunn-free clone + register. Logic matches 1.0.21 (`UpdateRegisters`, `m_namedPrefabs`, `CopyOtherDB`) |
 | `Core/RunicRegistry.cs` | YR `Registration/YggRegistry.cs` shape | One `TryRegister` from `ObjectDB.Awake`, `CopyOtherDB` and `ZNetScene.Awake`. Features add stages via `AddItemStage` / `AddSceneStage` |
 | `Core/RunicConfig.cs` | TerroritySmellatory `Core/TSConfig.cs` | `ModRequired = true`, lock entry, synced/local split |
+| `Core/NinefallCompat.cs` | Runic's own `Core/WastesCompat.cs` shape | Soft link by GUID, `ApiVersion` guard, `Delegate.CreateDelegate`, every call try/catch → 0 (§4d) |
 
 ### Spells (§2, §4)
 

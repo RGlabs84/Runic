@@ -113,8 +113,14 @@ namespace Wub_Runic.Features.Casting
             }
 
             // Spell names: harmless if an aett feature also adds them (same text from the catalog).
+            // 9L: every rune's spell and burst lines too, so every window can show them in the player's language.
             foreach (RuneDef rune in RuneCatalog.All)
+            {
                 RunicWords.Add(rune.NameToken, rune.SpellName);
+                RunicWords.Add(rune.SpellTextToken, rune.SpellText);
+                RunicWords.Add(rune.BurstTextToken, rune.BurstText);
+            }
+            RunicWords.Add("$runic_ui_wastes", "The Wastes");
 
             RunicWords.Add("$runic_msg_no_book", "Equip a spellbook to cast spells");
             RunicWords.Add("$runic_msg_empty_slot", "No rune in spell slot");

@@ -1,4 +1,4 @@
-# server-smoke.ps1 [-WaitSeconds <s>]
+# server-smoke.ps1 [-WaitSeconds <s>] [-ExtraPlugins <dll or folder;...>]
 #
 # The Windows twin of server-smoke.sh (2026-12-06): boot a headless dedicated server with Runic alone, wait for the world
 # to come up, stop it, and judge the BepInEx log. Run it through the heavy-job gate:
@@ -9,8 +9,10 @@
 # (the pattern of autotest-wonderland-spawns\run.ps1). The world and saves live in the run's own folder (-savedir).
 # Different from Linux: Windows has no SIGTERM for a windowless process, so the server is killed and the throwaway
 # world's shutdown save is not seen.
+# -ExtraPlugins: other mods to load beside Runic (a compat smoke, e.g. Ninefall.Core.dll), separated by ';'. Copied, never linked.
+#   Any Runic warning about the Ninefall link fails the run (DESIGN.md 4d).
 # Exit: 0 PASS, 1 FAIL, 4 NOT ASSESSED, 2 a prerequisite is missing.
-param([int]$WaitSeconds = 240)
+param([int]$WaitSeconds = 240, [string]$ExtraPlugins = $env:RUNIC_SMOKE_EXTRA)
 $ErrorActionPreference = "Stop"
 
 $Mod = (Resolve-Path (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "..")).Path
@@ -37,6 +39,18 @@ foreach ($d in @("BepInEx\plugins\Wubarrk-Runic", "BepInEx\config", "BepInEx\pat
 Copy-Item -Recurse -Path $packCore -Destination (Join-Path $Prof "BepInEx")
 Copy-Item -Path (Join-Path $Pack "BepInExPack_Valheim\BepInEx\config\BepInEx.cfg") -Destination (Join-Path $Prof "BepInEx\config")
 Copy-Item -Path $RunicDll -Destination (Join-Path $Prof "BepInEx\plugins\Wubarrk-Runic")
+$extras = @(); if ($ExtraPlugins) { $extras = @($ExtraPlugins -split ';' | Where-Object { $_ } | ForEach-Object { $_.Trim() }) }
+foreach ($x in $extras) {
+    if (-not (Test-Path $x)) { Write-Output "smoke: missing extra plugin $x"; exit 2 }
+    Copy-Item -Recurse -Force -Path $x -Destination (Join-Path $Prof "BepInEx\plugins")
+    Write-Output "smoke: extra plugin $x"
+}
+# 9L (0.3.0): a test override (a language Runic does not ship, one key) and a broken file beside it. The override must
+# load and count as an 11th language; the broken file must be skipped with a warning, never an error.
+$trDir = Join-Path $Prof "BepInEx\config\Runic\Translations\Swedish"
+New-Item -ItemType Directory -Force -Path $trDir | Out-Null
+[System.IO.File]::WriteAllText((Join-Path $trDir "smoke-override.json"), "{`n  ""runic_spellbook"": ""Runisk trollbok""`n}`n", (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText((Join-Path $trDir "smoke-broken.json"), "{ ""runic_spellbook"": ", (New-Object System.Text.UTF8Encoding($false)))
 
 $used = @(Get-NetUDPEndpoint -ErrorAction SilentlyContinue | ForEach-Object LocalPort)
 $Port = @(2530, 2532, 2534, 2536) | Where-Object { $used -notcontains $_ -and $used -notcontains ($_ + 1) } | Select-Object -First 1
@@ -81,6 +95,8 @@ if (Test-Path $bepLog) {
     $all = @(Select-String -Path $bepLog -Pattern "\[Error|\[Fatal|Exception|Feature Lost|NullReference")
     $engineLines = @($all | Where-Object { $_.Line -match $engineNoise -and $_.Line -notmatch "Runic|runic" })
     $errLines = @($all | Where-Object { -not ($_.Line -match $engineNoise -and $_.Line -notmatch "Runic|runic") })
+    # A refused or broken Ninefall link is a warning, not an error: count it as one (DESIGN.md 4d).
+    $errLines += @(Select-String -Path $bepLog -Pattern "Runic: (.*Ninefall.*(not found|not the supported|missing)|could not link to Ninefall)")
 }
 Write-Output "==== ready=$ready"
 Write-Output "==== Runic lines (BepInEx log), first 40 of $($runicLines.Count)"
@@ -96,9 +112,22 @@ $why = ""
 if (-not (Test-Path $bepLog)) { $why = "no BepInEx log: BepInEx never started" }
 elseif (-not $ready) { $why = "the world never came up within $WaitSeconds s" }
 elseif ($runicLines.Count -eq 0) { $why = "no Runic line in the log: the plugin never loaded" }
+# 9L lines (0.3.0): the language count, the override, the broken file, and the template for translators.
+$locLine = if (Test-Path $bepLog) { @(Select-String -Path $bepLog -Pattern ":\s+Runic\] Localization: \d+ languages") | Select-Object -First 1 } else { $null }
+$template = Join-Path $Prof "BepInEx\config\Runic\Translations\TEMPLATE-English.json"
+$l10n = @(
+    @{ ok = ($locLine -ne $null -and $locLine.Line -match "Localization: 11 languages"); what = "log says 11 languages (English, 9 built in, the test override): $(if ($locLine) { $locLine.Line.Trim() } else { 'no Localization line' })" },
+    @{ ok = (Test-Path $bepLog) -and [bool](Select-String -Path $bepLog -Pattern "translation override loaded: Swedish/smoke-override.json" -Quiet); what = "the test override loaded" },
+    @{ ok = (Test-Path $bepLog) -and [bool](Select-String -Path $bepLog -Pattern "\[Warning.*translation override .*smoke-broken.json skipped" -Quiet); what = "the broken file skipped with a warning" },
+    @{ ok = (Test-Path $template); what = "TEMPLATE-English.json written ($template)" }
+)
+$l10nFail = @($l10n | Where-Object { -not $_.ok })
+Write-Output "==== 9L: $($l10n.Count - $l10nFail.Count) of $($l10n.Count) pass"
+$l10n | ForEach-Object { Write-Output "     $(if ($_.ok) { 'PASS' } else { 'FAIL' })  $($_.what)" }
+if (Test-Path $template) { Copy-Item -Force -Path $template -Destination (Join-Path $Out "TEMPLATE-English.json") }
 $newer = @(Get-ChildItem -Path (Join-Path $Mod "Core"), (Join-Path $Mod "Features") -Recurse -Filter *.cs |
     Where-Object { $_.LastWriteTimeUtc -gt (Get-Item $RunicDll).LastWriteTimeUtc })
-if ($errLines.Count -gt 0) { $verdict = "FAIL" } elseif ($why) { $verdict = "NOT ASSESSED" } else { $verdict = "PASS" }
+if ($errLines.Count -gt 0 -or ($ready -and $l10nFail.Count -gt 0)) { $verdict = "FAIL" } elseif ($why) { $verdict = "NOT ASSESSED" } else { $verdict = "PASS" }
 Write-Output "==== VERDICT: $verdict  ($($runicLines.Count) Runic lines, $($errLines.Count) error lines in the BepInEx log, $($engineLines.Count) engine lines set aside; ready=$ready)"
 if ($why) { Write-Output "     not assessed because: $why" }
 if ($newer.Count -gt 0) { Write-Output "     WARNING: source is newer than bin\Runic.dll (e.g. $($newer[0].Name)): this run did not test the current code" }

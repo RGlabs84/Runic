@@ -40,6 +40,8 @@ namespace RunicAutoTest
         static DateTime startedUtc;
         static Coroutine mainRoutine;
 
+        static string saveDir, saveRefusal;
+
         const string WorldName = "RunicAutoTest";
         const string WorldSeed = "RunicTest01";
         const string CharacterFile = "runicautotest";
@@ -61,6 +63,20 @@ namespace RunicAutoTest
             if (float.TryParse(Environment.GetEnvironmentVariable("RUNIC_AUTOTEST_TIMEOUT") ?? "", NumberStyles.Float, IC, out float t) && t > 60f)
                 timeoutSeconds = t;
 
+            // Every character and world this run makes goes to the run's own save folder (BlightedHeart's bh-autotest pattern,
+            // libs-Tools VALHEIM-CLIENT-TEST-DRIVER-FACTS.md): a fresh character and world each run, and the owner's real saves
+            // are never touched. Utils.SetSaveDataPath is what the dedicated server's -savedir calls; the client never parses
+            // -savedir, so the driver sets it. The kept test character and world leaked state between runs (2026-12-08: leftover
+            // items made the character encumbered, stations stacked on one spot, J and L failed); refuse to run without it.
+            saveDir = Environment.GetEnvironmentVariable("RUNIC_AUTOTEST_SAVEDIR");
+            if (!string.IsNullOrEmpty(saveDir))
+            {
+                Directory.CreateDirectory(saveDir);
+                Utils.SetSaveDataPath(saveDir);
+            }
+            else
+                saveRefusal = "RUNIC_AUTOTEST_SAVEDIR is not set: the run would use the owner's real saves and a character kept from earlier runs";
+
             ErrorWatch.Install();
             H = new Harmony("wubarrk.runicautotest");
             Patch(typeof(Terminal), nameof(Terminal.AddString), new[] { typeof(string) }, postfix: nameof(OnConsolePostfix));
@@ -74,6 +90,14 @@ namespace RunicAutoTest
                 System.Diagnostics.Process.GetCurrentProcess().Kill();
             }) { IsBackground = true, Name = "RunicAutoTest backstop" };
             backstop.Start();
+
+            // The dedicated server's half of the two-party test (Multiplayer.cs): no menus, no player; its saves go to -savedir.
+            if (MpRole == "server")
+            {
+                mainRoutine = StartCoroutine(MpServerMain());
+                StartCoroutine(Watchdog());
+                return;
+            }
 
             // Nothing that touches the engine runs here (DDPlaytest: setting engine state from Awake crashed the
             // graphics thread). Main waits for FejdStartup first.
@@ -262,7 +286,27 @@ namespace RunicAutoTest
             StartCoroutine(Mute());
             yield return new WaitForSecondsRealtime(4f);
 
+            string savePath = Utils.GetSaveDataPath(FileHelpers.FileSource.Local);
+            if (saveRefusal == null && !Path.GetFullPath(savePath).StartsWith(Path.GetFullPath(saveDir), StringComparison.OrdinalIgnoreCase))
+                saveRefusal = $"the save path is {savePath}, not the run's {saveDir}";
+            if (saveRefusal != null)
+            {
+                phase = "safety";
+                Result("FAIL", "saves in the run's own folder", saveRefusal + ": nothing run");
+                yield return Quit("safety refusal");
+                yield break;
+            }
+            Log($"saves go to {savePath} (fresh character and world for this run)");
+
             yield return RunPhase("A", "boot", PhaseA);
+            if (!string.IsNullOrEmpty(MpTarget))
+            {
+                yield return MpClientMain();
+                phase = "end";
+                ReportErrors(0, "log over the whole run");
+                yield return Quit();
+                yield break;
+            }
             yield return RunPhase("W", "into a single-player world", EnterWorld);
 
             var phases = new (string, string, Func<IEnumerator>)[]
@@ -278,6 +322,8 @@ namespace RunicAutoTest
                 ("K", "UI layout: Inscribe panel beside/folded at 6 screen sizes, spell bar drag + save", PhaseK),
                 ("L", "0.2.0: catalog, armor runes + charge, glow colour, book without inventory, chest-paid inscribe, look shots", PhaseL),
                 ("M", "0.2.2: chest loot only in world-made chests, none in a chest a player built", PhaseM),
+                ("N", "0.3.0: the Ninefall link (tiers, boss tablets, API version guard, the Ninefall Link switch)", PhaseN),
+                ("T", "0.3.0 9L: every Runic word in ten languages, spellbook pictures", PhaseT),
                 ("H", "world save writes <world>.runic.json", PhaseH),
             };
             // RUNIC_AUTOTEST_ONLY=GI (phase letters) runs only those phases after A and W.

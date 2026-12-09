@@ -134,6 +134,14 @@ namespace RunicAutoTest
         {
             Player p = Player.m_localPlayer;
             foreach (var it in p.GetInventory().GetAllItems().Where(i => i.m_equipped && ItemRunes.IsArmor(i)).ToList()) p.UnequipItem(it, false);
+            // The previous set this phase gave goes back now, not at the end: in a full run (phases C to K before L) the 32-slot
+            // inventory filled up after a few sets, and the next pieces and their inscription materials could not be given
+            // (2026-12-08, results-20261208-100156-full: "could not be given", "You lack the materials").
+            foreach (var it in given.Where(i => i != null && ItemRunes.IsArmor(i) && !i.m_equipped && p.GetInventory().ContainsItem(i)).ToList())
+            {
+                p.GetInventory().RemoveItem(it);
+                given.Remove(it);
+            }
             foreach (var (slot, rune) in LArmorRunes)
             {
                 ItemDrop.ItemData piece = Give(RunicIds.Armor(cls, tier, slot), 1);
@@ -219,7 +227,10 @@ namespace RunicAutoTest
         {
             if (!Chainloader.PluginInfos.ContainsKey("com.monkeymagicman.qolololol"))
             {
-                Result("SKIP", "L6 inscribe paid from a chest", "QoLoLoL (CraftyBoxes) is not loaded: run with RUNIC_AUTOTEST_EXTRA");
+                // L6 is a compat check: it belongs to the run with QoLoLoL in the profile (run-autotest.ps1 -Only BEGL
+                // -ExtraPlugins <QoLoLoL folder>), reported there. The full run is kept without QoLoLoL: its TweakStamina
+                // module changes block stamina and would fail phase J's guard checks (2026-12-08, results-*-v22-full).
+                Result("INFO", "L6 inscribe paid from a chest", "this run has no QoLoLoL: L6 runs in the compat run (-Only BEGL -ExtraPlugins <QoLoLoL>)");
                 yield break;
             }
             CraftingStation cs = EnsureStation();

@@ -48,10 +48,15 @@ namespace Wub_Runic.Features.World
         /// Expand World Data biome, id 1024 in tests) rolled MEADOWS-tier stones, tablets and shards. A Wastes biome now counts as
         /// <see cref="RuneCatalog.WastesTier"/> (T7, between Ashlands and Deep North). The check goes through
         /// <see cref="WastesCompat"/> (by plugin GUID and reflection, no reference to The Wastes), so it is false without it.
+        /// Then Ninefall's realm tier (<see cref="NinefallCompat"/>, same rules), then the vanilla switch.
         /// </summary>
         internal static int TierOf(Heightmap.Biome biome)
         {
             if (WastesCompat.IsWastes(biome)) return RuneCatalog.WastesTier;
+            // Ninefall (DESIGN §4d): its answer for a partner realm's own biome id. Vanilla ids keep their vanilla numbers there,
+            // and 0 (not installed, not linked, unknown, or the server's "Ninefall Link" off) falls through to the vanilla switch.
+            int realm = WorldConfig.NinefallLinkOn ? NinefallCompat.RealmTier(biome) : 0;
+            if (realm > 0) return realm;
             switch (biome)
             {
                 case Heightmap.Biome.Meadows: return 1;

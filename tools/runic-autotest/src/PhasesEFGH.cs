@@ -23,7 +23,8 @@ namespace RunicAutoTest
         static CraftingStation EnsureStation()
         {
             if (station != null) return station;
-            GameObject go = PlacePiece(RunicIds.Station, Origin + Fwd * 4f, Quaternion.LookRotation(-Fwd));
+            Vector3 spot = Origin + Fwd * 4f;
+            GameObject go = PlacePiece(RunicIds.Station, spot, Quaternion.LookRotation(-Fwd));
             station = go != null ? go.GetComponent<CraftingStation>() : null;
             return station;
         }
