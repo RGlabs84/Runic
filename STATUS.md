@@ -2,21 +2,22 @@
 
 <!-- CHECKPOINT -->
 - **Updated:** 2026-12-09.
-- **Current task:** Runic 0.3.0 on PR https://github.com/RGlabs84/Runic/pull/1 (branch `feat/ninefall-compat`), ready for review:
-  the Ninefall link (DESIGN 4d, synced "Ninefall Link" switch) and 9L (DESIGN 4e: 478 tokens x 9 languages, machine-made).
-- **Tests (Windows, DLL md5 c8e3ecd9):** build 0/0; refcheck client + server OK; check_translations 0 failed of 22486; server
-  smoke PASS alone and with Ninefall.Core (9L 4 of 4 each). Rig at Autotester Standard v2.2 (private copy, fresh saves,
-  1920 x 1080, R90 + R92, any SKIP = NOT ASSESSED): full client run PASS 398 of 398; QoLoLoL compat (BEGL) PASS 90 of 90;
-  two-party test 19 of 20 (M1-M5 pass; M2b NOT ASSESSED). Link test 10 of 10 run (R3 NOT ASSESSED).
-- **Not assessed, and why:** partner-realm ids against Ninefall main (link test R3, autotest N3, two-party M2b): Ninefall now
-  asks Expand World Data at run time and no test profile registers the partner biomes yet (Ninefall's phase P, theirs to set
-  up). With the 2026-12-07 Ninefall build they passed (N3 2 of 2, M2 2 partner ids on both sides). D4e.4: the owner waived
-  the picture review of the nine languages (does not read them).
-- **Next step:** release 0.3.0 through `mod-release` on the owner's word, with the next feature release.
-- **Released:** 0.2.2 on 2026-12-06 (tag v0.2.2). New Dawn still runs 0.2.1.
+- **RELEASED `Wubarrk-Runic-0.3.0` 2026-12-09** (owner: "pubs to 3, close out, gh release to newestest"): the Ninefall link
+  (DESIGN 4d, synced "Ninefall Link") and 9L (DESIGN 4e: 478 tokens x 9 languages, machine-made). PR #1 merged (4c2966f),
+  tag v0.3.0. Zip `HexiumDist/Runic-v0.3.0.zip` sha256 0500dd55..., DLL sha256 386185fc9813 (md5 c8e3ecd9) = the tested DLL.
+  - **Thunderstore:** https://thunderstore.io/package/download/Wubarrk/Runic/0.3.0/ (served 7 of 7 identical).
+  - **Hexium:** https://cdn.hexium.gg/upload/3241/0.3.0.zip (6 of 7, manifest.json rewritten). Both APIs lagged at publish.
+  - **GitHub:** https://github.com/RGlabs84/Runic/releases/tag/v0.3.0 (latest; asset digest = the zip's sha256).
+- **Gate (SSRG v1.3) on that DLL:** build 0/0; refcheck client + server OK; check_translations 0 failed of 22486; server
+  smoke PASS alone and with Ninefall.Core; client autotest PASS 398 of 398; QoLoLoL compat PASS 90 of 90; design check 9
+  pass, 1 not assessed of 10; leftovers none; credits (Njord added); manifest 5 of 5 (owner picked description draft A);
+  fold 0 failed of 16, 35 badges, PDB match. NOT ASSESSED: two-party 19 of 20 (M2b: partner biomes need Ninefall's
+  phase P), clean install into a fresh mod-manager profile, old 0.2.2 saves, the language pictures (owner waived).
+- **New Dawn still runs 0.2.1** (server, whitelist, pinned profile): not deployed. Moving it needs server + profile together.
+- **Next step:** watch for language and Ninefall reports; native-speaker fixes lift the machine-translation label.
 - **Blocked on:** nothing.
-- **Files in progress:** none outside the PR (the 11 .sh/.py "modified" entries in the main checkout are Windows exec-bit
-  loss; never commit them).
+- **Files in progress:** none (the 11 .sh/.py "modified" entries in the main checkout are Windows exec-bit loss; never
+  commit them).
 <!-- /CHECKPOINT -->
 
 **Paused 2026-11-17 (end of day), to be tested by the user at a later date.** The libs-Tools mirror is complete and builds
