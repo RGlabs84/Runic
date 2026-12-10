@@ -24,26 +24,20 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 
 ---
 
-{{rune ᛞ | NEW IN {{version}} | RUNIC SPEAKS YOUR LANGUAGE | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | RUNES ON BOTH HANDS | 8b1e1e}}
 
-**Every rune, spell, window and message in your game's language.**
+**Carve a rune into a paired weapon and it now moves on both blades, not at your feet.**
+
+| Fixed | Now |
+|---|---|
+| **the Early Axes** showed their runes on the ground at your feet | the runes move on both axe heads, one set for each hand. 🏅 **Found and reported by HolySpacePapa. Thank you!** |
+| **the Berzerkr axes, Skoll and Hati, and every fist weapon** had the same fault | each hand's axe, knife or claw carries its own runes |
 
 | You | It |
 |---|---|
-| **play Valheim in German, French, Spanish, Brazilian Portuguese, Russian, Polish, Chinese, Korean or Japanese** | Runic's spell names, tablets, shards, armor, the spellbook, the Inscribe panel and every message follow the game's language. Change it in the game's settings and Runic follows |
-| **spot a clumsy word** | the nine translations are machine-made and await native speakers: fix any word for yourself in a minute, with no rebuild (see *Fix a word, or add your language* below), and send it to us if you like |
-| **run a server** | nothing to set: each player sees their own language. Setting names and descriptions stay English |
-| **play on a server** | everyone updates together: this version turns away older ones |
+| **play on a server** | 0.3.1 and 0.3.0 play together: the server and players can update in any order |
 
-🔹 0.2.2 kept Runic's loot to the world's own chests and gave carved gear its own look back: below and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
-
----|---|
-| **build a crypt or camp chest** with a mod that puts them in the build menu | it holds no rune tablets and no Rune Shards. Only chests the world generated roll them. Each of those: {{gen chest_odds}} |
-| **carve a rune** into a weapon, shield, bow or armor piece | the item keeps its own look. Its rune shows as runes moving on the weapon, the colour of its swing and a spray of runes when it bursts, all in your colour |
-| **liked the old glow** on the item itself | turn {{key Item Glow}} on. It is yours alone |
-| **play on a server** | everyone updates together: this version turns away older ones |
-
-🔹 The chest shards and HearthShare support of 0.2.1, and the bind-runes, armor runes and colour pick of 0.2.0, are all below and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
+🔹 0.3.0 taught Runic ten languages and Ninefall's realms: below and in the CHANGELOG · 🔹 **Built for Valheim 1.0.32**
 
 ---
 
@@ -52,7 +46,7 @@ Every rune is also a mark you can cut into a weapon, bow or shield for good: lan
 | | If… | Then… |
 |---|---|---|
 | 🧪 | you install this **alpha** | it has passed automated single-player and dedicated-server tests. Back up your world first. |
-| 🤝 | you play on a **server** | install Runic on the server **and** every player. Players without it, or with a different version, are turned away — a vanilla player opening a chest could otherwise wipe modded items for everyone. |
+| 🤝 | you play on a **server** | install Runic on the server **and** every player. Players without it, or with a version too old for the server's, are turned away — a vanilla player opening a chest could otherwise wipe modded items for everyone. |
 | 🌍 | you add it to an **old world** | rune stones appear only in dungeons and camps generated after install; every existing chest gets one tablet roll and one shard roll instead, so old worlds still teach runes. |
 | ✂️ | you **carve a rune** into an item | it is permanent. One rune per item, and it can never be changed. |
 | ⌨️ | **Alt+1 to Alt+4** or **Alt+B** clash with another mod | rebind them in the settings. |
@@ -279,7 +273,7 @@ Turn {{key Rune Particles}} off. If you liked the old glow on the item itself, t
 |---|---|---|
 | no — vanilla players are turned away, to keep modded items safe in shared chests | the record of runes, skills and cooldowns; approving casts; rune stones, chest tablets and boss drops | everything else: spells, the spellbook, carving, the armor and every rune you see |
 
-**Versions:** a player whose Runic is a different version from the server's is turned away, with a message naming both.
+**Versions:** 0.3.0 and later play together. A player or server with an older Runic is turned away, with a message naming the version needed.
 
 ---
 

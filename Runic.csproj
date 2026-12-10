@@ -22,7 +22,8 @@
     <!-- 0.3.0 raises the floor to 0.3.0: a boss's owner can be a client, and an older client that owns a Ninefall realm boss
          drops no tablets; partner-realm tiers are rolled on whoever owns the stone, chest or kill; and the synced
          "Ninefall Link" entry must reach every peer (DESIGN §4d). -->
-    <RunicVersion>0.3.0</RunicVersion>
+    <!-- 0.3.1 keeps the 0.3.0 floor: it only moves where a client draws the runes on a paired weapon. -->
+    <RunicVersion>0.3.1</RunicVersion>
     <RunicSyncFloor>0.3.0</RunicSyncFloor>
     <!-- Pre-release tag for the MANIFEST only (alpha.N / beta.N / rc.N = Hexium-only); empty = a release, one zip for
          Hexium AND Thunderstore (tools/fold.py, the user's release rule 2026-10-18). The plugin version stays plain. -->

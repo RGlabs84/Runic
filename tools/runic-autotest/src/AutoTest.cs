@@ -324,6 +324,7 @@ namespace RunicAutoTest
                 ("M", "0.2.2: chest loot only in world-made chests, none in a chest a player built", PhaseM),
                 ("N", "0.3.0: the Ninefall link (tiers, boss tablets, API version guard, the Ninefall Link switch)", PhaseN),
                 ("T", "0.3.0 9L: every Runic word in ten languages, spellbook pictures", PhaseT),
+                ("P", "0.3.1: runes on paired weapons (one skinned model for both hands)", PhaseP),
                 ("H", "world save writes <world>.runic.json", PhaseH),
             };
             // RUNIC_AUTOTEST_ONLY=GI (phase letters) runs only those phases after A and W.

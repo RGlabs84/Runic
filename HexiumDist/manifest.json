@@ -1,6 +1,6 @@
 {
   "name": "Runic",
-  "version_number": "0.3.0",
+  "version_number": "0.3.1",
   "website_url": "https://ravenirongames.com/",
   "description": "Norse rune magic: 36 runes and bind-runes as spells in three aettir, carved into weapons and armor, in your own colour. SpellSword, Paladin and Mage armor, optional Wastes spells. Ten languages. Server-authoritative and multiplayer-first",
   "dependencies": [

@@ -1,7 +1,7 @@
 # Runic: status and handoff
 
 <!-- CHECKPOINT -->
-- **Updated:** 2026-12-09.
+- **Updated:** 2026-12-10.
 - **RELEASED `Wubarrk-Runic-0.3.0` 2026-12-09** (owner: "pubs to 3, close out, gh release to newestest"): the Ninefall link
   (DESIGN 4d, synced "Ninefall Link") and 9L (DESIGN 4e: 478 tokens x 9 languages, machine-made). PR #1 merged (4c2966f),
   tag v0.3.0. Zip `HexiumDist/Runic-v0.3.0.zip` sha256 0500dd55..., DLL sha256 386185fc9813 (md5 c8e3ecd9) = the tested DLL.
@@ -14,6 +14,11 @@
   fold 0 failed of 16, 35 badges, PDB match. NOT ASSESSED: two-party 19 of 20 (M2b: partner biomes need Ninefall's
   phase P), clean install into a fresh mod-manager profile, old 0.2.2 saves, the language pictures (owner waived).
 - **New Dawn still runs 0.2.1** (server, whitelist, pinned profile): not deployed. Moving it needs server + profile together.
+- **0.3.1 IN PROGRESS, not committed, not released** (branch `fix/paired-weapon-runes`, ticket-0041 by HolySpacePapa, who must keep the
+  credit in the changelog and What's New): runes of the 14 paired weapons came out at the feet; now one emitter per hand bone
+  (`Core/Vfx/RunePair.cs`). Sync floor stays 0.3.0. Client autotest, phases A W B E J P: PASS 153 of 153 on DLL sha256 0cf3233a89fd;
+  0.3.0 with the same test: 23 fail of 62. Review page: https://claude.ai/artifact/7zmDRttUDFwqrh5zmCU5dz (collection `picks`).
+  Left before a release: the owner's verdicts, the rest of the SSRG gate (server smoke, full autotest, two-party), date, fold.
 - **Next step:** watch for language and Ninefall reports; native-speaker fixes lift the machine-translation label.
 - **Blocked on:** nothing.
 - **Files in progress:** none (the 11 .sh/.py "modified" entries in the main checkout are Windows exec-bit loss; never

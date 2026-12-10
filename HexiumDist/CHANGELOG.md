@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1 (2026-12-10)
+
+Runes sit on both hands of a paired weapon. Built for Valheim 1.0.32.
+Works alongside 0.3.0: the server and players can update in any order.
+
+### Fixed
+
+- **Runes on the Early Axes appeared at your feet.** They now move on both axe heads, one set for each hand.
+  **Found and reported by HolySpacePapa. Thank you!**
+- The same fault is fixed on every other paired weapon: the four Berzerkr axes, Skoll and Hati, and the Bjorn, undead
+  Bjorn, Fenrir and gold fist weapons.
+
 ## 0.3.0 (2026-12-09)
 
 Runic speaks your language, and is ready for Ninefall. Built for Valheim 1.0.32.

@@ -184,6 +184,10 @@ ends with a line that counts the error lines logged during it: lines that mentio
     took the hot pink for a broken shader ("hot pink is bad").
   - Calls `RuneStoneObject.Interact`, the client read path into `StoneReading.RequestFromClient`.
   - Checks that the stone's ZDO and instance are gone and that Isa is learned in both the mirror and the server record.
+- **P. Paired weapons** (0.3.1, ticket-0041; runs after T, needs no other phase)
+  - Every inscribable weapon drawn as `attach_skin` (14 in 1.0.32; P0 fails if a game update adds one the list lacks): one rune
+    emitter by each hand bone, the live runes round both hands, nothing left on the body after unequipping.
+  - Control: `AxeFlint` keeps exactly one emitter. Pictures: `P-<prefab>`, and `P-AxeEarly-drip` (the look in the report).
 - **G. Station**
   - Places the 7 extensions in a half circle 2.5 m from the station.
   - After the 2 s extension timer, checks that `CraftingStation.GetLevel() == 8`, and lists each extension's distance against its `m_maxStationDistance`.

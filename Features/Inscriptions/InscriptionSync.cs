@@ -382,7 +382,7 @@ namespace Wub_Runic.Features.Inscriptions
             bool fresh = !_bladed[slot];
             try
             {
-                if (fresh) InscriptionGlow.EnsureMeshProxy(instance);
+                if (fresh && !RunePair.IsPair(instance)) InscriptionGlow.EnsureMeshProxy(instance);
                 RuneBlade.Apply(instance, rune.Id, fraction);   // cheap when nothing moved
                 _bladed[slot] = true;
                 Color32 c32 = colour;
@@ -407,8 +407,7 @@ namespace Wub_Runic.Features.Inscriptions
         {
             Material mat = RuneMaterials.Get(colour);
             if (mat == null) return;
-            foreach (ParticleSystemRenderer r in instance.GetComponentsInChildren<ParticleSystemRenderer>(true))
-                if (r != null && r.gameObject.name == "Runic_RuneBlade") r.sharedMaterial = mat;
+            RuneBlade.SetMaterial(instance, mat);
         }
 
         // ---- armor -------------------------------------------------------------------------------------

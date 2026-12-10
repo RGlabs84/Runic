@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Wub_Runic.Core.Vfx
@@ -79,12 +80,16 @@ namespace Wub_Runic.Core.Vfx
     /// so every player sees every inscribed weapon. Blade geometry is measured, not assumed (AvalorBladeRunes):
     /// in this transform's space the hand is the origin, so the end of the longest mesh axis further from the
     /// origin is the tip. Charge (0..1) makes it busier and brighter.
+    /// 0.3.1: a PAIRED weapon (dual axes, fists, Skoll and Hati) is the exception: one skinned model on the character's root,
+    /// so its origin is the feet. It gets one emitter on each hand bone instead (<see cref="RunePair"/>).
     /// </summary>
     public sealed class RuneBlade : MonoBehaviour
     {
         private string _rune;
         private float _charge = -1f;
-        private ParticleSystem _ps;
+        // One emitter for a held item, two (left and right hand bone) for a paired weapon. They share one style, so one set
+        // of base rates serves both.
+        private readonly List<ParticleSystem> _emitters = new List<ParticleSystem>(2);
         private BladeStyle _style;
         private float _baseRate, _baseDistanceRate;
         private short _baseBurst;
@@ -117,15 +122,36 @@ namespace Wub_Runic.Core.Vfx
             if (Mathf.Abs(charge01 - _charge) > 0.01f) ApplyCharge(charge01);
         }
 
-        private void OnDestroy()
+        /// <summary>The wearer's colour on every emitter. A pair's emitters hang on the hand bones, outside the item
+        /// instance, so a caller cannot find them by searching the instance.</summary>
+        public static void SetMaterial(GameObject itemInstance, Material material)
         {
-            if (_ps != null) Destroy(_ps.gameObject);
+            RuneBlade rb = itemInstance != null ? itemInstance.GetComponent<RuneBlade>() : null;
+            if (rb == null || material == null) return;
+            foreach (ParticleSystem ps in rb._emitters)
+                if (ps != null) ps.GetComponent<ParticleSystemRenderer>().sharedMaterial = material;
+        }
+
+        // A pair's emitters are not children of the instance: they must be taken off the body with it.
+        private void OnDestroy() => Clear();
+
+        private void Clear()
+        {
+            foreach (ParticleSystem ps in _emitters)
+                if (ps != null) Destroy(ps.gameObject);
+            _emitters.Clear();
         }
 
         private void Rebuild()
         {
-            if (_ps != null) Destroy(_ps.gameObject);
-            _ps = null;
+            Clear();
+            if (RunePair.IsPair(gameObject))
+            {
+                // Never fall through to the measurement below: for this model it lands at the feet.
+                foreach (RunePair.Blade side in RunePair.BladesOf(gameObject))
+                    AddEmitter(side.Bone, side.Base * RunePair.BoneUnit, side.Tip * RunePair.BoneUnit, side.Width, (side.Tip - side.Base).magnitude, RunePair.BoneUnit);
+                return;
+            }
 
             MeshFilter blade = LargestMesh();
             if (blade == null) return;
@@ -162,26 +188,35 @@ namespace Wub_Runic.Core.Vfx
                 }
             }
 
-            Color color = RuneVisuals.Primary(_rune);
-            _ps = RunePs.Create(transform, "Runic_RuneBlade", color, out _);
-            if (_ps == null) return;
-
             // Without a trail, runes come off the outer part only, not the grip and fist (Avalor).
-            float length = span.magnitude * (1f - bladeStart);
-            Transform t = _ps.transform;
-            t.localPosition = grip + span * (bladeStart + (1f - bladeStart) * 0.5f);
-            t.localRotation = Quaternion.FromToRotation(Vector3.up, span.normalized);   // local +Y = along the blade
+            Vector3 from = grip + span * bladeStart;
+            AddEmitter(transform, from, tip, width, span.magnitude * (1f - bladeStart), 1f);
+        }
+
+        /// <summary>One emitter along the blade from <paramref name="from"/> to <paramref name="to"/>, both in
+        /// <paramref name="parent"/>'s space. <paramref name="width"/> and <paramref name="length"/> are in the emitter's own
+        /// units; <paramref name="scale"/> turns those into the parent's.</summary>
+        private void AddEmitter(Transform parent, Vector3 from, Vector3 to, float width, float length, float scale)
+        {
+            ParticleSystem ps = RunePs.Create(parent, "Runic_RuneBlade", RuneVisuals.Primary(_rune), out _);
+            if (ps == null) return;
+            _emitters.Add(ps);
+
+            Transform t = ps.transform;
+            t.localPosition = (from + to) * 0.5f;
+            t.localRotation = Quaternion.FromToRotation(Vector3.up, (to - from).normalized);   // local +Y = along the blade
+            t.localScale = Vector3.one * scale;
 
             _style = RuneVisuals.StyleOf(_rune);
             float rune = Mathf.Clamp(width * 0.55f, 0.03f, 0.14f);
-            ConfigureStyle(_ps, _style, rune, width, length);
-            RunePs.FadeInOut(_ps, _style == BladeStyle.Crackle ? 0.05f : 0.12f);
+            ConfigureStyle(ps, _style, rune, width, length);
+            RunePs.FadeInOut(ps, _style == BladeStyle.Crackle ? 0.05f : 0.12f);
 
-            var em = _ps.emission;
+            var em = ps.emission;
             _baseRate = em.rateOverTimeMultiplier;
             _baseDistanceRate = em.rateOverDistanceMultiplier;
             _baseBurst = em.burstCount > 0 ? (short)em.GetBurst(0).maxCount : (short)0;
-            _ps.Play();
+            ps.Play();
         }
 
         private static void ConfigureStyle(ParticleSystem ps, BladeStyle style, float rune, float width, float length)
@@ -286,19 +321,22 @@ namespace Wub_Runic.Core.Vfx
         private void ApplyCharge(float c)
         {
             _charge = c;
-            if (_ps == null) return;
             float mult = 0.6f + 1.4f * c;   // a full charge sheds a lot more
-            var em = _ps.emission;
-            em.rateOverTimeMultiplier = _baseRate * mult;
-            em.rateOverDistanceMultiplier = _baseDistanceRate * mult;
-            if (em.burstCount > 0 && _baseBurst > 0)
+            foreach (ParticleSystem ps in _emitters)
             {
-                ParticleSystem.Burst b = em.GetBurst(0);
-                b.maxCount = (short)Mathf.Max(1, Mathf.RoundToInt(_baseBurst * mult));
-                em.SetBurst(0, b);
+                if (ps == null) continue;
+                var em = ps.emission;
+                em.rateOverTimeMultiplier = _baseRate * mult;
+                em.rateOverDistanceMultiplier = _baseDistanceRate * mult;
+                if (em.burstCount > 0 && _baseBurst > 0)
+                {
+                    ParticleSystem.Burst b = em.GetBurst(0);
+                    b.maxCount = (short)Mathf.Max(1, Mathf.RoundToInt(_baseBurst * mult));
+                    em.SetBurst(0, b);
+                }
+                var main = ps.main;
+                main.startColor = new Color(1f, 1f, 1f, 0.55f + 0.45f * c);
             }
-            var main = _ps.main;
-            main.startColor = new Color(1f, 1f, 1f, 0.55f + 0.45f * c);
         }
 
         private MeshFilter LargestMesh()
